@@ -76,18 +76,18 @@ function viewKatalog() {
     .map(([k, v]) => `<button class="chip ${filter.kuca === k ? "on" : ""}" data-kuca="${k}">${esc(v.naziv)} <small>${v.broj}</small></button>`).join("");
   const akcije = PARFEMI.filter((p) => p.na_akciji && p.na_stanju !== false);
   app.innerHTML = `
-    ${akcije.length ? `<section class="akcija"><div class="wrap">
-      <div class="akcija-head"><div><span class="eyebrow">Sniženje</span><h2>${esc(POSTAVKE.akcija_naslov || "Akcija")}</h2>
-        ${POSTAVKE.akcija_podnaslov ? `<p>${esc(POSTAVKE.akcija_podnaslov)}</p>` : ""}</div>
-        <a href="#/" class="akcija-all" data-akcija-all>Sve akcije (${akcije.length}) →</a></div>
-      <div class="akcija-row">${akcije.map(cardHTML).join("")}</div>
-    </div></section>` : ""}
     <section class="hero">
       <div class="eyebrow">Orijentalni i nišni mirisi</div>
       <h1>Miris koji ostaje upamćen</h1>
       <p>Originalni flakoni i dekanti od 5 ml i 10 ml. Isprobajte miris prije nego što kupite cijelu bočicu.</p>
       <div class="perks"><span>Dostava u cijeloj BiH</span><span>Plaćanje pouzećem</span><span>Dekanti 5 ml i 10 ml</span></div>
     </section>
+    ${akcije.length ? `<section class="akcija"><div class="wrap">
+      <div class="akcija-head"><div><span class="eyebrow">Sniženje</span><h2>${esc(POSTAVKE.akcija_naslov || "Akcija")}</h2>
+        ${POSTAVKE.akcija_podnaslov ? `<p>${esc(POSTAVKE.akcija_podnaslov)}</p>` : ""}</div>
+        <a href="#/" class="akcija-all" data-akcija-all>Sve akcije (${akcije.length}) →</a></div>
+      <div class="akcija-row">${akcije.map(cardHTML).join("")}</div>
+    </div></section>` : ""}
     <div class="wrap">
       <div class="filters">
         <div class="chips">${chips}
