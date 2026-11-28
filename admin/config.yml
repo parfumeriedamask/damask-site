@@ -1,0 +1,60 @@
+# Admin panel za Damask Parfumerie
+# Nakon postavljanja sajta na GitHub, upišite naziv repozitorija ispod (npr. damask/sajt).
+backend:
+  name: github
+  repo: VAS-GITHUB-NALOG/damask-sajt
+  branch: main
+  commit_messages:
+    create: "Novi parfem: {{slug}}"
+    update: "Izmjena: {{slug}}"
+
+media_folder: slike/parfemi
+public_folder: /slike/parfemi
+
+collections:
+  - name: katalog
+    label: Katalog
+    files:
+      - name: parfemi
+        label: Parfemi i dekanti
+        file: data/parfemi.json
+        format: json
+        fields:
+          - name: parfemi
+            label: Parfemi
+            label_singular: parfem
+            widget: list
+            add_to_top: true
+            summary: "{{fields.naziv}} ({{fields.brend}}): {{fields.cijena}} KM"
+            fields:
+              - { name: naziv, label: Naziv parfema, widget: string }
+              - { name: brend, label: Brend, widget: string }
+              - name: kategorija
+                label: Kategorija
+                widget: select
+                options:
+                  - { label: Muški, value: muski }
+                  - { label: Ženski, value: zenski }
+                  - { label: Unisex, value: unisex }
+              - { name: vrsta, label: "Vrsta (npr. Eau de Parfum)", widget: string, default: "Eau de Parfum" }
+              - { name: slika, label: Slika, widget: image }
+              - { name: opis, label: Opis, widget: text, required: false }
+              - { name: gornje_note, label: Gornje note, widget: string, required: false }
+              - { name: srednje_note, label: Srednje note, widget: string, required: false }
+              - { name: bazne_note, label: Bazne note, widget: string, required: false }
+              - { name: flakon_ml, label: Veličina flakona (ml), widget: number, value_type: int, default: 100 }
+              - { name: cijena, label: Cijena flakona (KM), widget: number, value_type: float }
+              - { name: stara_cijena, label: "Stara cijena (KM), za prikaz sniženja; ostavite prazno ako nema sniženja", widget: number, value_type: float, required: false }
+              - { name: dekant_5ml, label: "Cijena dekanta 5 ml (KM); prazno = ne nudimo", widget: number, value_type: float, required: false }
+              - { name: dekant_10ml, label: "Cijena dekanta 10 ml (KM); prazno = ne nudimo", widget: number, value_type: float, required: false }
+              - { name: na_stanju, label: Na stanju, widget: boolean, default: true }
+              - { name: istaknut, label: Istaknut (prikazuje se prvi), widget: boolean, default: false }
+      - name: postavke
+        label: Postavke sajta
+        file: data/postavke.json
+        format: json
+        fields:
+          - { name: telefon, label: "Telefon (WhatsApp/Viber)", widget: string }
+          - { name: email, label: "Email za narudžbe", widget: string }
+          - { name: dostava, label: Dostava i plaćanje, widget: text }
+          - { name: o_nama, label: O nama, widget: text }
