@@ -6,6 +6,7 @@
       "kategorija": "unisex",
       "vrsta": "Eau de Parfum",
       "slika": "/slike/parfemi/khamrah-qahwa.jpg",
+      "dodatne_slike": [],
       "opis": "Eau de Parfum kuće Lattafa. Bogat, postojan miris za svaki dan i posebne prilike.",
       "gornje_note": "",
       "srednje_note": "",
@@ -16,6 +17,7 @@
       "dekant_5ml": 5,
       "dekant_10ml": 10,
       "na_stanju": true,
+      "na_akciji": true,
       "istaknut": true
     },
     {
@@ -24,6 +26,7 @@
       "kategorija": "muski",
       "vrsta": "Eau de Parfum",
       "slika": "/slike/parfemi/hawas-elixir.jpg",
+      "dodatne_slike": [],
       "opis": "Eau de Parfum kuće Rasasi. Bogat, postojan miris za svaki dan i posebne prilike.",
       "gornje_note": "",
       "srednje_note": "",
@@ -34,6 +37,7 @@
       "dekant_5ml": 8,
       "dekant_10ml": 15,
       "na_stanju": true,
+      "na_akciji": false,
       "istaknut": true
     },
     {
@@ -42,6 +46,7 @@
       "kategorija": "muski",
       "vrsta": "Eau de Parfum",
       "slika": "/slike/parfemi/liquid-brun.jpg",
+      "dodatne_slike": [],
       "opis": "Eau de Parfum kuće French Avenue. Bogat, postojan miris za svaki dan i posebne prilike.",
       "gornje_note": "",
       "srednje_note": "",
@@ -52,6 +57,7 @@
       "dekant_5ml": 8,
       "dekant_10ml": 15,
       "na_stanju": true,
+      "na_akciji": true,
       "istaknut": true
     },
     {
@@ -60,6 +66,7 @@
       "kategorija": "unisex",
       "vrsta": "Eau de Parfum",
       "slika": "/slike/parfemi/mahd-al-dhahab.jpg",
+      "dodatne_slike": [],
       "opis": "Eau de Parfum kuće Arabiyat Prestige. Bogat, postojan miris za svaki dan i posebne prilike.",
       "gornje_note": "",
       "srednje_note": "",
@@ -70,6 +77,7 @@
       "dekant_5ml": null,
       "dekant_10ml": null,
       "na_stanju": true,
+      "na_akciji": true,
       "istaknut": false
     },
     {
@@ -78,6 +86,7 @@
       "kategorija": "muski",
       "vrsta": "Eau de Parfum",
       "slika": "/slike/parfemi/overdose.jpg",
+      "dodatne_slike": [],
       "opis": "Eau de Parfum kuće Armaf. Bogat, postojan miris za svaki dan i posebne prilike.",
       "gornje_note": "",
       "srednje_note": "",
@@ -88,6 +97,7 @@
       "dekant_5ml": 10,
       "dekant_10ml": 20,
       "na_stanju": true,
+      "na_akciji": false,
       "istaknut": false
     },
     {
@@ -96,6 +106,7 @@
       "kategorija": "unisex",
       "vrsta": "Eau de Parfum",
       "slika": "/slike/parfemi/vintage-radio.jpg",
+      "dodatne_slike": [],
       "opis": "Eau de Parfum kuće Lattafa. Bogat, postojan miris za svaki dan i posebne prilike.",
       "gornje_note": "",
       "srednje_note": "",
@@ -106,6 +117,7 @@
       "dekant_5ml": 8,
       "dekant_10ml": 15,
       "na_stanju": true,
+      "na_akciji": false,
       "istaknut": false
     },
     {
@@ -114,6 +126,7 @@
       "kategorija": "unisex",
       "vrsta": "Extrait de Parfum",
       "slika": "/slike/parfemi/ateeq-nusuk.jpg",
+      "dodatne_slike": [],
       "opis": "Extrait de Parfum kuće Nusuk. Bogat, postojan miris za svaki dan i posebne prilike.",
       "gornje_note": "",
       "srednje_note": "",
@@ -124,6 +137,7 @@
       "dekant_5ml": 8,
       "dekant_10ml": 15,
       "na_stanju": true,
+      "na_akciji": false,
       "istaknut": false
     },
     {
@@ -132,6 +146,7 @@
       "kategorija": "muski",
       "vrsta": "Eau de Parfum",
       "slika": "/slike/parfemi/rayhaan-vantage.jpg",
+      "dodatne_slike": [],
       "opis": "Eau de Parfum kuće Rayhaan. Bogat, postojan miris za svaki dan i posebne prilike.",
       "gornje_note": "",
       "srednje_note": "",
@@ -142,6 +157,7 @@
       "dekant_5ml": 8,
       "dekant_10ml": 15,
       "na_stanju": true,
+      "na_akciji": false,
       "istaknut": false
     },
     {
@@ -150,6 +166,7 @@
       "kategorija": "muski",
       "vrsta": "Eau de Parfum",
       "slika": "/slike/parfemi/rayhaan.jpg",
+      "dodatne_slike": [],
       "opis": "Eau de Parfum kuće Rayhaan. Bogat, postojan miris za svaki dan i posebne prilike.",
       "gornje_note": "",
       "srednje_note": "",
@@ -160,6 +177,7 @@
       "dekant_5ml": 8,
       "dekant_10ml": 15,
       "na_stanju": true,
+      "na_akciji": false,
       "istaknut": false
     }
   ]
