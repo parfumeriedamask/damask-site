@@ -1,8 +1,8 @@
 # Admin panel za Damask Parfumerie
-# Nakon postavljanja sajta na GitHub, upišite naziv repozitorija ispod (npr. damask/sajt).
+# GitHub repozitorij sajta:
 backend:
   name: github
-  repo: VAS-GITHUB-NALOG/damask-sajt
+  repo: parfumeriedamask/damask-site
   branch: main
   commit_messages:
     create: "Novi parfem: {{slug}}"
