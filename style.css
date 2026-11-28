@@ -164,3 +164,17 @@ main { min-height: 60vh; }
 .line > div { min-width: 0; }
 .line .v { overflow-wrap: anywhere; }
 html, body { overflow-x: clip; }
+
+/* Filter po parfemskim kućama */
+.houses { flex-basis: 100%; display: flex; align-items: center; gap: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.houses-label { font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.houses .chip small { color: var(--muted); margin-left: 2px; }
+.houses .chip.on small { color: #d8cbb8; }
+.product .meta a { text-decoration: none; border-bottom: 1px solid var(--line); }
+.product .meta a:hover { border-color: var(--gold); color: var(--ink); }
+@media (max-width: 720px) {
+  .houses { flex-direction: column; align-items: flex-start; }
+  .houses .chips { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: 4px; }
+  .houses .chip { white-space: nowrap; }
+}
+.filters { scroll-margin-top: 90px; }

@@ -5,7 +5,7 @@ const KATEGORIJE = { muski: "Muški", zenski: "Ženski", unisex: "Unisex" };
 const app = document.getElementById("app");
 let PARFEMI = [];
 let POSTAVKE = {};
-let filter = { kat: "sve", dekanti: false, q: "" };
+let filter = { kat: "sve", dekanti: false, q: "", kuca: "" };
 
 const slugify = (s) =>
   s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d")
@@ -70,6 +70,10 @@ function cardHTML(p) {
 function viewKatalog() {
   const chips = [["sve", "Svi"], ...Object.entries(KATEGORIJE)]
     .map(([k, v]) => `<button class="chip ${filter.kat === k ? "on" : ""}" data-kat="${k}">${v}</button>`).join("");
+  const kuce = {};
+  PARFEMI.forEach((p) => { if (p.brend) { const k = slugify(p.brend); kuce[k] = kuce[k] || { naziv: p.brend, broj: 0 }; kuce[k].broj++; } });
+  const kuceChips = Object.entries(kuce).sort((a, b) => a[1].naziv.localeCompare(b[1].naziv, "bs"))
+    .map(([k, v]) => `<button class="chip ${filter.kuca === k ? "on" : ""}" data-kuca="${k}">${esc(v.naziv)} <small>${v.broj}</small></button>`).join("");
   app.innerHTML = `
     <section class="hero">
       <div class="eyebrow">Orijentalni i nišni mirisi</div>
@@ -83,11 +87,21 @@ function viewKatalog() {
           <button class="chip ${filter.dekanti ? "on" : ""}" data-dek="1">Samo dekanti</button>
         </div>
         <input class="search" type="search" placeholder="Pretraži parfem ili brend…" value="${esc(filter.q)}">
+        <div class="houses"><span class="houses-label">Parfemske kuće</span>
+          <div class="chips"><button class="chip ${filter.kuca ? "" : "on"}" data-kuca="">Sve kuće</button>${kuceChips}</div>
+        </div>
       </div>
       <div class="grid" id="grid"></div>
     </div>`;
   renderGrid();
   app.querySelectorAll("[data-kat]").forEach((b) => b.onclick = () => { filter.kat = b.dataset.kat; viewKatalog(); });
+  app.querySelectorAll("[data-kuca]").forEach((b) => b.onclick = () => {
+    filter.kuca = filter.kuca === b.dataset.kuca ? "" : b.dataset.kuca;
+    history.replaceState(null, "", filter.kuca ? `#/kuca/${filter.kuca}` : "#/");
+    viewKatalog();
+  });
+  const aktivna = app.querySelector(".houses .chip.on");
+  if (aktivna && filter.kuca) aktivna.parentElement.scrollLeft = aktivna.offsetLeft - aktivna.parentElement.offsetLeft - 16;
   app.querySelector("[data-dek]").onclick = () => { filter.dekanti = !filter.dekanti; viewKatalog(); };
   app.querySelector(".search").oninput = (e) => { filter.q = e.target.value; renderGrid(); };
 }
@@ -97,6 +111,7 @@ function renderGrid() {
   const list = PARFEMI
     .filter((p) => filter.kat === "sve" || p.kategorija === filter.kat)
     .filter((p) => !filter.dekanti || imaDekante(p))
+    .filter((p) => !filter.kuca || slugify(p.brend || "") === filter.kuca)
     .filter((p) => !q || `${p.naziv} ${p.brend}`.toLowerCase().includes(q))
     .sort((a, b) => (a.na_stanju === false) - (b.na_stanju === false) || (b.istaknut === true) - (a.istaknut === true));
   document.getElementById("grid").innerHTML = list.length
@@ -119,7 +134,7 @@ function viewParfem(slug) {
         ${slike.length > 1 ? `<div class="thumbs">${slike.map((src, i) => `<button data-src="${esc(src)}" class="${i ? "" : "on"}" aria-label="Slika ${i + 1}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
       </div>
       <div>
-        <div class="meta">${esc(p.brend)} · ${esc(p.vrsta || "")} · ${KATEGORIJE[p.kategorija] || ""}</div>
+        <div class="meta"><a href="#/kuca/${slugify(p.brend || "")}" title="Svi parfemi kuće ${esc(p.brend)}">${esc(p.brend)}</a> · ${esc(p.vrsta || "")} · ${KATEGORIJE[p.kategorija] || ""}</div>
         <h1>${esc(p.naziv)}</h1>
         ${p.opis ? `<p class="desc">${esc(p.opis)}</p>` : ""}
         ${notes.length ? `<div class="notes">${notes.map(([k, v]) => `<div><b>${k}:</b> ${esc(v)}</div>`).join("")}</div>` : ""}
@@ -300,7 +315,11 @@ function route() {
   else if (h === "korpa") viewKorpa();
   else if (h === "kako-naruciti") viewKako();
   else if (h === "o-nama") viewONama();
-  else viewKatalog();
+  else if (h.startsWith("kuca/")) {
+    filter.kuca = h.slice(5); viewKatalog();
+    document.querySelector(".filters").scrollIntoView();
+    return;
+  } else { filter.kuca = ""; viewKatalog(); }
   window.scrollTo(0, 0);
 }
 
