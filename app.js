@@ -201,7 +201,7 @@ async function posaljiNarudzbu(e, items, total) {
   const stavke = items.map((i) => `${i.kol} × ${i.p.naziv} (${i.p.brend}), ${i.o.naziv}: ${km(i.ukupno)}`).join("\n");
   btn.disabled = true; btn.textContent = "Šaljem…"; err.hidden = true;
   try {
-    const res = await fetch(`https://formsubmit.co/ajax/${POSTAVKE.email}`, {
+    const res = await fetch(`https://formsubmit.co/ajax/${POSTAVKE.formsubmit_kljuc || POSTAVKE.email}`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({

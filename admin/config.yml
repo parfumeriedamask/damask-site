@@ -55,6 +55,7 @@ collections:
         format: json
         fields:
           - { name: telefon, label: "Telefon (WhatsApp/Viber)", widget: string }
-          - { name: email, label: "Email za narudžbe", widget: string }
+          - { name: email, label: "Email (prikazuje se na sajtu)", widget: string }
+          - { name: formsubmit_kljuc, label: "FormSubmit ključ (iz aktivacijskog mejla)", widget: string, required: false }
           - { name: dostava, label: Dostava i plaćanje, widget: text }
           - { name: o_nama, label: O nama, widget: text }
