@@ -201,3 +201,9 @@ html, body { overflow-x: clip; }
   .filters > .chips, .search { min-width: 0; max-width: 100%; }
 }
 @media (max-width: 720px) { .search { width: 100%; } }
+
+/* Društvene mreže u podnožju */
+.social { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 22px; margin: 18px 0 10px; }
+.social a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); }
+.social a:hover { color: var(--gold-dark); }
+.social svg { flex: none; }

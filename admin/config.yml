@@ -67,5 +67,8 @@ collections:
           - { name: akcija_naslov, label: "Naslov akcije (npr. Black Friday akcija)", widget: string, default: "Akcija" }
           - { name: akcija_podnaslov, label: Podnaslov akcije, widget: string, required: false }
           - { name: postarina, label: Poštarina (KM), widget: number, value_type: float, default: 12 }
+          - { name: instagram, label: Instagram link, widget: string, required: false }
+          - { name: facebook, label: Facebook link, widget: string, required: false }
+          - { name: tiktok, label: TikTok link, widget: string, required: false }
           - { name: dostava, label: Dostava i plaćanje, widget: text }
           - { name: o_nama, label: O nama, widget: text }

@@ -352,6 +352,10 @@ function route() {
   ft.textContent = POSTAVKE.telefon; ft.href = waLink();
   const fm = document.getElementById("foot-mail");
   fm.textContent = POSTAVKE.email; fm.href = `mailto:${POSTAVKE.email}`;
+  [["soc-ig", "instagram"], ["soc-fb", "facebook"], ["soc-tt", "tiktok"]].forEach(([id, k]) => {
+    const el = document.getElementById(id);
+    if (POSTAVKE[k]) el.href = POSTAVKE[k]; else el.remove();
+  });
   document.getElementById("wa-float").href = waLink("Pozdrav, imam pitanje o parfemima.");
   updateCount();
   window.addEventListener("hashchange", route);
