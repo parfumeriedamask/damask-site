@@ -193,3 +193,11 @@ html, body { overflow-x: clip; }
 .chip-sale { border-color: var(--sale); color: var(--sale); }
 .chip-sale.on { background: var(--sale); border-color: var(--sale); color: #fff; }
 .akcija + .wrap { padding-top: clamp(24px, 4vw, 40px); }
+.houses { min-width: 0; max-width: 100%; }
+@media (max-width: 720px) {
+  .houses { align-items: stretch; width: 100%; }
+  .houses .chips { width: 100%; min-width: 0; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .houses .chips::-webkit-scrollbar { display: none; }
+  .filters > .chips, .search { min-width: 0; max-width: 100%; }
+}
+@media (max-width: 720px) { .search { width: 100%; } }
