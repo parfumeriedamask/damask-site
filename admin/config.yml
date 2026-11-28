@@ -37,7 +37,13 @@ collections:
                   - { label: Ženski, value: zenski }
                   - { label: Unisex, value: unisex }
               - { name: vrsta, label: "Vrsta (npr. Eau de Parfum)", widget: string, default: "Eau de Parfum" }
-              - { name: slika, label: Slika, widget: image }
+              - { name: slika, label: Glavna slika, widget: image }
+              - name: dodatne_slike
+                label: Dodatne slike
+                label_singular: sliku
+                widget: list
+                required: false
+                field: { name: slika, label: Slika, widget: image }
               - { name: opis, label: Opis, widget: text, required: false }
               - { name: gornje_note, label: Gornje note, widget: string, required: false }
               - { name: srednje_note, label: Srednje note, widget: string, required: false }
@@ -57,5 +63,6 @@ collections:
           - { name: telefon, label: "Telefon (WhatsApp/Viber)", widget: string }
           - { name: email, label: "Email (prikazuje se na sajtu)", widget: string }
           - { name: formsubmit_kljuc, label: "FormSubmit ključ (iz aktivacijskog mejla)", widget: string, required: false }
+          - { name: postarina, label: Poštarina (KM), widget: number, value_type: float, default: 12 }
           - { name: dostava, label: Dostava i plaćanje, widget: text }
           - { name: o_nama, label: O nama, widget: text }

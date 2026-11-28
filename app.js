@@ -24,6 +24,7 @@ function opcije(p) {
   if (p.dekant_5ml) o.push({ id: "5", naziv: "Dekant 5 ml", opis: "Idealno za isprobavanje", cijena: p.dekant_5ml });
   return o;
 }
+const postarina = () => Number(POSTAVKE.postarina ?? 12) || 0;
 const imaDekante = (p) => !!(p.dekant_5ml || p.dekant_10ml);
 
 // ---------- Korpa (čuva se u pregledniku) ----------
@@ -108,12 +109,15 @@ function viewParfem(slug) {
   if (!p) { app.innerHTML = `<div class="page"><h1>Parfem nije pronađen</h1><a class="btn" href="#/">Nazad na parfeme</a></div>`; return; }
   const nema = p.na_stanju === false;
   const ops = opcije(p);
+  const slike = [p.slika, ...(p.dodatne_slike || []).map((x) => (typeof x === "string" ? x : x && x.slika))].filter(Boolean);
   const notes = [["Gornje note", p.gornje_note], ["Srednje note", p.srednje_note], ["Bazne note", p.bazne_note]].filter(([, v]) => v);
   document.title = `${p.naziv} (${p.brend}) | Damask Parfumerie`;
   app.innerHTML = `<div class="wrap">
     <a class="back" href="#/">← Svi parfemi</a>
     <div class="product">
-      <div class="photo"><img src="${esc(p.slika)}" alt="${esc(p.naziv)}"></div>
+      <div><div class="photo"><img id="main-img" src="${esc(slike[0])}" alt="${esc(p.naziv)}"></div>
+        ${slike.length > 1 ? `<div class="thumbs">${slike.map((src, i) => `<button data-src="${esc(src)}" class="${i ? "" : "on"}" aria-label="Slika ${i + 1}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
+      </div>
       <div>
         <div class="meta">${esc(p.brend)} · ${esc(p.vrsta || "")} · ${KATEGORIJE[p.kategorija] || ""}</div>
         <h1>${esc(p.naziv)}</h1>
@@ -134,6 +138,10 @@ function viewParfem(slug) {
         </div>
       </div>
     </div></div>`;
+  app.querySelectorAll(".thumbs button").forEach((b) => b.onclick = () => {
+    app.querySelector("#main-img").src = b.dataset.src;
+    app.querySelectorAll(".thumbs button").forEach((x) => x.classList.toggle("on", x === b));
+  });
   if (nema) return;
   const kol = app.querySelector("#kol");
   app.querySelectorAll(".qty button").forEach((b) => b.onclick = () => { kol.value = Math.max(1, (parseInt(kol.value) || 1) + +b.dataset.d); });
@@ -146,7 +154,8 @@ function viewParfem(slug) {
 
 function viewKorpa() {
   const items = korpa.detalji();
-  const total = items.reduce((s, i) => s + i.ukupno, 0);
+  const proizvodi = items.reduce((s, i) => s + i.ukupno, 0);
+  const total = proizvodi + postarina();
   if (!items.length) {
     app.innerHTML = `<div class="page"><h1>Korpa</h1><p class="muted">Vaša korpa je prazna.</p><a class="btn" href="#/">Pogledaj parfeme</a></div>`;
     return;
@@ -159,8 +168,10 @@ function viewKorpa() {
           <div class="qty" style="margin-top:6px;width:max-content"><button data-i="${idx}" data-d="-1">−</button><input value="${i.kol}" readonly><button data-i="${idx}" data-d="1">+</button></div></div>
         <div class="r"><div>${km(i.ukupno)}</div><button class="rm" data-rm="${idx}">Ukloni</button></div>
       </div>`).join("")}
-      <div class="total"><span>Ukupno</span><span>${km(total)}</span></div>
-      <p class="small">${esc(POSTAVKE.dostava || "")} Cijenu dostave potvrđujemo prilikom poziva.</p>
+      <div class="sum"><span>Proizvodi</span><span>${km(proizvodi)}</span></div>
+      <div class="sum"><span>Poštarina</span><span>${km(postarina())}</span></div>
+      <div class="total"><span>Ukupno za plaćanje</span><span>${km(total)}</span></div>
+      <p class="small">${esc(POSTAVKE.dostava || "")}</p>
     </div>
     <div class="box">
       <h2>Podaci za dostavu</h2>
@@ -216,7 +227,9 @@ async function posaljiNarudzbu(e, items, total) {
         Grad: `${d.postanski ? d.postanski + " " : ""}${d.grad}`,
         Napomena: d.napomena || "-",
         Proizvodi: stavke,
-        Ukupno: km(total),
+        "Proizvodi ukupno": km(total - postarina()),
+        "Poštarina": km(postarina()),
+        "UKUPNO ZA NAPLATU": km(total),
       }),
     });
     const json = await res.json().catch(() => ({}));
@@ -228,7 +241,7 @@ async function posaljiNarudzbu(e, items, total) {
   } catch (ex) {
     console.error("Narudžba nije poslana:", ex);
     btn.disabled = false; btn.textContent = "Pokušaj ponovo";
-    const txt = `Narudžba ${broj}\n${stavke}\nUkupno: ${km(total)}\n\n${d.ime}, ${d.telefon}\n${d.adresa}, ${d.postanski || ""} ${d.grad}\n${d.napomena || ""}`;
+    const txt = `Narudžba ${broj}\n${stavke}\nPoštarina: ${km(postarina())}\nUkupno: ${km(total)}\n\n${d.ime}, ${d.telefon}\n${d.adresa}, ${d.postanski || ""} ${d.grad}\n${d.napomena || ""}`;
     const poruka = String(ex.message || ex);
     let razlog = "Narudžba se nije poslala.";
     if (/activat/i.test(poruka)) {
