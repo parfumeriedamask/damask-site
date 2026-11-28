@@ -54,6 +54,7 @@ collections:
               - { name: dekant_5ml, label: "Cijena dekanta 5 ml (KM); prazno = ne nudimo", widget: number, value_type: float, required: false }
               - { name: dekant_10ml, label: "Cijena dekanta 10 ml (KM); prazno = ne nudimo", widget: number, value_type: float, required: false }
               - { name: na_stanju, label: Na stanju, widget: boolean, default: true }
+              - { name: na_akciji, label: "Na akciji (prikazuje se na vrhu početne stranice; upišite i Staru cijenu)", widget: boolean, default: false }
               - { name: istaknut, label: Istaknut (prikazuje se prvi), widget: boolean, default: false }
       - name: postavke
         label: Postavke sajta
@@ -63,6 +64,8 @@ collections:
           - { name: telefon, label: "Telefon (WhatsApp/Viber)", widget: string }
           - { name: email, label: "Email (prikazuje se na sajtu)", widget: string }
           - { name: formsubmit_kljuc, label: "FormSubmit ključ (iz aktivacijskog mejla)", widget: string, required: false }
+          - { name: akcija_naslov, label: "Naslov akcije (npr. Black Friday akcija)", widget: string, default: "Akcija" }
+          - { name: akcija_podnaslov, label: Podnaslov akcije, widget: string, required: false }
           - { name: postarina, label: Poštarina (KM), widget: number, value_type: float, default: 12 }
           - { name: dostava, label: Dostava i plaćanje, widget: text }
           - { name: o_nama, label: O nama, widget: text }

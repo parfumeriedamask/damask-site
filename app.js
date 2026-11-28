@@ -5,7 +5,7 @@ const KATEGORIJE = { muski: "Muški", zenski: "Ženski", unisex: "Unisex" };
 const app = document.getElementById("app");
 let PARFEMI = [];
 let POSTAVKE = {};
-let filter = { kat: "sve", dekanti: false, q: "", kuca: "" };
+let filter = { kat: "sve", dekanti: false, q: "", kuca: "", akcija: false };
 
 const slugify = (s) =>
   s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d")
@@ -55,7 +55,7 @@ function cardHTML(p) {
   const popust = p.stara_cijena && p.stara_cijena > p.cijena ? Math.round((1 - p.cijena / p.stara_cijena) * 100) : 0;
   const nema = p.na_stanju === false;
   return `<a class="card" href="#/parfem/${p.slug}">
-    ${popust && !nema ? `<span class="badge">-${popust}%</span>` : ""}
+    ${!nema && (popust || p.na_akciji) ? `<span class="badge">${p.na_akciji ? "Akcija" : ""}${p.na_akciji && popust ? " " : ""}${popust ? `-${popust}%` : ""}</span>` : ""}
     ${nema ? `<span class="badge out">Nema na stanju</span>` : ""}
     <div class="img"><img src="${esc(p.slika)}" alt="${esc(p.naziv)}" loading="lazy"></div>
     <div class="body">
@@ -74,7 +74,14 @@ function viewKatalog() {
   PARFEMI.forEach((p) => { if (p.brend) { const k = slugify(p.brend); kuce[k] = kuce[k] || { naziv: p.brend, broj: 0 }; kuce[k].broj++; } });
   const kuceChips = Object.entries(kuce).sort((a, b) => a[1].naziv.localeCompare(b[1].naziv, "bs"))
     .map(([k, v]) => `<button class="chip ${filter.kuca === k ? "on" : ""}" data-kuca="${k}">${esc(v.naziv)} <small>${v.broj}</small></button>`).join("");
+  const akcije = PARFEMI.filter((p) => p.na_akciji && p.na_stanju !== false);
   app.innerHTML = `
+    ${akcije.length ? `<section class="akcija"><div class="wrap">
+      <div class="akcija-head"><div><span class="eyebrow">Sniženje</span><h2>${esc(POSTAVKE.akcija_naslov || "Akcija")}</h2>
+        ${POSTAVKE.akcija_podnaslov ? `<p>${esc(POSTAVKE.akcija_podnaslov)}</p>` : ""}</div>
+        <a href="#/" class="akcija-all" data-akcija-all>Sve akcije (${akcije.length}) →</a></div>
+      <div class="akcija-row">${akcije.map(cardHTML).join("")}</div>
+    </div></section>` : ""}
     <section class="hero">
       <div class="eyebrow">Orijentalni i nišni mirisi</div>
       <h1>Miris koji ostaje upamćen</h1>
@@ -85,6 +92,7 @@ function viewKatalog() {
       <div class="filters">
         <div class="chips">${chips}
           <button class="chip ${filter.dekanti ? "on" : ""}" data-dek="1">Samo dekanti</button>
+          ${akcije.length ? `<button class="chip chip-sale ${filter.akcija ? "on" : ""}" data-akc="1">Akcija</button>` : ""}
         </div>
         <input class="search" type="search" placeholder="Pretraži parfem ili brend…" value="${esc(filter.q)}">
         <div class="houses"><span class="houses-label">Parfemske kuće</span>
@@ -102,6 +110,10 @@ function viewKatalog() {
   });
   const aktivna = app.querySelector(".houses .chip.on");
   if (aktivna && filter.kuca) aktivna.parentElement.scrollLeft = aktivna.offsetLeft - aktivna.parentElement.offsetLeft - 16;
+  const akc = app.querySelector("[data-akc]");
+  if (akc) akc.onclick = () => { filter.akcija = !filter.akcija; viewKatalog(); };
+  const sveAkc = app.querySelector("[data-akcija-all]");
+  if (sveAkc) sveAkc.onclick = (e) => { e.preventDefault(); filter.akcija = true; viewKatalog(); app.querySelector(".filters").scrollIntoView({ behavior: "smooth" }); };
   app.querySelector("[data-dek]").onclick = () => { filter.dekanti = !filter.dekanti; viewKatalog(); };
   app.querySelector(".search").oninput = (e) => { filter.q = e.target.value; renderGrid(); };
 }
@@ -111,9 +123,10 @@ function renderGrid() {
   const list = PARFEMI
     .filter((p) => filter.kat === "sve" || p.kategorija === filter.kat)
     .filter((p) => !filter.dekanti || imaDekante(p))
+    .filter((p) => !filter.akcija || p.na_akciji)
     .filter((p) => !filter.kuca || slugify(p.brend || "") === filter.kuca)
     .filter((p) => !q || `${p.naziv} ${p.brend}`.toLowerCase().includes(q))
-    .sort((a, b) => (a.na_stanju === false) - (b.na_stanju === false) || (b.istaknut === true) - (a.istaknut === true));
+    .sort((a, b) => (a.na_stanju === false) - (b.na_stanju === false) || (b.na_akciji === true) - (a.na_akciji === true) || (b.istaknut === true) - (a.istaknut === true));
   document.getElementById("grid").innerHTML = list.length
     ? list.map(cardHTML).join("")
     : `<p class="empty">Nema parfema za odabrani filter.</p>`;
