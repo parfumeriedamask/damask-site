@@ -18,16 +18,17 @@ const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 const abs = (u) => (/^https?:/.test(u) ? u : SITE + (u.startsWith("/") ? u : "/" + u));
 const kratko = (s, n = 160) => { s = String(s || "").replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s; };
 
+const kanon = (url) => SITE + (url === "/" ? "/" : url + "/");
 function stranica({ url, naslov, opis, slika, sirina, visina, tip = "website", jsonld }) {
   const verif = (postavke.google_verifikacija || "").trim();
   const seo = `<!--SEO-->
-  <link rel="canonical" href="${SITE}${url}">
+  <link rel="canonical" href="${kanon(url)}">
   <meta property="og:type" content="${tip}">
   <meta property="og:site_name" content="Damask Parfumerie">
   <meta property="og:locale" content="bs_BA">
   <meta property="og:title" content="${esc(naslov)}">
   <meta property="og:description" content="${esc(opis)}">
-  <meta property="og:url" content="${SITE}${url}">
+  <meta property="og:url" content="${kanon(url)}">
   <meta property="og:image" content="${esc(abs(slika))}">
   ${sirina ? `<meta property="og:image:width" content="${sirina}">\n  <meta property="og:image:height" content="${visina}">` : ""}
   <meta name="twitter:card" content="summary_large_image">
@@ -65,9 +66,9 @@ for (const p of parfemi) {
     url, naslov: `${p.naziv} – ${p.brend} | ${cijena} | Damask Parfumerie`, opis, slika: p.slika, sirina: 800, visina: 800, tip: "product",
     jsonld: {
       "@context": "https://schema.org", "@type": "Product", name: `${p.brend} ${p.naziv}`, brand: { "@type": "Brand", name: p.brend },
-      image: abs(p.slika), description: kratko(p.opis, 400), url: SITE + url,
+      image: abs(p.slika), description: kratko(p.opis, 400), url: kanon(url),
       offers: {
-        "@type": "Offer", price: p.cijena, priceCurrency: "BAM", url: SITE + url,
+        "@type": "Offer", price: p.cijena, priceCurrency: "BAM", url: kanon(url),
         availability: p.na_stanju === false ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
       },
     },
@@ -96,6 +97,6 @@ for (const [url, [naslov, opis]] of Object.entries(ostale)) {
 const danas = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${danas}</lastmod></url>`).join("\n") + "\n</urlset>\n");
+  urls.map((u) => `  <url><loc>${kanon(u)}</loc><lastmod>${danas}</lastmod></url>`).join("\n") + "\n</urlset>\n");
 
 console.log(`Napravljeno: ${urls.length} stranica + sitemap.xml (${SITE})`);
