@@ -207,3 +207,115 @@ html, body { overflow-x: clip; }
 .social a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); }
 .social a:hover { color: var(--gold-dark); }
 .social svg { flex: none; }
+
+/* ===== Čitljivija slova ===== */
+:root { --muted: #6f6256; --ink: #231a14; }
+body { font-weight: 400; font-size: 16.5px; }
+.hero p, .product .desc, .small, .opt .t small, .line .v { color: #5e5248; }
+.small { font-size: 14px; }
+.card .brandname { color: #6f6256; font-weight: 500; }
+.card .dek { color: var(--gold-dark); font-weight: 500; }
+nav { font-weight: 500; }
+.form label { color: #5e5248; font-weight: 500; }
+
+/* ===== Filteri ===== */
+.filters { flex-direction: column; align-items: stretch; gap: 14px; }
+.frow { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: space-between; }
+.chip small { color: var(--muted); margin-left: 2px; font-size: 12px; }
+.chip.on small { color: #d8cbb8; }
+.chip:disabled { opacity: .4; cursor: default; }
+.flabel { font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); white-space: nowrap; font-weight: 500; }
+.sort { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+.sort select { padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); cursor: pointer; }
+.houses { padding-top: 0; border-top: 0; }
+.price-filter { justify-content: flex-start; gap: 16px; }
+.range { position: relative; flex: 1; max-width: 360px; min-width: 180px; height: 28px; }
+.range-track { position: absolute; left: 0; right: 0; top: 12px; height: 4px; border-radius: 2px; background: var(--line); }
+.range-fill { position: absolute; top: 0; bottom: 0; background: var(--ink); border-radius: 2px; }
+.range input { position: absolute; left: 0; width: 100%; top: 0; height: 28px; margin: 0; background: none; pointer-events: none; -webkit-appearance: none; appearance: none; }
+.range input::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); cursor: grab; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+.range input::-moz-range-thumb { pointer-events: auto; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); cursor: grab; }
+.range input::-webkit-slider-runnable-track { background: none; }
+.range-val { font-weight: 500; white-space: nowrap; }
+.result-bar { display: flex; justify-content: space-between; align-items: center; margin: -14px 0 18px; font-size: 14px; color: var(--muted); }
+.linkbtn { border: 0; background: none; color: var(--sale); cursor: pointer; font-size: 14px; text-decoration: underline; padding: 0; }
+@media (max-width: 720px) {
+  .frow { flex-direction: column; align-items: stretch; }
+  .frow > .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .frow > .chips::-webkit-scrollbar { display: none; }
+  .frow > .chips .chip { white-space: nowrap; }
+  .sort { justify-content: space-between; }
+  .sort select { flex: 1; }
+  .price-filter { flex-direction: column; align-items: stretch; gap: 4px; }
+  .range { max-width: none; }
+}
+
+/* ===== Besplatna dostava (kombi) ===== */
+.ship { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px 14px; margin-bottom: 26px; }
+.ship.free { border-color: #9bbf8a; background: #f1f6ec; }
+.ship-text { font-size: 16px; margin-bottom: 16px; }
+.ship-track { position: relative; height: 8px; border-radius: 4px; background: var(--line); margin: 10px 14px 12px; }
+.ship-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: linear-gradient(90deg, var(--gold), var(--gold-dark)); transition: width .5s; }
+.ship.free .ship-fill { background: #4f8a3a; }
+.ship-van { position: absolute; top: -27px; transform: translateX(-50%); color: var(--ink); transition: left .5s; line-height: 0; }
+.ship.free .ship-van { color: #4f8a3a; }
+.ship-dot { position: absolute; top: 50%; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid var(--line); transform: translate(-50%, -50%); }
+.ship-dot.on { border-color: var(--gold-dark); background: var(--gold); }
+.ship.free .ship-dot.on { border-color: #4f8a3a; background: #4f8a3a; }
+.ship-note { font-size: 13px; color: var(--muted); }
+.free-tag { color: #3d7a2a; }
+
+/* ===== Korpa ===== */
+.line a.n { font: 600 20px/1.1 var(--serif); text-decoration: none; display: block; }
+.line a.n:hover { color: var(--gold-dark); text-decoration: underline; }
+.qty.sm { margin-top: 6px; width: max-content; }
+.qty button:disabled { opacity: .3; cursor: default; }
+
+/* ===== Profil mirisa ===== */
+.desc p { margin: 0 0 10px; }
+.profile { margin-top: 26px; padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 6px; }
+.profile h3 { font: 600 22px var(--serif); margin: 0 0 10px; }
+.prof-row { display: grid; grid-template-columns: 140px 1fr; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); align-items: center; font-size: 15px; }
+.profile h3 + .prof-row { border-top: 0; }
+.prof-k { color: var(--muted); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; font-weight: 500; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); color: #b3a698; font-size: 13px; }
+.tag.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.meter { display: flex; align-items: center; gap: 10px; }
+.bars { display: inline-flex; gap: 3px; }
+.bars i { width: 22px; height: 6px; border-radius: 3px; background: var(--line); }
+.bars i.on { background: var(--gold); }
+@media (max-width: 480px) { .prof-row { grid-template-columns: 1fr; gap: 4px; } }
+
+/* ===== Utisci kupaca ===== */
+.reviews { background: var(--card); border-top: 1px solid var(--line); padding: clamp(36px, 6vw, 64px) 0; }
+.sec-head { text-align: center; margin-bottom: 26px; }
+.sec-head .eyebrow, .page .eyebrow { font-size: 11px; letter-spacing: .4em; text-transform: uppercase; color: var(--gold-dark); font-weight: 500; }
+.sec-head h2 { font: 500 clamp(30px, 4vw, 42px) var(--serif); margin: 6px 0 0; }
+.reviews-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 280px); gap: 18px; overflow-x: auto; padding-bottom: 10px; scroll-snap-type: x mandatory; }
+.review { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; scroll-snap-align: start; display: flex; flex-direction: column; }
+.review-img { border: 0; padding: 0; cursor: zoom-in; background: #f3ede5; }
+.review-img img { width: 100%; max-height: 420px; object-fit: cover; object-position: top; }
+.review blockquote { margin: 0; padding: 16px 18px 6px; font-size: 15px; line-height: 1.55; }
+.stars { color: var(--gold); letter-spacing: 2px; margin-bottom: 6px; }
+.review figcaption { padding: 6px 18px 16px; font-weight: 500; font-size: 14px; margin-top: auto; }
+.review figcaption span { color: var(--muted); font-weight: 400; }
+.lightbox { position: fixed; inset: 0; background: rgba(20,14,10,.88); z-index: 50; display: grid; place-items: center; padding: 20px; cursor: zoom-out; }
+.lightbox img { max-width: 100%; max-height: 92vh; border-radius: 6px; }
+.lightbox button { position: absolute; top: 14px; right: 18px; border: 0; background: none; color: #fff; font-size: 38px; cursor: pointer; }
+
+/* ===== Kako naručiti ===== */
+.page.text { max-width: 860px; }
+.steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 26px 0 40px; }
+.steps li { padding: 22px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; display: flex; gap: 16px; align-items: flex-start; }
+.steps li::before { content: none; }
+.step-n { flex: none; font: 600 15px var(--sans); letter-spacing: .08em; color: #fff; background: var(--ink); border-radius: 6px; padding: 7px 9px; line-height: 1; }
+.steps h3 { font: 600 19px/1.2 var(--sans); margin: 0 0 6px; }
+.steps p { margin: 0; color: #5e5248; font-size: 15px; }
+.info-grid { display: grid; gap: 16px; }
+.info { border-top: 1px solid var(--line); padding-top: 18px; }
+.info h2 { margin: 0 0 6px; font: 600 22px var(--serif); }
+.info p { margin: 0; }
+@media (max-width: 640px) { .steps { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .price-filter .range { flex: none; width: 100%; height: 28px; min-width: 0; } .price-filter { gap: 8px; } }
+.frow, .frow > * { min-width: 0; max-width: 100%; }

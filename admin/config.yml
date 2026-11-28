@@ -48,6 +48,28 @@ collections:
               - { name: gornje_note, label: Gornje note, widget: string, required: false }
               - { name: srednje_note, label: Srednje note, widget: string, required: false }
               - { name: bazne_note, label: Bazne note, widget: string, required: false }
+              - { name: mirisna_porodica, label: "Mirisna porodica (npr. Orijentalni gurmanski)", widget: string, required: false }
+              - name: sezona
+                label: Sezona
+                widget: select
+                multiple: true
+                required: false
+                options:
+                  - { label: Proljeće, value: proljece }
+                  - { label: Ljeto, value: ljeto }
+                  - { label: Jesen, value: jesen }
+                  - { label: Zima, value: zima }
+              - name: doba_dana
+                label: Doba dana
+                widget: select
+                multiple: true
+                required: false
+                options:
+                  - { label: Dan, value: dan }
+                  - { label: Noć, value: noc }
+              - { name: prilike, label: "Prilike (npr. Posao, izlasci, posebne prilike)", widget: string, required: false }
+              - { name: postojanost, label: Postojanost, widget: select, required: false, options: [blaga, umjerena, jaka, vrlo jaka] }
+              - { name: sirenje, label: Širenje mirisa, widget: select, required: false, options: [blaga, umjerena, jaka, vrlo jaka] }
               - { name: flakon_ml, label: Veličina flakona (ml), widget: number, value_type: int, default: 100 }
               - { name: cijena, label: Cijena flakona (KM), widget: number, value_type: float }
               - { name: stara_cijena, label: "Stara cijena (KM), za prikaz sniženja; ostavite prazno ako nema sniženja", widget: number, value_type: float, required: false }
@@ -67,8 +89,31 @@ collections:
           - { name: akcija_naslov, label: "Naslov akcije (npr. Black Friday akcija)", widget: string, default: "Akcija" }
           - { name: akcija_podnaslov, label: Podnaslov akcije, widget: string, required: false }
           - { name: postarina, label: Poštarina (KM), widget: number, value_type: float, default: 12 }
+          - { name: besplatna_dostava_parfema, label: "Besplatna dostava od koliko parfema (flakona); 0 = isključeno", widget: number, value_type: int, default: 3 }
           - { name: instagram, label: Instagram link, widget: string, required: false }
           - { name: facebook, label: Facebook link, widget: string, required: false }
           - { name: tiktok, label: TikTok link, widget: string, required: false }
           - { name: dostava, label: Dostava i plaćanje, widget: text }
           - { name: o_nama, label: O nama, widget: text }
+          - { name: goatcounter, label: "Statistika: GoatCounter kod (npr. parfumerijadamask)", widget: string, required: false }
+          - { name: google_verifikacija, label: "Google Search Console kod (google-site-verification)", widget: string, required: false }
+      - name: utisci
+        label: Utisci kupaca
+        file: data/utisci.json
+        format: json
+        media_folder: /slike/utisci
+        public_folder: /slike/utisci
+        fields:
+          - name: utisci
+            label: Utisci
+            label_singular: utisak
+            widget: list
+            add_to_top: true
+            required: false
+            summary: "{{fields.ime}} {{fields.tekst}}"
+            fields:
+              - { name: slika, label: "Screenshot poruke ili recenzije", widget: image, required: false }
+              - { name: tekst, label: "Tekst utiska (ako nema screenshota)", widget: text, required: false }
+              - { name: ime, label: "Ime kupca (npr. Amra, Sarajevo)", widget: string, required: false }
+              - { name: izvor, label: "Izvor (Instagram, WhatsApp...)", widget: string, required: false }
+              - { name: ocjena, label: "Ocjena (1-5 zvjezdica)", widget: number, value_type: int, min: 1, max: 5, required: false }

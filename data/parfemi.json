@@ -7,10 +7,10 @@
       "vrsta": "Eau de Parfum",
       "slika": "/slike/parfemi/khamrah-qahwa.jpg",
       "dodatne_slike": [],
-      "opis": "Eau de Parfum kuće Lattafa. Bogat, postojan miris za svaki dan i posebne prilike.",
-      "gornje_note": "",
-      "srednje_note": "",
-      "bazne_note": "",
+      "opis": "Khamrah Qahwa je toplija, „kafena“ verzija čuvenog Khamraha. Otvara se začinima, cimetom, kardamomom i đumbirom, a zatim prelazi u slatki pralin i kandirano voće.\n\nU bazi se osjeti pržena kafa s vanilijom i tonkom, pa miris podsjeća na kafu sa slatkišem uz kamin. Idealan za hladne dane i večernje izlaske.",
+      "gornje_note": "Cimet, kardamom, đumbir",
+      "srednje_note": "Pralin, kandirano voće, bijelo cvijeće",
+      "bazne_note": "Kafa, vanilija, tonka, benzoin, mošus",
       "flakon_ml": 100,
       "cijena": 65,
       "stara_cijena": 90,
@@ -18,7 +18,18 @@
       "dekant_10ml": 10,
       "na_stanju": true,
       "na_akciji": true,
-      "istaknut": true
+      "istaknut": true,
+      "mirisna_porodica": "Orijentalni gurmanski",
+      "sezona": [
+        "jesen",
+        "zima"
+      ],
+      "doba_dana": [
+        "noc"
+      ],
+      "prilike": "Večernji izlasci, druženja, zimski dani",
+      "postojanost": "vrlo jaka",
+      "sirenje": "jaka"
     },
     {
       "naziv": "Hawas Elixir",
@@ -27,10 +38,10 @@
       "vrsta": "Eau de Parfum",
       "slika": "/slike/parfemi/hawas-elixir.jpg",
       "dodatne_slike": [],
-      "opis": "Eau de Parfum kuće Rasasi. Bogat, postojan miris za svaki dan i posebne prilike.",
-      "gornje_note": "",
-      "srednje_note": "",
-      "bazne_note": "",
+      "opis": "Hawas Elixir je tamnija i slađa verzija popularnog Hawasa. Svježe otvaranje mente, bergamota i pelina brzo se spaja s tamnom čokoladom i lavandom.\n\nBaza od vanilije, tonke i bijelog mošusa daje mu mekan, zavodljiv trag. Odličan izbor za one koji vole slatke mirise koji ipak djeluju uredno i svježe.",
+      "gornje_note": "Menta, bergamot, pelin",
+      "srednje_note": "Tamna čokolada, lavanda, benzoin",
+      "bazne_note": "Vanilija, tonka, bijeli mošus",
       "flakon_ml": 100,
       "cijena": 90,
       "stara_cijena": 110,
@@ -38,7 +49,20 @@
       "dekant_10ml": 15,
       "na_stanju": true,
       "na_akciji": false,
-      "istaknut": true
+      "istaknut": true,
+      "mirisna_porodica": "Aromatični gurmanski",
+      "sezona": [
+        "jesen",
+        "zima",
+        "proljece"
+      ],
+      "doba_dana": [
+        "dan",
+        "noc"
+      ],
+      "prilike": "Svakodnevno, posao, izlasci",
+      "postojanost": "jaka",
+      "sirenje": "umjerena"
     },
     {
       "naziv": "Liquid Brun",
@@ -47,10 +71,10 @@
       "vrsta": "Eau de Parfum",
       "slika": "/slike/parfemi/liquid-brun.jpg",
       "dodatne_slike": [],
-      "opis": "Eau de Parfum kuće French Avenue. Bogat, postojan miris za svaki dan i posebne prilike.",
-      "gornje_note": "",
-      "srednje_note": "",
-      "bazne_note": "",
+      "opis": "Liquid Brun je topao, začinjen i kremast miris. Otvara se cimetom, kardamomom i cvijetom narandže, a srce mu je bogata burbon vanilija s dašcima smole elemi.\n\nU bazi se spajaju pralin, gvajak drvo i ambroksan, pa miris ostavlja luksuzan, sladak trag koji se pamti.",
+      "gornje_note": "Cimet, cvijet narandže, kardamom, bergamot",
+      "srednje_note": "Burbon vanilija, elemi",
+      "bazne_note": "Pralin, ambroksan, mošus, gvajak drvo",
       "flakon_ml": 100,
       "cijena": 85,
       "stara_cijena": 100,
@@ -58,7 +82,18 @@
       "dekant_10ml": 15,
       "na_stanju": true,
       "na_akciji": true,
-      "istaknut": true
+      "istaknut": true,
+      "mirisna_porodica": "Orijentalni vanilijski",
+      "sezona": [
+        "jesen",
+        "zima"
+      ],
+      "doba_dana": [
+        "noc"
+      ],
+      "prilike": "Večernji izlasci, posebne prilike",
+      "postojanost": "jaka",
+      "sirenje": "jaka"
     },
     {
       "naziv": "Mahd Al Dhahab",
@@ -67,10 +102,10 @@
       "vrsta": "Eau de Parfum",
       "slika": "/slike/parfemi/mahd-al-dhahab.jpg",
       "dodatne_slike": [],
-      "opis": "Eau de Parfum kuće Arabiyat Prestige. Bogat, postojan miris za svaki dan i posebne prilike.",
-      "gornje_note": "",
-      "srednje_note": "",
-      "bazne_note": "",
+      "opis": "Mahd Al Dhahab („Zlatna kolijevka“) otvara se sočno i voćno, grejpfrutom, bergamotom i crvenim bobicama. U srcu su žalfija, čempres i đumbir koji mu daju aromatičan karakter.\n\nBaza od sandalovine, pačulija, vanilije i ambre ostavlja topao, drvenast trag. Svestran unisex miris za cijelu godinu.",
+      "gornje_note": "Grejpfrut, bergamot, crvene bobice, kleka",
+      "srednje_note": "Muškatna žalfija, čempres, đumbir",
+      "bazne_note": "Sandalovina, pačuli, vanilija, ambra",
       "flakon_ml": 100,
       "cijena": 119,
       "stara_cijena": 140,
@@ -78,7 +113,20 @@
       "dekant_10ml": null,
       "na_stanju": true,
       "na_akciji": true,
-      "istaknut": false
+      "istaknut": false,
+      "mirisna_porodica": "Drvenasto-voćni",
+      "sezona": [
+        "proljece",
+        "jesen",
+        "zima"
+      ],
+      "doba_dana": [
+        "dan",
+        "noc"
+      ],
+      "prilike": "Svakodnevno, posao, izlasci",
+      "postojanost": "jaka",
+      "sirenje": "umjerena"
     },
     {
       "naziv": "Club de Nuit Overdose",
@@ -87,10 +135,10 @@
       "vrsta": "Eau de Parfum",
       "slika": "/slike/parfemi/overdose.jpg",
       "dodatne_slike": [],
-      "opis": "Eau de Parfum kuće Armaf. Bogat, postojan miris za svaki dan i posebne prilike.",
-      "gornje_note": "",
-      "srednje_note": "",
-      "bazne_note": "",
+      "opis": "Club de Nuit Overdose je pojačana verzija legendarnog Club de Nuit Intense. Otvara se ananasom, mandarinom i bergamotom, a zatim prelazi u šljivu, cvijet vanilije i hrastovu mahovinu.\n\nBaza od pačulija, ambre i tonke čini ga dubokim i muževnim. Snažan miris koji se primijeti čim uđete u prostoriju.",
+      "gornje_note": "Ananas, mandarina, bergamot",
+      "srednje_note": "Šljiva, cvijet vanilije, hrastova mahovina",
+      "bazne_note": "Pačuli, ambra, tonka, puderaste note",
       "flakon_ml": 100,
       "cijena": 119,
       "stara_cijena": 140,
@@ -98,7 +146,20 @@
       "dekant_10ml": 20,
       "na_stanju": true,
       "na_akciji": false,
-      "istaknut": false
+      "istaknut": false,
+      "mirisna_porodica": "Voćno-drvenasti chypre",
+      "sezona": [
+        "proljece",
+        "jesen",
+        "zima"
+      ],
+      "doba_dana": [
+        "dan",
+        "noc"
+      ],
+      "prilike": "Izlasci, posebne prilike, posao",
+      "postojanost": "vrlo jaka",
+      "sirenje": "jaka"
     },
     {
       "naziv": "Vintage Radio",
@@ -107,10 +168,10 @@
       "vrsta": "Eau de Parfum",
       "slika": "/slike/parfemi/vintage-radio.jpg",
       "dodatne_slike": [],
-      "opis": "Eau de Parfum kuće Lattafa. Bogat, postojan miris za svaki dan i posebne prilike.",
-      "gornje_note": "",
-      "srednje_note": "",
-      "bazne_note": "",
+      "opis": "Vintage Radio je kremast, drvenast miris s aromatičnim otvaranjem lavande, žalfije i bergamota. U srcu su šljiva, palo santo i crni biber.\n\nBaza od sandalovine i drveta ambre daje mu mekan, topao i elegantan završetak. Unisex miris s retro šarmom, prijatan i nenametljiv.",
+      "gornje_note": "Lavanda, žalfija, bergamot",
+      "srednje_note": "Šljiva, palo santo, crni biber",
+      "bazne_note": "Sandalovina, drvo ambre",
       "flakon_ml": 100,
       "cijena": 75,
       "stara_cijena": 100,
@@ -118,7 +179,20 @@
       "dekant_10ml": 15,
       "na_stanju": true,
       "na_akciji": false,
-      "istaknut": false
+      "istaknut": false,
+      "mirisna_porodica": "Drvenasto-aromatični",
+      "sezona": [
+        "proljece",
+        "jesen",
+        "zima"
+      ],
+      "doba_dana": [
+        "dan",
+        "noc"
+      ],
+      "prilike": "Svakodnevno, posao, druženja",
+      "postojanost": "umjerena",
+      "sirenje": "umjerena"
     },
     {
       "naziv": "Ateeq",
@@ -127,10 +201,10 @@
       "vrsta": "Extrait de Parfum",
       "slika": "/slike/parfemi/ateeq-nusuk.jpg",
       "dodatne_slike": [],
-      "opis": "Extrait de Parfum kuće Nusuk. Bogat, postojan miris za svaki dan i posebne prilike.",
-      "gornje_note": "",
-      "srednje_note": "",
-      "bazne_note": "",
+      "opis": "Ateeq („Stari, plemeniti“) je bogat extrait s medom, cimetom i ambrom na otvaranju, osvježen grejpfrutom. Srce je dimljeno i aromatično, s duhanom, lavandom i jasminom.\n\nU bazi su vanilija, orhideja, kedar, kumarin i tonka. Raskošan, topao miris za hladne dane i večeri.",
+      "gornje_note": "Med, cimet, ambra, grejpfrut",
+      "srednje_note": "Duhan, lavanda, jasmin",
+      "bazne_note": "Vanilija, orhideja, kedar, kumarin, tonka, mošus",
       "flakon_ml": 100,
       "cijena": 85,
       "stara_cijena": 100,
@@ -138,7 +212,18 @@
       "dekant_10ml": 15,
       "na_stanju": true,
       "na_akciji": false,
-      "istaknut": false
+      "istaknut": false,
+      "mirisna_porodica": "Orijentalni duhanski",
+      "sezona": [
+        "jesen",
+        "zima"
+      ],
+      "doba_dana": [
+        "noc"
+      ],
+      "prilike": "Večernji izlasci, posebne prilike",
+      "postojanost": "vrlo jaka",
+      "sirenje": "jaka"
     },
     {
       "naziv": "Vantage",
@@ -147,10 +232,10 @@
       "vrsta": "Eau de Parfum",
       "slika": "/slike/parfemi/rayhaan-vantage.jpg",
       "dodatne_slike": [],
-      "opis": "Eau de Parfum kuće Rayhaan. Bogat, postojan miris za svaki dan i posebne prilike.",
-      "gornje_note": "",
-      "srednje_note": "",
-      "bazne_note": "",
+      "opis": "Rayhaan Vantage je topao, začinjen miris s otvaranjem ružičastog bibera, kardamoma i bergamota. U srcu su tamjan, smirna i kleka koji mu daju dimljen, orijentalni karakter.\n\nBaza od kedra i pačulija ostavlja suh, drvenast trag. Ozbiljan i elegantan miris za hladnije dane.",
+      "gornje_note": "Ružičasti biber, kardamom, bergamot",
+      "srednje_note": "Tamjan, smirna, kleka",
+      "bazne_note": "Kedar, pačuli",
       "flakon_ml": 100,
       "cijena": 85,
       "stara_cijena": 100,
@@ -158,7 +243,19 @@
       "dekant_10ml": 15,
       "na_stanju": true,
       "na_akciji": false,
-      "istaknut": false
+      "istaknut": false,
+      "mirisna_porodica": "Ambra, začinski",
+      "sezona": [
+        "jesen",
+        "zima"
+      ],
+      "doba_dana": [
+        "dan",
+        "noc"
+      ],
+      "prilike": "Posao, izlasci, posebne prilike",
+      "postojanost": "jaka",
+      "sirenje": "umjerena"
     },
     {
       "naziv": "Rayhaan",
@@ -167,10 +264,10 @@
       "vrsta": "Eau de Parfum",
       "slika": "/slike/parfemi/rayhaan.jpg",
       "dodatne_slike": [],
-      "opis": "Eau de Parfum kuće Rayhaan. Bogat, postojan miris za svaki dan i posebne prilike.",
-      "gornje_note": "",
-      "srednje_note": "",
-      "bazne_note": "",
+      "opis": "Aromatičan i začinjen muški miris. Svježe otvaranje kruške, lavande, mente i bergamota prelazi u srce od cimeta, žalfije i kumina.\n\nBaza od vanilije, ambre, pačulija i kedra daje mu topao, sladak i zavodljiv trag koji dugo traje. Odličan za večernje izlaske u hladnijem dijelu godine.",
+      "gornje_note": "Kruška, lavanda, menta, bergamot",
+      "srednje_note": "Cimet, muškatna žalfija, kumin",
+      "bazne_note": "Vanilija, ambra, pačuli, kedar",
       "flakon_ml": 100,
       "cijena": 85,
       "stara_cijena": 100,
@@ -178,7 +275,18 @@
       "dekant_10ml": 15,
       "na_stanju": true,
       "na_akciji": false,
-      "istaknut": false
+      "istaknut": false,
+      "mirisna_porodica": "Aromatični začinski",
+      "sezona": [
+        "jesen",
+        "zima"
+      ],
+      "doba_dana": [
+        "noc"
+      ],
+      "prilike": "Večernji izlasci, druženja",
+      "postojanost": "jaka",
+      "sirenje": "jaka"
     }
   ]
 }
