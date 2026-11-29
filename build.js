@@ -24,7 +24,7 @@ function stranica({ url, naslov, opis, slika, sirina, visina, tip = "website", j
   const seo = `<!--SEO-->
   <link rel="canonical" href="${kanon(url)}">
   <meta property="og:type" content="${tip}">
-  <meta property="og:site_name" content="Damask Parfumerie">
+  <meta property="og:site_name" content="Parfumerija Damask">
   <meta property="og:locale" content="bs_BA">
   <meta property="og:title" content="${esc(naslov)}">
   <meta property="og:description" content="${esc(opis)}">
@@ -52,8 +52,24 @@ const OG = { slika: "/slike/og-image.jpg", sirina: 1200, visina: 630 };
 
 // Početna (zamijeni i u samom index.html, zbog Google koda)
 fs.writeFileSync(path.join(ROOT, "index.html"), stranica({
-  url: "/", naslov: "Damask Parfumerie | Orijentalni parfemi i dekanti",
-  opis: "Originalni flakoni i dekanti od 5 ml i 10 ml. Dostava u cijeloj BiH, plaćanje pouzećem.", ...OG,
+  url: "/", naslov: "Parfumerija Damask (Damask Parfumerie) | Orijentalni parfemi i dekanti",
+  opis: "Parfumerija Damask – online parfumerija u BiH. Originalni parfemi i dekanti od 5 ml i 10 ml, dostava u cijeloj BiH, plaćanje pouzećem.", ...OG,
+  // Google: oba naziva su isti sajt / ista parfumerija
+  jsonld: {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebSite", name: "Parfumerija Damask", alternateName: ["Damask Parfumerie", "Damask parfumerija"], url: SITE + "/" },
+      {
+        "@type": "OnlineStore", name: "Parfumerija Damask", alternateName: "Damask Parfumerie", url: SITE + "/",
+        logo: SITE + "/slike/logo.png", image: SITE + OG.slika,
+        description: "Online parfumerija u BiH: originalni orijentalni parfemi i dekanti od 5 ml i 10 ml.",
+        ...(postavke.telefon ? { telephone: postavke.telefon } : {}),
+        ...(postavke.email ? { email: postavke.email } : {}),
+        areaServed: { "@type": "Country", name: "Bosna i Hercegovina" },
+        sameAs: [postavke.instagram, postavke.facebook, postavke.tiktok].filter(Boolean),
+      },
+    ],
+  },
 }));
 
 // Iste cijene kao na sajtu (app.js): puna cijena, popust na sve, posebna ponuda
@@ -77,7 +93,7 @@ for (const p of parfemi) {
   const dek = [d5 && `5 ml ${d5} KM`, d10 && `10 ml ${d10} KM`].filter(Boolean).join(", ");
   const opis = kratko(`${p.naziv} (${p.brend}), ${p.vrsta || "parfem"}.${fl ? ` Flakon ${p.flakon_ml || 100} ml: ${fl} KM.` : ""}${dek ? ` Dekanti: ${dek}.` : ""} ${p.opis || ""}`);
   zapisi(url, stranica({
-    url, naslov: `${p.naziv} – ${p.brend} | ${cijena} | Damask Parfumerie`, opis, slika: p.slika, sirina: 1200, visina: 1200, tip: "product",
+    url, naslov: `${p.naziv} – ${p.brend} | ${cijena} | Parfumerija Damask`, opis, slika: p.slika, sirina: 1200, visina: 1200, tip: "product",
     jsonld: {
       "@context": "https://schema.org", "@type": "Product", name: `${p.brend} ${p.naziv}`, brand: { "@type": "Brand", name: p.brend },
       image: abs(p.slika), description: kratko(p.opis, 400), url: kanon(url),
@@ -94,15 +110,15 @@ const kuce = {};
 parfemi.forEach((p) => { if (p.brend) (kuce[slugify(p.brend)] ||= { naziv: p.brend, n: 0 }).n++; });
 for (const [k, v] of Object.entries(kuce)) {
   const url = `/kuca/${k}`;
-  zapisi(url, stranica({ url, naslov: `${v.naziv} parfemi i dekanti | Damask Parfumerie`, opis: `Parfemi kuće ${v.naziv} (${v.n}): originalni flakoni i dekanti od 5 ml i 10 ml. Dostava u cijeloj BiH.`, ...OG }));
+  zapisi(url, stranica({ url, naslov: `${v.naziv} parfemi i dekanti | Parfumerija Damask`, opis: `Parfemi kuće ${v.naziv} (${v.n}): originalni flakoni i dekanti od 5 ml i 10 ml. Dostava u cijeloj BiH.`, ...OG }));
   urls.push(url);
 }
 
 const ostale = {
-  "/dekanti": ["Dekanti 5 ml i 10 ml | Damask Parfumerie", "Dekanti od 5 ml i 10 ml pretočeni iz originalnih flakona. Isprobajte miris prije kupovine cijele bočice. Dostava u cijeloj BiH."],
-  "/kako-naruciti": ["Kako naručiti | Damask Parfumerie", "Naručite parfem ili dekant u par koraka. Dostava u cijeloj BiH, plaćanje pouzećem."],
-  "/o-nama": ["O nama | Damask Parfumerie", kratko((postavke.o_nama || "Damask Parfumerie, online parfumerija.").replace(/\*\*/g, ""))],
-  "/korpa": ["Korpa | Damask Parfumerie", "Vaša korpa."],
+  "/dekanti": ["Dekanti 5 ml i 10 ml | Parfumerija Damask", "Dekanti od 5 ml i 10 ml pretočeni iz originalnih flakona. Isprobajte miris prije kupovine cijele bočice. Dostava u cijeloj BiH."],
+  "/kako-naruciti": ["Kako naručiti | Parfumerija Damask", "Naručite parfem ili dekant u par koraka. Dostava u cijeloj BiH, plaćanje pouzećem."],
+  "/o-nama": ["O nama | Parfumerija Damask", kratko((postavke.o_nama || "Damask Parfumerie, online parfumerija.").replace(/\*\*/g, ""))],
+  "/korpa": ["Korpa | Parfumerija Damask", "Vaša korpa."],
 };
 for (const [url, [naslov, opis]] of Object.entries(ostale)) {
   zapisi(url, stranica({ url, naslov, opis, ...OG }));

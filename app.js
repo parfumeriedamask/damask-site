@@ -363,7 +363,7 @@ function viewParfem(slug) {
   const ops = opcije(p);
   const slike = [p.slika, ...lista(p.dodatne_slike).map((x) => (typeof x === "string" ? x : x && x.slika))].filter(Boolean);
   const notes = [["Gornje note", p.gornje_note], ["Srednje note", p.srednje_note], ["Bazne note", p.bazne_note]].filter(([, v]) => v);
-  document.title = `${p.naziv} (${p.brend}) | Damask Parfumerie`;
+  document.title = `${p.naziv} (${p.brend}) | Parfumerija Damask`;
   app.innerHTML = `<div class="wrap">
     <a class="back" href="/">← Svi parfemi</a>
     <div class="product">
@@ -656,7 +656,7 @@ function brojiPosjetu(path) {
 // ---------- Router (prave adrese: /parfem/..., /korpa ...) ----------
 function route() {
   const h = location.pathname.replace(/^\/+|\/+$/g, "");
-  document.title = "Damask Parfumerie | Orijentalni parfemi i dekanti";
+  document.title = "Parfumerija Damask (Damask Parfumerie) | Orijentalni parfemi i dekanti";
   document.querySelector(".toast")?.classList.remove("show");
   document.querySelectorAll("nav a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "/" + h.split("/")[0]));
   document.body.classList.toggle("na-korpi", h === "korpa");
@@ -674,7 +674,7 @@ function route() {
   } else if (h === "dekanti") {
     // sve što se može naručiti kao dekant (i parfemi koji imaju i flakon i dekante)
     Object.assign(filter, { kuca: "", dekanti: true });
-    document.title = "Dekanti 5 ml i 10 ml | Damask Parfumerie";
+    document.title = "Dekanti 5 ml i 10 ml | Parfumerija Damask";
     viewKatalog();
     document.querySelector(".filters").scrollIntoView();
     brojiPosjetu();
