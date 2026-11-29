@@ -356,6 +356,65 @@ nav { font-weight: 500; }
 @media (max-width: 720px) { .price-filter .range { flex: none; width: 100%; height: 28px; min-width: 0; } .price-filter { gap: 8px; } }
 .frow, .frow > * { min-width: 0; max-width: 100%; }
 
+/* ===== Akcija: paket dekanata ===== */
+.paket-banner { display: flex; align-items: center; gap: 18px; margin: 0 0 22px; padding: 18px 22px; border-radius: 10px; text-decoration: none;
+  color: #2b1f19; background: linear-gradient(110deg, #e9c779, #c99a3e); box-shadow: 0 14px 30px -18px rgba(0,0,0,.6); transition: transform .2s; }
+.paket-banner:hover { transform: translateY(-2px); }
+.pb-tag { flex: none; background: #2b1f19; color: #f1d58f; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; padding: 6px 10px; border-radius: 4px; font-weight: 500; }
+.pb-txt { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.pb-txt b { font: 600 clamp(20px, 2.6vw, 28px)/1.15 var(--serif); }
+.pb-txt span { font-size: 14px; color: #4a3826; }
+.pb-go { flex: none; background: #2b1f19; color: #f5efe7; padding: 11px 18px; border-radius: 999px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.paket-note { display: flex; flex-direction: column; gap: 2px; margin: 14px 0 0; padding: 12px 16px; border-radius: 8px; text-decoration: none;
+  background: linear-gradient(110deg, #f3e2b6, #e9cf8f); color: #2b1f19; border: 1px solid #d9b866; }
+.paket-note b { font-weight: 600; }
+.paket-note span { font-size: 14px; color: #4a3826; }
+.paket-page { padding-bottom: 130px; }
+.paket-hero { text-align: center; max-width: 680px; margin: 18px auto 22px; }
+.paket-hero .eyebrow { font-size: 11px; letter-spacing: .4em; text-transform: uppercase; color: var(--gold-dark); font-weight: 500; }
+.paket-hero h1 { font: 500 clamp(32px, 5vw, 50px)/1.1 var(--serif); margin: 6px 0 8px; }
+.paket-hero p { color: #5e5248; margin: 0; }
+.paket-kat { justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
+.pk-card { position: relative; }
+.pk-card.on { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+.pk-card .pk-btn { margin-top: 10px; padding: 10px 14px; }
+.pk-card .btn.ghost { border-color: var(--gold-dark); color: var(--gold-dark); }
+.badge.pk-check { background: var(--gold-dark); z-index: 1; }
+.paket-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 12; background: rgba(43, 31, 25, .97); color: #f5efe7;
+  box-shadow: 0 -10px 30px -12px rgba(0,0,0,.5); padding: 12px clamp(12px, 4vw, 40px) calc(12px + env(safe-area-inset-bottom)); }
+.pk-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: 16px; }
+.pk-slots { display: flex; gap: 8px; }
+.pk-slot { width: 54px; height: 54px; border-radius: 8px; border: 1px dashed #8a7360; display: grid; place-items: center; color: #b8a48f; font-size: 15px; position: relative; padding: 0; background: none; overflow: hidden; cursor: pointer; }
+.pk-slot.empty { cursor: default; }
+.pk-slot img { width: 100%; height: 100%; object-fit: cover; }
+.pk-slot span { position: absolute; top: 1px; right: 3px; color: #2b1f19; font-size: 15px; font-weight: 600; text-shadow: 0 0 3px #fff; }
+.pk-slot:not(.empty) { border: 2px solid var(--gold); }
+.pk-info { flex: 1; display: flex; flex-direction: column; font-size: 14px; min-width: 0; }
+.pk-info s { color: #b8a48f; margin-right: 6px; }
+.pk-info b { font-weight: 600; }
+.paket-bar .btn.gold:disabled { opacity: .4; }
+.pk-thumbs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; width: 72px; height: 72px; border-radius: 4px; overflow: hidden; }
+.pk-thumbs img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.pk-thumbs img:first-child:nth-last-child(3) { grid-row: span 2; }
+.line .pk-thumbs img { width: 100%; height: 100%; }
+.pk-names a { color: inherit; }
+.pk-edit { color: var(--gold-dark); font-weight: 500; }
+.pk-uredi { margin-top: 12px !important; padding: 10px 14px; border-radius: 8px; background: #f3e2b6; border: 1px solid #d9b866; color: #2b1f19 !important; }
+.paket-bar .pk-cancel { color: #e0c58c; white-space: nowrap; }
+.na-paketu .wa-float { display: none; }
+@media (max-width: 720px) {
+  .paket-banner { flex-wrap: wrap; gap: 10px; padding: 16px; }
+  .pb-go { width: 100%; text-align: center; }
+  .pk-inner { gap: 10px; flex-wrap: wrap; }
+  .pk-slots { gap: 6px; }
+  .pk-slot { width: 46px; height: 46px; }
+  .pk-info { font-size: 13px; }
+  .paket-bar .btn.gold { width: 100%; padding: 13px; }
+  .pk-card .pk-btn { padding: 9px 6px; font-size: 12px; }
+  .paket-page { padding-bottom: 170px; }
+  .pk-thumbs { width: 64px; height: 64px; }
+}
+
 /* ===== Provjera forme ===== */
 .field-err { color: #a3261b; font-size: 13px; letter-spacing: 0; font-weight: 500; }
 .field-err:empty { display: none; }

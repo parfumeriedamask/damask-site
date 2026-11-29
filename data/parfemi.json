@@ -31,7 +31,8 @@
       "na_stanju": true,
       "posebna_ponuda": true,
       "ponuda_cijena": 65,
-      "istaknut": true
+      "istaknut": true,
+      "u_paketu": true
     },
     {
       "naziv": "Hawas Elixir",
@@ -65,7 +66,8 @@
       "dekant_10ml": 15,
       "na_stanju": true,
       "posebna_ponuda": false,
-      "istaknut": true
+      "istaknut": true,
+      "u_paketu": true
     },
     {
       "naziv": "Liquid Brun",
@@ -98,7 +100,8 @@
       "na_stanju": true,
       "posebna_ponuda": true,
       "ponuda_cijena": 85,
-      "istaknut": true
+      "istaknut": true,
+      "u_paketu": true
     },
     {
       "naziv": "Mahd Al Dhahab",
@@ -131,7 +134,8 @@
       "na_stanju": true,
       "posebna_ponuda": true,
       "ponuda_cijena": 119,
-      "istaknut": false
+      "istaknut": false,
+      "u_paketu": false
     },
     {
       "naziv": "Club de Nuit Intense Overdose",
@@ -165,7 +169,8 @@
       "dekant_10ml": 20,
       "na_stanju": true,
       "posebna_ponuda": false,
-      "istaknut": false
+      "istaknut": false,
+      "u_paketu": false
     },
     {
       "naziv": "Vintage Radio",
@@ -199,7 +204,8 @@
       "dekant_10ml": 15,
       "na_stanju": true,
       "posebna_ponuda": false,
-      "istaknut": false
+      "istaknut": false,
+      "u_paketu": true
     },
     {
       "naziv": "Ateeq",
@@ -231,7 +237,8 @@
       "dekant_10ml": 15,
       "na_stanju": true,
       "posebna_ponuda": false,
-      "istaknut": false
+      "istaknut": false,
+      "u_paketu": true
     },
     {
       "naziv": "Vantage",
@@ -262,7 +269,8 @@
       "cijena": 100,
       "na_stanju": true,
       "posebna_ponuda": false,
-      "istaknut": false
+      "istaknut": false,
+      "u_paketu": false
     },
     {
       "naziv": "Lion",
@@ -292,7 +300,8 @@
       "cijena": 100,
       "na_stanju": true,
       "posebna_ponuda": false,
-      "istaknut": false
+      "istaknut": false,
+      "u_paketu": false
     },
     {
       "naziv": "9PM Elixir",
@@ -324,7 +333,8 @@
       "dekant_10ml": 15,
       "na_stanju": true,
       "posebna_ponuda": false,
-      "istaknut": false
+      "istaknut": false,
+      "u_paketu": false
     },
     {
       "naziv": "9PM Night Out",
@@ -355,7 +365,8 @@
       "dekant_10ml": 15,
       "na_stanju": true,
       "posebna_ponuda": false,
-      "istaknut": false
+      "istaknut": false,
+      "u_paketu": true
     },
     {
       "naziv": "Supremacy Collector's Edition",
@@ -390,7 +401,8 @@
       "dekant_10ml": 20,
       "na_stanju": true,
       "posebna_ponuda": false,
-      "istaknut": false
+      "istaknut": false,
+      "u_paketu": false
     },
     {
       "naziv": "Turathi Electric",
@@ -420,7 +432,8 @@
       "cijena": 100,
       "na_stanju": true,
       "posebna_ponuda": false,
-      "istaknut": false
+      "istaknut": false,
+      "u_paketu": false
     },
     {
       "naziv": "Marwa",
@@ -451,7 +464,8 @@
       "cijena": 120,
       "na_stanju": true,
       "posebna_ponuda": false,
-      "istaknut": false
+      "istaknut": false,
+      "u_paketu": false
     },
     {
       "naziv": "Mousuf",
@@ -485,7 +499,8 @@
       "dekant_10ml": 10,
       "na_stanju": true,
       "posebna_ponuda": false,
-      "istaknut": false
+      "istaknut": false,
+      "u_paketu": true
     },
     {
       "naziv": "Club de Nuit Blue Iconic",
@@ -518,7 +533,8 @@
       "dekant_10ml": 15,
       "na_stanju": true,
       "posebna_ponuda": false,
-      "istaknut": false
+      "istaknut": false,
+      "u_paketu": true
     },
     {
       "naziv": "Club de Nuit Intense Man",
@@ -552,7 +568,8 @@
       "dekant_10ml": 15,
       "na_stanju": true,
       "posebna_ponuda": false,
-      "istaknut": false
+      "istaknut": false,
+      "u_paketu": true
     },
     {
       "naziv": "Odyssey Mandarin Sky Elixir",
@@ -585,7 +602,8 @@
       "dekant_10ml": 15,
       "na_stanju": true,
       "posebna_ponuda": false,
-      "istaknut": false
+      "istaknut": false,
+      "u_paketu": true
     },
     {
       "naziv": "Sun Kissed",
@@ -617,7 +635,8 @@
       "dekant_10ml": 20,
       "na_stanju": true,
       "posebna_ponuda": false,
-      "istaknut": false
+      "istaknut": false,
+      "u_paketu": true
     },
     {
       "naziv": "Liquid Brun Limited Edition",
@@ -648,7 +667,8 @@
       "dekant_10ml": 15,
       "na_stanju": true,
       "posebna_ponuda": false,
-      "istaknut": false
+      "istaknut": false,
+      "u_paketu": true
     },
     {
       "naziv": "Pinnace Oryn",
@@ -680,7 +700,8 @@
       "dekant_10ml": 15,
       "na_stanju": true,
       "posebna_ponuda": false,
-      "istaknut": false
+      "istaknut": false,
+      "u_paketu": true
     },
     {
       "naziv": "Vulcan Feu",
@@ -712,7 +733,8 @@
       "dekant_10ml": 15,
       "na_stanju": true,
       "posebna_ponuda": false,
-      "istaknut": false
+      "istaknut": false,
+      "u_paketu": true
     },
     {
       "naziv": "Island",
@@ -744,7 +766,8 @@
       "dekant_10ml": 15,
       "na_stanju": true,
       "posebna_ponuda": false,
-      "istaknut": false
+      "istaknut": false,
+      "u_paketu": true
     },
     {
       "naziv": "Island Dreams",
@@ -776,7 +799,8 @@
       "dekant_10ml": 15,
       "na_stanju": true,
       "posebna_ponuda": false,
-      "istaknut": false
+      "istaknut": false,
+      "u_paketu": true
     },
     {
       "naziv": "Art of Arabia I",
@@ -807,7 +831,8 @@
       "dekant_10ml": 15,
       "na_stanju": true,
       "posebna_ponuda": false,
-      "istaknut": false
+      "istaknut": false,
+      "u_paketu": true
     },
     {
       "naziv": "Asad",
@@ -839,7 +864,8 @@
       "dekant_10ml": 10,
       "na_stanju": true,
       "posebna_ponuda": false,
-      "istaknut": false
+      "istaknut": false,
+      "u_paketu": true
     },
     {
       "naziv": "Asad Elixir",
@@ -871,7 +897,8 @@
       "dekant_10ml": 10,
       "na_stanju": true,
       "posebna_ponuda": false,
-      "istaknut": false
+      "istaknut": false,
+      "u_paketu": true
     },
     {
       "naziv": "Bade'e Al Oud Honor & Glory",
@@ -905,7 +932,8 @@
       "dekant_10ml": 10,
       "na_stanju": true,
       "posebna_ponuda": false,
-      "istaknut": false
+      "istaknut": false,
+      "u_paketu": true
     },
     {
       "naziv": "Dynasty",
@@ -937,7 +965,8 @@
       "cijena": 80,
       "na_stanju": true,
       "posebna_ponuda": false,
-      "istaknut": false
+      "istaknut": false,
+      "u_paketu": false
     },
     {
       "naziv": "Teriaq Intense",
@@ -968,7 +997,8 @@
       "dekant_10ml": 15,
       "na_stanju": true,
       "posebna_ponuda": false,
-      "istaknut": false
+      "istaknut": false,
+      "u_paketu": true
     },
     {
       "naziv": "Tobacco Rouge",
@@ -998,7 +1028,8 @@
       "cijena": 50,
       "na_stanju": true,
       "posebna_ponuda": false,
-      "istaknut": false
+      "istaknut": false,
+      "u_paketu": false
     },
     {
       "naziv": "Privè Platinum Silver",
@@ -1030,7 +1061,8 @@
       "dekant_10ml": 10,
       "na_stanju": true,
       "posebna_ponuda": false,
-      "istaknut": false
+      "istaknut": false,
+      "u_paketu": true
     },
     {
       "naziv": "Seasons Drift",
@@ -1065,7 +1097,8 @@
       "dekant_10ml": 15,
       "na_stanju": true,
       "posebna_ponuda": false,
-      "istaknut": false
+      "istaknut": false,
+      "u_paketu": true
     }
   ]
 }

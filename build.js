@@ -116,6 +116,7 @@ for (const [k, v] of Object.entries(kuce)) {
 
 const ostale = {
   "/dekanti": ["Dekanti 5 ml i 10 ml | Parfumerija Damask", "Dekanti od 5 ml i 10 ml pretočeni iz originalnih flakona. Isprobajte miris prije kupovine cijele bočice. Dostava u cijeloj BiH."],
+  "/paket": [`${postavke.paket_naslov || "Paket dekanata"} | Parfumerija Damask`, "Akcija: složite svoj paket dekanata od 10 ml po izboru. Originalni mirisi, dostava u cijeloj BiH, plaćanje pouzećem."],
   "/kako-naruciti": ["Kako naručiti | Parfumerija Damask", "Naručite parfem ili dekant u par koraka. Dostava u cijeloj BiH, plaćanje pouzećem."],
   "/o-nama": ["O nama | Parfumerija Damask", kratko((postavke.o_nama || "Damask Parfumerie, online parfumerija.").replace(/\*\*/g, ""))],
   "/korpa": ["Korpa | Parfumerija Damask", "Vaša korpa."],

@@ -76,6 +76,7 @@ collections:
               - { name: dekant_10ml, label: "Puna cijena dekanta 10 ml (KM); prazno = ne nudimo", widget: number, value_type: float, required: false }
               - { name: na_stanju, label: Na stanju, widget: boolean, default: true }
               - { name: posebna_ponuda, label: "Posebna ponuda ove sedmice (prikazuje se na vrhu početne stranice)", widget: boolean, default: false }
+              - { name: u_paketu, label: "U akciji paketa dekanata (npr. 3 × 10 ml za 35 KM); parfem mora imati cijenu dekanta 10 ml", widget: boolean, default: false }
               - { name: ponuda_cijena, label: "Cijena flakona u posebnoj ponudi (KM); puna cijena se prikaže precrtana", widget: number, value_type: float, required: false }
               - { name: istaknut, label: Istaknut (prikazuje se prvi), widget: boolean, default: false }
       - name: postavke
@@ -89,6 +90,10 @@ collections:
           - { name: popust_svi, label: "Popust na sve parfeme (%); 0 = nema popusta", widget: number, value_type: int, min: 0, max: 90, default: 0 }
           - { name: popust_naziv, label: "Naziv popusta (npr. Black Friday); prikazuje se na vrhu sajta", widget: string, required: false }
           - { name: popust_dekanti, label: "Popust važi i za dekante", widget: boolean, default: true }
+          - { name: paket_aktivan, label: "Akcija paket dekanata uključena (kupac bira mirise označene kod parfema)", widget: boolean, default: false }
+          - { name: paket_naslov, label: "Naslov akcije paketa (npr. 3 dekanta po 10 ml za 35 KM)", widget: string, required: false }
+          - { name: paket_broj, label: "Koliko dekanata od 10 ml ide u paket", widget: number, value_type: int, min: 2, max: 6, default: 3 }
+          - { name: paket_cijena, label: "Cijena cijelog paketa (KM)", widget: number, value_type: float, default: 35 }
           - { name: ponuda_naslov, label: "Naslov posebne ponude (npr. Posebna ponuda sedmice)", widget: string, default: "Posebna ponuda" }
           - { name: ponuda_podnaslov, label: Podnaslov posebne ponude, widget: string, required: false }
           - { name: postarina, label: Poštarina (KM), widget: number, value_type: float, default: 12 }
