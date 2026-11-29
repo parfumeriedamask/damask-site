@@ -24,12 +24,39 @@ const waLink = (text) => `https://wa.me/${telDigits()}${text ? "?text=" + encode
 const viberLink = () => `viber://chat?number=%2B${telDigits()}`;
 const ICON_VAN = `<svg viewBox="0 0 32 24" width="30" height="22" aria-hidden="true"><path fill="currentColor" d="M2 4a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2v2h4.2a2 2 0 0 1 1.7.9l3.8 5.6c.2.3.3.7.3 1.1V18a2 2 0 0 1-2 2h-1.1a3.5 3.5 0 0 1-6.8 0h-8.2a3.5 3.5 0 0 1-6.8 0H4a2 2 0 0 1-2-2zm19 4v5h6.3l-3.4-5zM8.5 18.2a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2zm15 0a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2z"/></svg>`;
 
+// ---------- Cijene: puna cijena, popust na sve parfeme, posebna ponuda ----------
+// U adminu se upisuje samo PUNA cijena. Popust (Postavke → Popust na sve parfeme, u %) i
+// posebna ponuda (cijena upisana kod parfema) se računaju ovdje; važi niža cijena.
+const zaokruzi = (n, dekant) => (dekant ? Math.round(n * 10) / 10 : Math.round(n)); // flakon na cijeli KM, dekant na 0,1 KM
+const popustSvi = () => Math.min(90, Math.max(0, Number(POSTAVKE.popust_svi) || 0));
+const uPonudi = (p) => !!p.posebna_ponuda && p.na_stanju !== false;
+function cijenaOd(puna, p, dekant) {
+  puna = Number(puna) || 0;
+  if (!puna) return null;
+  let c = puna;
+  const pct = popustSvi();
+  if (pct && (!dekant || POSTAVKE.popust_dekanti !== false)) c = zaokruzi(puna * (1 - pct / 100), dekant);
+  if (!dekant && p.posebna_ponuda && Number(p.ponuda_cijena) > 0) c = Math.min(c, Number(p.ponuda_cijena));
+  return { cijena: c, stara: c < puna ? puna : null };
+}
+const najjeftinijiDekant = (p) =>
+  [cijenaOd(p.dekant_5ml, p, true), cijenaOd(p.dekant_10ml, p, true)].filter(Boolean).sort((a, b) => a.cijena - b.cijena)[0] || null;
+// Cijena koja se prikazuje na kartici i po kojoj se filtrira: flakon, a ako ga nema, najjeftiniji dekant
+function glavna(p) {
+  const f = cijenaOd(p.cijena, p, false);
+  if (f) return { ...f, samoDekanti: false };
+  const d = najjeftinijiDekant(p);
+  return d ? { ...d, samoDekanti: true } : null;
+}
+const glavnaCijena = (p) => (glavna(p) || {}).cijena || 0;
+
 // ---------- Opcije (flakon / dekanti) i dostava ----------
 function opcije(p) {
   const o = [];
-  if (p.cijena) o.push({ id: "flakon", naziv: `Flakon ${p.flakon_ml || ""} ml`.replace("  ", " "), opis: "Originalno pakovanje", cijena: p.cijena, stara: p.stara_cijena });
-  if (p.dekant_10ml) o.push({ id: "10", naziv: "Dekant 10 ml", opis: "Pretočeno iz originalnog flakona", cijena: p.dekant_10ml });
-  if (p.dekant_5ml) o.push({ id: "5", naziv: "Dekant 5 ml", opis: "Idealno za isprobavanje", cijena: p.dekant_5ml });
+  const f = cijenaOd(p.cijena, p, false), d10 = cijenaOd(p.dekant_10ml, p, true), d5 = cijenaOd(p.dekant_5ml, p, true);
+  if (f) o.push({ id: "flakon", naziv: `Flakon ${p.flakon_ml || ""} ml`.replace("  ", " "), opis: "Originalno pakovanje", ...f });
+  if (d10) o.push({ id: "10", naziv: "Dekant 10 ml", opis: "Pretočeno iz originalnog flakona", ...d10 });
+  if (d5) o.push({ id: "5", naziv: "Dekant 5 ml", opis: "Idealno za isprobavanje", ...d5 });
   return o;
 }
 const imaDekante = (p) => !!(p.dekant_5ml || p.dekant_10ml);
@@ -82,28 +109,33 @@ const korpa = {
   },
 };
 function updateCount() {
-  document.getElementById("cart-count").textContent = korpa.get().reduce((s, i) => s + i.kol, 0);
+  const n = korpa.get().reduce((s, i) => s + i.kol, 0);
+  document.querySelectorAll(".cart-count").forEach((el) => { el.textContent = n; });
 }
 
 // ---------- Kartica parfema ----------
 function cardHTML(p) {
-  const popust = p.stara_cijena && p.stara_cijena > p.cijena ? Math.round((1 - p.cijena / p.stara_cijena) * 100) : 0;
+  const g = glavna(p);
+  const popust = g && g.stara ? Math.round((1 - g.cijena / g.stara) * 100) : 0;
   const nema = p.na_stanju === false;
+  const ponuda = uPonudi(p);
+  const dek = najjeftinijiDekant(p);
   return `<a class="card" href="/parfem/${p.slug}">
-    ${!nema && (popust || p.na_akciji) ? `<span class="badge">${p.na_akciji ? "Akcija" : ""}${p.na_akciji && popust ? " " : ""}${popust ? `-${popust}%` : ""}</span>` : ""}
+    ${!nema && (popust || ponuda) ? `<span class="badge">${ponuda ? "Posebna ponuda" : ""}${ponuda && popust ? " " : ""}${popust ? `-${popust}%` : ""}</span>` : ""}
     ${nema ? `<span class="badge out">Nema na stanju</span>` : ""}
     <div class="img"><img src="${esc(p.slika)}" alt="${esc(p.naziv)}" loading="lazy"></div>
     <div class="body">
       <span class="brandname">${esc(p.brend)}</span>
       <h3>${esc(p.naziv)}</h3>
-      ${imaDekante(p) ? `<span class="dek">Dostupno i kao dekant od ${km(Math.min(...[p.dekant_5ml, p.dekant_10ml].filter(Boolean)))}</span>` : ""}
-      <div class="price">${popust ? `<s>${km(p.stara_cijena)}</s>` : ""}${km(p.cijena)}</div>
+      ${g && !g.samoDekanti && dek ? `<span class="dek"><span class="dug">Dostupno i kao dekant</span><span class="kr">Dekant</span> od ${km(dek.cijena)}</span>` : ""}
+      ${g && g.samoDekanti ? `<span class="dek">Dekanti 5 ml i 10 ml</span>` : ""}
+      ${g ? `<div class="price">${g.samoDekanti ? `<small>od</small> ` : ""}${g.stara ? `<s>${km(g.stara)}</s>` : ""}${km(g.cijena)}</div>` : ""}
     </div>
   </a>`;
 }
 
 // ---------- Katalog i filteri ----------
-const cijene = () => PARFEMI.map((p) => Number(p.cijena) || 0).filter(Boolean);
+const cijene = () => PARFEMI.map(glavnaCijena).filter(Boolean);
 const granice = () => {
   const c = cijene();
   return c.length ? [Math.floor(Math.min(...c) / 5) * 5, Math.ceil(Math.max(...c) / 5) * 5] : [0, 0];
@@ -117,18 +149,18 @@ function filtriraj(bez = []) {
   return PARFEMI
     .filter((p) => bez.includes("kat") || !filter.kat || p.kategorija === filter.kat)
     .filter((p) => !filter.dekanti || imaDekante(p))
-    .filter((p) => !filter.akcija || p.na_akciji)
+    .filter((p) => !filter.akcija || uPonudi(p))
     .filter((p) => bez.includes("kuca") || !filter.kuca || slugify(p.brend) === filter.kuca)
     .filter((p) => !q || `${p.naziv} ${p.brend}`.toLowerCase().includes(q))
-    .filter((p) => bez.includes("cijena") || ((Number(p.cijena) || 0) >= min && (Number(p.cijena) || 0) <= max));
+    .filter((p) => bez.includes("cijena") || (glavnaCijena(p) >= min && glavnaCijena(p) <= max));
 }
 
 function sortiraj(list) {
   const nema = (p) => (p.na_stanju === false ? 1 : 0);
   const by = {
-    preporuceno: (a, b) => nema(a) - nema(b) || (b.na_akciji === true) - (a.na_akciji === true) || (b.istaknut === true) - (a.istaknut === true),
-    "cijena-rastuce": (a, b) => nema(a) - nema(b) || a.cijena - b.cijena,
-    "cijena-opadajuce": (a, b) => nema(a) - nema(b) || b.cijena - a.cijena,
+    preporuceno: (a, b) => nema(a) - nema(b) || uPonudi(b) - uPonudi(a) || (b.istaknut === true) - (a.istaknut === true),
+    "cijena-rastuce": (a, b) => nema(a) - nema(b) || glavnaCijena(a) - glavnaCijena(b),
+    "cijena-opadajuce": (a, b) => nema(a) - nema(b) || glavnaCijena(b) - glavnaCijena(a),
     naziv: (a, b) => a.naziv.localeCompare(b.naziv, "bs"),
   };
   return [...list].sort(by[filter.sort] || by.preporuceno);
@@ -137,9 +169,11 @@ function sortiraj(list) {
 const imaFiltera = () => filter.kat || filter.dekanti || filter.akcija || filter.kuca || filter.q || filter.min != null || filter.max != null;
 
 function viewKatalog() {
-  const akcije = PARFEMI.filter((p) => p.na_akciji && p.na_stanju !== false);
+  const akcije = PARFEMI.filter(uPonudi);
   const [gMin, gMax] = granice();
+  const pct = popustSvi();
   app.innerHTML = `
+    ${pct ? `<div class="sale-strip">${esc(POSTAVKE.popust_naziv || "Sniženje")}: <b>-${pct}%</b> na sve parfeme${POSTAVKE.popust_dekanti === false ? "" : " i dekante"}</div>` : ""}
     <section class="hero">
       <div class="eyebrow">Orijentalni i nišni mirisi</div>
       <h1>Miris koji ostaje upamćen</h1>
@@ -148,9 +182,9 @@ function viewKatalog() {
         ${pragBesplatne() ? `<span>Besplatna dostava za ${pragBesplatne()} parfema</span>` : ""}</div>
     </section>
     ${akcije.length ? `<section class="akcija"><div class="wrap">
-      <div class="akcija-head"><div><span class="eyebrow">Sniženje</span><h2>${esc(POSTAVKE.akcija_naslov || "Akcija")}</h2>
-        ${POSTAVKE.akcija_podnaslov ? `<p>${esc(POSTAVKE.akcija_podnaslov)}</p>` : ""}</div>
-        <a href="/" class="akcija-all" data-akcija-all>Sve akcije (${akcije.length}) →</a></div>
+      <div class="akcija-head"><div><span class="eyebrow">Ove sedmice</span><h2>${esc(POSTAVKE.ponuda_naslov || "Posebna ponuda")}</h2>
+        ${POSTAVKE.ponuda_podnaslov ? `<p>${esc(POSTAVKE.ponuda_podnaslov)}</p>` : ""}</div>
+        <a href="/" class="akcija-all" data-akcija-all>Prikaži u katalogu (${akcije.length}) →</a></div>
       <div class="akcija-row">${akcije.map(cardHTML).join("")}</div>
     </div></section>` : ""}
     <div class="wrap" id="katalog">
@@ -169,7 +203,7 @@ function viewKatalog() {
             </select></label>
         </div>
         ${gMax > gMin ? `<div class="frow price-filter">
-          <span class="flabel">Cijena flakona</span>
+          <span class="flabel">Cijena</span>
           <div class="range" id="f-range">
             <div class="range-track"><div class="range-fill"></div></div>
             <input type="range" id="f-min" min="${gMin}" max="${gMax}" step="5" value="${filter.min ?? gMin}" aria-label="Najniža cijena">
@@ -190,6 +224,7 @@ function viewKatalog() {
   app.querySelector("#f-reset").onclick = () => {
     Object.assign(filter, { kat: "", dekanti: false, akcija: false, kuca: "", q: "", min: null, max: null });
     if (location.pathname !== "/") history.replaceState(null, "", "/");
+    document.querySelectorAll("nav a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "/"));
     viewKatalog();
   };
   const sveAkc = app.querySelector("[data-akcija-all]");
@@ -218,15 +253,15 @@ function viewKatalog() {
 // Osvježi čipove, brojke i listu bez ponovnog crtanja klizača
 function osvjezi() {
   const kat = [["", "Svi"], ...Object.entries(KATEGORIJE)];
-  const akcijeIma = PARFEMI.some((p) => p.na_akciji && p.na_stanju !== false);
+  const akcijeIma = PARFEMI.some(uPonudi);
   const zaKat = filtriraj(["kat"]);
   app.querySelector("#f-chips").innerHTML =
     kat.map(([k, v]) => {
       const n = k ? zaKat.filter((p) => p.kategorija === k).length : zaKat.length;
       return `<button class="chip ${filter.kat === k ? "on" : ""}" data-kat="${k}" ${k && !n && filter.kat !== k ? "disabled" : ""}>${v} <small>${n}</small></button>`;
     }).join("") +
-    `<button class="chip ${filter.dekanti ? "on" : ""}" data-dek>Samo dekanti</button>` +
-    (akcijeIma ? `<button class="chip chip-sale ${filter.akcija ? "on" : ""}" data-akc>Akcija</button>` : "");
+    `<button class="chip ${filter.dekanti ? "on" : ""}" data-dek>Dekanti</button>` +
+    (akcijeIma ? `<button class="chip chip-sale ${filter.akcija ? "on" : ""}" data-akc>Posebna ponuda</button>` : "");
 
   // Kuće: brojke prate ostale filtere; kuće bez rezultata se sakriju
   const zaKuce = filtriraj(["kuca"]);
@@ -241,7 +276,12 @@ function osvjezi() {
 
   // Klik na već izabrani filter ga poništava
   app.querySelectorAll("[data-kat]").forEach((b) => b.onclick = () => { filter.kat = filter.kat === b.dataset.kat ? "" : b.dataset.kat; osvjezi(); });
-  app.querySelector("[data-dek]").onclick = () => { filter.dekanti = !filter.dekanti; osvjezi(); };
+  app.querySelector("[data-dek]").onclick = () => {
+    filter.dekanti = !filter.dekanti;
+    if (!filter.kuca) history.replaceState(null, "", filter.dekanti ? "/dekanti" : "/");
+    document.querySelectorAll("nav a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === location.pathname));
+    osvjezi();
+  };
   const akc = app.querySelector("[data-akc]");
   if (akc) akc.onclick = () => { filter.akcija = !filter.akcija; osvjezi(); };
   app.querySelectorAll("[data-kuca]").forEach((b) => b.onclick = () => {
@@ -297,6 +337,25 @@ function profilHTML(p) {
   return html ? `<div class="profile"><h3>Profil mirisa</h3>${html}</div>` : "";
 }
 
+// ---------- Slični mirisi (preporuka na stranici parfema) ----------
+const noteSet = (p) => new Set([p.gornje_note, p.srednje_note, p.bazne_note].join(",").toLowerCase()
+  .split(",").map((n) => n.replace(/\(.*?\)/g, "").replace(/\bzrno\b/, "").trim()).filter(Boolean));
+const rijeci = (s) => new Set(String(s || "").toLowerCase().split(/\s+/).filter((w) => w.length > 3));
+function slicni(p, n = 4) {
+  const nA = noteSet(p), fA = rijeci(p.mirisna_porodica), sA = lista(p.sezona), dA = lista(p.doba_dana);
+  const presjek = (a, b) => [...a].filter((x) => b.has ? b.has(x) : b.includes(x)).length;
+  return PARFEMI.filter((x) => x !== p && x.na_stanju !== false)
+    .map((x) => {
+      let s = presjek(nA, noteSet(x)) * 3 + presjek(fA, rijeci(x.mirisna_porodica)) * 2
+        + presjek(sA, lista(x.sezona)) + presjek(dA, lista(x.doba_dana));
+      if (x.kategorija === p.kategorija || x.kategorija === "unisex" || p.kategorija === "unisex") s += 1;
+      return { x, s };
+    })
+    .filter((r) => r.s >= 4)
+    .sort((a, b) => b.s - a.s)
+    .slice(0, n).map((r) => r.x);
+}
+
 function viewParfem(slug) {
   const p = PARFEMI.find((x) => x.slug === slug);
   if (!p) { app.innerHTML = `<div class="page"><h1>Parfem nije pronađen</h1><a class="btn" href="/">Nazad na parfeme</a></div>`; return; }
@@ -332,7 +391,10 @@ function viewParfem(slug) {
         </div>
         ${profilHTML(p)}
       </div>
-    </div></div>`;
+    </div>
+    ${(() => { const s = slicni(p); return s.length ? `<section class="similar"><span class="eyebrow">Možda će vam se svidjeti</span><h2>Slični mirisi</h2>
+      <div class="grid">${s.map(cardHTML).join("")}</div></section>` : ""; })()}
+    </div>`;
   app.querySelectorAll(".thumbs button").forEach((b) => b.onclick = () => {
     app.querySelector("#main-img").src = b.dataset.src;
     app.querySelectorAll(".thumbs button").forEach((x) => x.classList.toggle("on", x === b));
@@ -381,16 +443,16 @@ function viewKorpa() {
     <div class="box">
       <h2>Podaci za dostavu</h2>
       <p class="small">Pošaljite narudžbu, a mi vas kontaktiramo da je potvrdimo. Plaćate pouzećem.</p>
-      <form class="form" id="order">
-        <label>Ime i prezime*<input name="ime" required autocomplete="name"></label>
-        <label>Broj telefona*<input name="telefon" required type="tel" autocomplete="tel" placeholder="06x xxx xxx"></label>
-        <label>Email (nije obavezno)<input name="email" type="email" autocomplete="email"></label>
-        <label>Adresa*<input name="adresa" required autocomplete="street-address"></label>
+      <form class="form" id="order" novalidate>
+        <label>Ime i prezime*<input name="ime" required autocomplete="name" maxlength="60" placeholder="npr. Amra Hodžić"></label>
+        <label>Broj telefona*<input name="telefon" required type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="06x xxx xxx"></label>
+        <label>Email (nije obavezno)<input name="email" type="email" inputmode="email" autocomplete="email" maxlength="80"></label>
+        <label>Adresa*<input name="adresa" required autocomplete="street-address" maxlength="100" placeholder="Ulica i broj"></label>
         <div class="two">
-          <label>Grad*<input name="grad" required autocomplete="address-level2"></label>
-          <label>Poštanski broj<input name="postanski" autocomplete="postal-code"></label>
+          <label>Grad*<input name="grad" required autocomplete="address-level2" maxlength="40"></label>
+          <label>Poštanski broj*<input name="postanski" required inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="71000"></label>
         </div>
-        <label>Napomena<textarea name="napomena" rows="3"></textarea></label>
+        <label>Napomena<textarea name="napomena" rows="3" maxlength="500"></textarea></label>
         <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
         <button class="btn gold" type="submit">Pošalji narudžbu · ${km(total)}</button>
         <p class="err" id="order-err" hidden></p>
@@ -405,7 +467,73 @@ function viewKorpa() {
     korpa.set(all); zadrziScroll(viewKorpa);
   });
   app.querySelectorAll("[data-rm]").forEach((b) => b.onclick = () => { all.splice(key(+b.dataset.rm), 1); korpa.set(all); zadrziScroll(viewKorpa); });
-  app.querySelector("#order").onsubmit = (e) => posaljiNarudzbu(e, items, proizvodi, post);
+  const forma = app.querySelector("#order");
+  // podaci iz forme se pamte, pa kupac može otići na stranicu parfema i vratiti se bez ponovnog kucanja
+  try { Object.entries(JSON.parse(sessionStorage.getItem("damask-forma")) || {}).forEach(([k, v]) => { if (forma.elements[k] && k !== "_honey") forma.elements[k].value = v; }); } catch {}
+  forma.oninput = () => {
+    const d = Object.fromEntries(new FormData(forma));
+    delete d._honey;
+    sessionStorage.setItem("damask-forma", JSON.stringify(d));
+  };
+  pripremiProvjeru(forma);
+  forma.onsubmit = (e) => {
+    e.preventDefault();
+    if (!provjeriFormu(forma, true)) return;
+    posaljiNarudzbu(e, items, proizvodi, post);
+  };
+}
+
+// ---------- Provjera podataka u formi za narudžbu ----------
+const SLOVA = /^[\p{L}][\p{L} .'-]*$/u;
+const PROVJERE = {
+  ime: (v) => (!v ? "Upišite ime i prezime." : !SLOVA.test(v) ? "Ime i prezime smiju sadržavati samo slova." :
+    v.split(/\s+/).filter((x) => x.length > 1).length < 2 ? "Upišite i ime i prezime." : ""),
+  telefon: (v) => {
+    if (!v) return "Upišite broj telefona.";
+    const d = v.replace(/\D/g, "").replace(/^(00)?387/, "0");
+    return /^0\d{7,9}$/.test(d) ? "" : "Upišite ispravan broj telefona, npr. 061 234 567.";
+  },
+  email: (v) => (v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "Email adresa nije ispravna (npr. ime@gmail.com)." : ""),
+  adresa: (v) => (v.length < 4 || !/\p{L}/u.test(v) ? "Upišite ulicu i broj." : ""),
+  grad: (v) => (!v ? "Upišite grad." : !SLOVA.test(v) || v.length < 2 ? "Naziv grada smije sadržavati samo slova." : ""),
+  postanski: (v) => (/^[7-8]\d{4}$/.test(v) ? "" : "Poštanski broj ima 5 cifara, npr. 71000."),
+};
+// dok kupac kuca: u broj telefona i poštanski broj ne može upisati slova, u ime i grad ne može upisati brojeve
+const FILTER = {
+  telefon: (v) => v.replace(/[^\d+ /-]/g, ""),
+  postanski: (v) => v.replace(/\D/g, "").slice(0, 5),
+  ime: (v) => v.replace(/\d/g, ""),
+  grad: (v) => v.replace(/\d/g, ""),
+};
+function poljeGreska(input, poruka) {
+  const label = input.closest("label");
+  let el = label.querySelector(".field-err");
+  if (!el) { el = document.createElement("small"); el.className = "field-err"; label.appendChild(el); }
+  el.textContent = poruka;
+  input.classList.toggle("invalid", !!poruka);
+  input.setAttribute("aria-invalid", poruka ? "true" : "false");
+}
+function pripremiProvjeru(forma) {
+  Object.keys(PROVJERE).forEach((k) => {
+    const inp = forma.elements[k];
+    inp.addEventListener("input", () => {
+      if (FILTER[k]) { const f = FILTER[k](inp.value); if (f !== inp.value) inp.value = f; }
+      if (inp.classList.contains("invalid")) poljeGreska(inp, PROVJERE[k](inp.value.trim()));
+    });
+    inp.addEventListener("blur", () => { if (inp.value.trim()) poljeGreska(inp, PROVJERE[k](inp.value.trim())); });
+  });
+}
+function provjeriFormu(forma, fokus) {
+  let prvo = null;
+  Object.entries(PROVJERE).forEach(([k, fn]) => {
+    const inp = forma.elements[k];
+    inp.value = inp.value.trim().replace(/\s{2,}/g, " ");
+    const p = fn(inp.value);
+    poljeGreska(inp, p);
+    if (p && !prvo) prvo = inp;
+  });
+  if (prvo && fokus) { prvo.focus(); prvo.scrollIntoView({ block: "center", behavior: "smooth" }); }
+  return !prvo;
 }
 function zadrziScroll(fn) { const y = window.scrollY; fn(); window.scrollTo(0, y); }
 
@@ -445,6 +573,7 @@ async function posaljiNarudzbu(e, items, proizvodi, post) {
     const json = await res.json().catch(() => ({}));
     if (!res.ok || String(json.success) !== "true") throw new Error(json.message || res.status);
     korpa.set([]);
+    sessionStorage.removeItem("damask-forma");
     brojiPosjetu("/narudzba-poslana");
     app.innerHTML = `<div class="page done"><div class="tick">✓</div><h1>Hvala, ${esc(d.ime.split(" ")[0])}!</h1>
       <p>Vaša narudžba <b>${broj}</b> je primljena. Uskoro vas zovemo ili pišemo na <b>${esc(d.telefon)}</b> da je potvrdimo.</p>
@@ -489,8 +618,12 @@ function viewKako() {
   </div>`;
 }
 
+// Tekst iz admina: prazan red = novi pasus, **ovako** = podebljano
+const tekstHTML = (t) => String(t || "").split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean)
+  .map((x) => `<p>${esc(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>")}</p>`).join("");
+
 function viewONama() {
-  app.innerHTML = `<div class="page text"><h1>O nama</h1><p>${esc(POSTAVKE.o_nama || "")}</p>
+  app.innerHTML = `<div class="page text"><h1>O nama</h1><div class="about">${tekstHTML(POSTAVKE.o_nama)}</div>
     <h2>Kontakt</h2>
     <p>WhatsApp / Viber: <a href="${waLink()}" target="_blank" rel="noopener">${esc(POSTAVKE.telefon)}</a><br>
     Email: <a href="mailto:${esc(POSTAVKE.email)}">${esc(POSTAVKE.email)}</a></p></div>`;
@@ -526,6 +659,9 @@ function route() {
   document.title = "Damask Parfumerie | Orijentalni parfemi i dekanti";
   document.querySelector(".toast")?.classList.remove("show");
   document.querySelectorAll("nav a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "/" + h.split("/")[0]));
+  document.body.classList.toggle("na-korpi", h === "korpa");
+  document.querySelector(".top").classList.remove("sakrij");
+  zatvoriMeni();
   if (h.startsWith("parfem/")) viewParfem(h.slice(7));
   else if (h === "korpa") viewKorpa();
   else if (h === "kako-naruciti") viewKako();
@@ -535,7 +671,15 @@ function route() {
     document.querySelector(".filters").scrollIntoView();
     brojiPosjetu();
     return;
-  } else { filter.kuca = ""; viewKatalog(); }
+  } else if (h === "dekanti") {
+    // sve što se može naručiti kao dekant (i parfemi koji imaju i flakon i dekante)
+    Object.assign(filter, { kuca: "", dekanti: true });
+    document.title = "Dekanti 5 ml i 10 ml | Damask Parfumerie";
+    viewKatalog();
+    document.querySelector(".filters").scrollIntoView();
+    brojiPosjetu();
+    return;
+  } else { Object.assign(filter, { kuca: "", dekanti: false }); viewKatalog(); }
   window.scrollTo(0, 0);
   brojiPosjetu();
 }
@@ -555,6 +699,33 @@ document.addEventListener("click", (e) => {
   idiNa(href);
 });
 window.addEventListener("popstate", route);
+
+// Padajući meni na mobitelu (dugme ☰)
+const menuBtn = document.querySelector(".menu-btn");
+function zatvoriMeni() {
+  document.querySelector(".top").classList.remove("open");
+  menuBtn.setAttribute("aria-expanded", "false");
+  menuBtn.setAttribute("aria-label", "Otvori meni");
+}
+menuBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  const open = document.querySelector(".top").classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.setAttribute("aria-label", open ? "Zatvori meni" : "Otvori meni");
+});
+document.addEventListener("click", (e) => { if (!e.target.closest(".top")) zatvoriMeni(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") zatvoriMeni(); });
+
+// Na mobitelu se zaglavlje sakrije dok se skrola prema dolje (više mjesta za sadržaj), a vrati kad se skrola gore
+let zadnjiY = 0;
+window.addEventListener("scroll", () => {
+  const y = window.scrollY;
+  const top = document.querySelector(".top");
+  if (top.classList.contains("open")) return;
+  if (window.innerWidth <= 720 && Math.abs(y - zadnjiY) > 6) top.classList.toggle("sakrij", y > zadnjiY && y > 120);
+  else if (window.innerWidth > 720) top.classList.remove("sakrij");
+  if (Math.abs(y - zadnjiY) > 6) zadnjiY = y;
+}, { passive: true });
 
 (async function init() {
   // stari linkovi tipa /#/parfem/... -> /parfem/...
@@ -581,7 +752,8 @@ window.addEventListener("popstate", route);
     if (POSTAVKE[k]) el.href = POSTAVKE[k]; else el.remove();
   });
   document.getElementById("wa-float").href = waLink("Pozdrav, imam pitanje o parfemima.");
-  updateCount();
+  // izbaci iz korpe stavke kojih više nema (npr. preimenovan parfem ili prodana opcija), pa tek onda broji
+  korpa.set(korpa.detalji().map(({ slug, opcija, kol }) => ({ slug, opcija, kol })));
   ucitajStatistiku();
   route();
 })();

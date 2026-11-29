@@ -26,16 +26,19 @@
 </head>
 <body>
   <header class="top">
+    <button class="menu-btn" type="button" aria-label="Otvori meni" aria-expanded="false" aria-controls="glavni-meni"><span></span></button>
     <a href="/" class="brand">
       <img src="/slike/logo.png" alt="Damask Parfumerie logo">
       <span><b>DAMASK</b><small>PARFUMERIE</small></span>
     </a>
-    <nav>
+    <nav id="glavni-meni">
       <a href="/">Parfemi</a>
+      <a href="/dekanti">Dekanti</a>
       <a href="/kako-naruciti">Kako naručiti</a>
       <a href="/o-nama">O nama</a>
-      <a href="/korpa" class="cart-link">Korpa <span id="cart-count">0</span></a>
+      <a href="/korpa" class="cart-link">Korpa <span id="cart-count" class="cart-count">0</span></a>
     </nav>
+    <a href="/korpa" class="cart-mob" aria-label="Korpa"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M5 8h14l-1.2 12H6.2zM9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cart-count">0</span></a>
   </header>
 
   <main id="app"><p class="loading">Učitavanje…</p></main>

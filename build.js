@@ -56,19 +56,33 @@ fs.writeFileSync(path.join(ROOT, "index.html"), stranica({
   opis: "Originalni flakoni i dekanti od 5 ml i 10 ml. Dostava u cijeloj BiH, plaćanje pouzećem.", ...OG,
 }));
 
+// Iste cijene kao na sajtu (app.js): puna cijena, popust na sve, posebna ponuda
+const zaokruzi = (n, dekant) => (dekant ? Math.round(n * 10) / 10 : Math.round(n));
+const popustSvi = Math.min(90, Math.max(0, Number(postavke.popust_svi) || 0));
+function cijenaOd(puna, p, dekant) {
+  puna = Number(puna) || 0;
+  if (!puna) return 0;
+  let c = puna;
+  if (popustSvi && (!dekant || postavke.popust_dekanti !== false)) c = zaokruzi(puna * (1 - popustSvi / 100), dekant);
+  if (!dekant && p.posebna_ponuda && Number(p.ponuda_cijena) > 0) c = Math.min(c, Number(p.ponuda_cijena));
+  return c;
+}
+
 for (const p of parfemi) {
   const slug = slugify(`${p.brend || ""} ${p.naziv}`);
   const url = `/parfem/${slug}`;
-  const cijena = `${p.cijena} KM`;
-  const dek = [p.dekant_5ml && `5 ml ${p.dekant_5ml} KM`, p.dekant_10ml && `10 ml ${p.dekant_10ml} KM`].filter(Boolean).join(", ");
-  const opis = kratko(`${p.naziv} (${p.brend}), ${p.vrsta || "parfem"}. Flakon ${p.flakon_ml || 100} ml: ${cijena}.${dek ? ` Dekanti: ${dek}.` : ""} ${p.opis || ""}`);
+  const fl = cijenaOd(p.cijena, p, false), d5 = cijenaOd(p.dekant_5ml, p, true), d10 = cijenaOd(p.dekant_10ml, p, true);
+  const najniza = fl || [d5, d10].filter(Boolean).sort((a, b) => a - b)[0] || 0;
+  const cijena = fl ? `${fl} KM` : `dekanti od ${najniza} KM`;
+  const dek = [d5 && `5 ml ${d5} KM`, d10 && `10 ml ${d10} KM`].filter(Boolean).join(", ");
+  const opis = kratko(`${p.naziv} (${p.brend}), ${p.vrsta || "parfem"}.${fl ? ` Flakon ${p.flakon_ml || 100} ml: ${fl} KM.` : ""}${dek ? ` Dekanti: ${dek}.` : ""} ${p.opis || ""}`);
   zapisi(url, stranica({
-    url, naslov: `${p.naziv} – ${p.brend} | ${cijena} | Damask Parfumerie`, opis, slika: p.slika, sirina: 800, visina: 800, tip: "product",
+    url, naslov: `${p.naziv} – ${p.brend} | ${cijena} | Damask Parfumerie`, opis, slika: p.slika, sirina: 1200, visina: 1200, tip: "product",
     jsonld: {
       "@context": "https://schema.org", "@type": "Product", name: `${p.brend} ${p.naziv}`, brand: { "@type": "Brand", name: p.brend },
       image: abs(p.slika), description: kratko(p.opis, 400), url: kanon(url),
       offers: {
-        "@type": "Offer", price: p.cijena, priceCurrency: "BAM", url: kanon(url),
+        "@type": "Offer", price: najniza, priceCurrency: "BAM", url: kanon(url),
         availability: p.na_stanju === false ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
       },
     },
@@ -85,8 +99,9 @@ for (const [k, v] of Object.entries(kuce)) {
 }
 
 const ostale = {
+  "/dekanti": ["Dekanti 5 ml i 10 ml | Damask Parfumerie", "Dekanti od 5 ml i 10 ml pretočeni iz originalnih flakona. Isprobajte miris prije kupovine cijele bočice. Dostava u cijeloj BiH."],
   "/kako-naruciti": ["Kako naručiti | Damask Parfumerie", "Naručite parfem ili dekant u par koraka. Dostava u cijeloj BiH, plaćanje pouzećem."],
-  "/o-nama": ["O nama | Damask Parfumerie", kratko(postavke.o_nama || "Damask Parfumerie, online parfumerija.")],
+  "/o-nama": ["O nama | Damask Parfumerie", kratko((postavke.o_nama || "Damask Parfumerie, online parfumerija.").replace(/\*\*/g, ""))],
   "/korpa": ["Korpa | Damask Parfumerie", "Vaša korpa."],
 };
 for (const [url, [naslov, opis]] of Object.entries(ostale)) {

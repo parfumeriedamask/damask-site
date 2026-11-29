@@ -5,20 +5,14 @@
       "brend": "Lattafa",
       "kategorija": "unisex",
       "vrsta": "Eau de Parfum",
-      "slika": "/slike/parfemi/khamrah-qahwa.jpg",
-      "dodatne_slike": [],
+      "slika": "/slike/parfemi/lattafa-khamrah-qahwa.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/lattafa-khamrah-qahwa-note.jpg"
+      ],
       "opis": "Khamrah Qahwa je toplija, „kafena“ verzija čuvenog Khamraha. Otvara se začinima, cimetom, kardamomom i đumbirom, a zatim prelazi u slatki pralin i kandirano voće.\n\nU bazi se osjeti pržena kafa s vanilijom i tonkom, pa miris podsjeća na kafu sa slatkišem uz kamin. Idealan za hladne dane i večernje izlaske.",
       "gornje_note": "Cimet, kardamom, đumbir",
       "srednje_note": "Pralin, kandirano voće, bijelo cvijeće",
       "bazne_note": "Kafa, vanilija, tonka, benzoin, mošus",
-      "flakon_ml": 100,
-      "cijena": 65,
-      "stara_cijena": 90,
-      "dekant_5ml": 5,
-      "dekant_10ml": 10,
-      "na_stanju": true,
-      "na_akciji": true,
-      "istaknut": true,
       "mirisna_porodica": "Orijentalni gurmanski",
       "sezona": [
         "jesen",
@@ -29,27 +23,29 @@
       ],
       "prilike": "Večernji izlasci, druženja, zimski dani",
       "postojanost": "vrlo jaka",
-      "sirenje": "jaka"
+      "sirenje": "jaka",
+      "flakon_ml": 100,
+      "cijena": 90,
+      "dekant_5ml": 5,
+      "dekant_10ml": 10,
+      "na_stanju": true,
+      "posebna_ponuda": true,
+      "ponuda_cijena": 65,
+      "istaknut": true
     },
     {
       "naziv": "Hawas Elixir",
       "brend": "Rasasi",
       "kategorija": "muski",
       "vrsta": "Eau de Parfum",
-      "slika": "/slike/parfemi/hawas-elixir.jpg",
-      "dodatne_slike": [],
+      "slika": "/slike/parfemi/rasasi-hawas-elixir.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/rasasi-hawas-elixir-note.jpg"
+      ],
       "opis": "Hawas Elixir je tamnija i slađa verzija popularnog Hawasa. Svježe otvaranje mente, bergamota i pelina brzo se spaja s tamnom čokoladom i lavandom.\n\nBaza od vanilije, tonke i bijelog mošusa daje mu mekan, zavodljiv trag. Odličan izbor za one koji vole slatke mirise koji ipak djeluju uredno i svježe.",
       "gornje_note": "Menta, bergamot, pelin",
       "srednje_note": "Tamna čokolada, lavanda, benzoin",
       "bazne_note": "Vanilija, tonka, bijeli mošus",
-      "flakon_ml": 100,
-      "cijena": 90,
-      "stara_cijena": 110,
-      "dekant_5ml": 8,
-      "dekant_10ml": 15,
-      "na_stanju": true,
-      "na_akciji": false,
-      "istaknut": true,
       "mirisna_porodica": "Aromatični gurmanski",
       "sezona": [
         "jesen",
@@ -62,27 +58,28 @@
       ],
       "prilike": "Svakodnevno, posao, izlasci",
       "postojanost": "jaka",
-      "sirenje": "umjerena"
+      "sirenje": "umjerena",
+      "flakon_ml": 100,
+      "cijena": 110,
+      "dekant_5ml": 8,
+      "dekant_10ml": 15,
+      "na_stanju": true,
+      "posebna_ponuda": false,
+      "istaknut": true
     },
     {
       "naziv": "Liquid Brun",
       "brend": "French Avenue",
       "kategorija": "muski",
       "vrsta": "Eau de Parfum",
-      "slika": "/slike/parfemi/liquid-brun.jpg",
-      "dodatne_slike": [],
+      "slika": "/slike/parfemi/french-avenue-liquid-brun.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/french-avenue-liquid-brun-note.jpg"
+      ],
       "opis": "Liquid Brun je topao, začinjen i kremast miris. Otvara se cimetom, kardamomom i cvijetom narandže, a srce mu je bogata burbon vanilija s dašcima smole elemi.\n\nU bazi se spajaju pralin, gvajak drvo i ambroksan, pa miris ostavlja luksuzan, sladak trag koji se pamti.",
       "gornje_note": "Cimet, cvijet narandže, kardamom, bergamot",
       "srednje_note": "Burbon vanilija, elemi",
       "bazne_note": "Pralin, ambroksan, mošus, gvajak drvo",
-      "flakon_ml": 100,
-      "cijena": 85,
-      "stara_cijena": 100,
-      "dekant_5ml": 8,
-      "dekant_10ml": 15,
-      "na_stanju": true,
-      "na_akciji": true,
-      "istaknut": true,
       "mirisna_porodica": "Orijentalni vanilijski",
       "sezona": [
         "jesen",
@@ -93,27 +90,29 @@
       ],
       "prilike": "Večernji izlasci, posebne prilike",
       "postojanost": "jaka",
-      "sirenje": "jaka"
+      "sirenje": "jaka",
+      "flakon_ml": 100,
+      "cijena": 100,
+      "dekant_5ml": 8,
+      "dekant_10ml": 15,
+      "na_stanju": true,
+      "posebna_ponuda": true,
+      "ponuda_cijena": 85,
+      "istaknut": true
     },
     {
       "naziv": "Mahd Al Dhahab",
       "brend": "Arabiyat Prestige",
       "kategorija": "unisex",
       "vrsta": "Eau de Parfum",
-      "slika": "/slike/parfemi/mahd-al-dhahab.jpg",
-      "dodatne_slike": [],
+      "slika": "/slike/parfemi/arabiyat-prestige-mahd-al-dhahab.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/arabiyat-prestige-mahd-al-dhahab-note.jpg"
+      ],
       "opis": "Mahd Al Dhahab („Zlatna kolijevka“) otvara se sočno i voćno, grejpfrutom, bergamotom i crvenim bobicama. U srcu su žalfija, čempres i đumbir koji mu daju aromatičan karakter.\n\nBaza od sandalovine, pačulija, vanilije i ambre ostavlja topao, drvenast trag. Svestran unisex miris za cijelu godinu.",
       "gornje_note": "Grejpfrut, bergamot, crvene bobice, kleka",
       "srednje_note": "Muškatna žalfija, čempres, đumbir",
       "bazne_note": "Sandalovina, pačuli, vanilija, ambra",
-      "flakon_ml": 100,
-      "cijena": 119,
-      "stara_cijena": 140,
-      "dekant_5ml": null,
-      "dekant_10ml": null,
-      "na_stanju": true,
-      "na_akciji": true,
-      "istaknut": false,
       "mirisna_porodica": "Drvenasto-voćni",
       "sezona": [
         "proljece",
@@ -126,27 +125,27 @@
       ],
       "prilike": "Svakodnevno, posao, izlasci",
       "postojanost": "jaka",
-      "sirenje": "umjerena"
+      "sirenje": "umjerena",
+      "flakon_ml": 100,
+      "cijena": 140,
+      "na_stanju": true,
+      "posebna_ponuda": true,
+      "ponuda_cijena": 119,
+      "istaknut": false
     },
     {
-      "naziv": "Club de Nuit Overdose",
+      "naziv": "Club de Nuit Intense Overdose",
       "brend": "Armaf",
       "kategorija": "muski",
       "vrsta": "Eau de Parfum",
-      "slika": "/slike/parfemi/overdose.jpg",
-      "dodatne_slike": [],
+      "slika": "/slike/parfemi/armaf-club-de-nuit-intense-overdose.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/armaf-club-de-nuit-intense-overdose-note.jpg"
+      ],
       "opis": "Club de Nuit Overdose je pojačana verzija legendarnog Club de Nuit Intense. Otvara se ananasom, mandarinom i bergamotom, a zatim prelazi u šljivu, cvijet vanilije i hrastovu mahovinu.\n\nBaza od pačulija, ambre i tonke čini ga dubokim i muževnim. Snažan miris koji se primijeti čim uđete u prostoriju.",
       "gornje_note": "Ananas, mandarina, bergamot",
       "srednje_note": "Šljiva, cvijet vanilije, hrastova mahovina",
       "bazne_note": "Pačuli, ambra, tonka, puderaste note",
-      "flakon_ml": 100,
-      "cijena": 119,
-      "stara_cijena": 140,
-      "dekant_5ml": 10,
-      "dekant_10ml": 20,
-      "na_stanju": true,
-      "na_akciji": false,
-      "istaknut": false,
       "mirisna_porodica": "Voćno-drvenasti chypre",
       "sezona": [
         "proljece",
@@ -159,27 +158,28 @@
       ],
       "prilike": "Izlasci, posebne prilike, posao",
       "postojanost": "vrlo jaka",
-      "sirenje": "jaka"
+      "sirenje": "jaka",
+      "flakon_ml": 100,
+      "cijena": 140,
+      "dekant_5ml": 10,
+      "dekant_10ml": 20,
+      "na_stanju": true,
+      "posebna_ponuda": false,
+      "istaknut": false
     },
     {
       "naziv": "Vintage Radio",
       "brend": "Lattafa",
       "kategorija": "unisex",
       "vrsta": "Eau de Parfum",
-      "slika": "/slike/parfemi/vintage-radio.jpg",
-      "dodatne_slike": [],
+      "slika": "/slike/parfemi/lattafa-vintage-radio.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/lattafa-vintage-radio-note.jpg"
+      ],
       "opis": "Vintage Radio je kremast, drvenast miris s aromatičnim otvaranjem lavande, žalfije i bergamota. U srcu su šljiva, palo santo i crni biber.\n\nBaza od sandalovine i drveta ambre daje mu mekan, topao i elegantan završetak. Unisex miris s retro šarmom, prijatan i nenametljiv.",
       "gornje_note": "Lavanda, žalfija, bergamot",
       "srednje_note": "Šljiva, palo santo, crni biber",
       "bazne_note": "Sandalovina, drvo ambre",
-      "flakon_ml": 100,
-      "cijena": 75,
-      "stara_cijena": 100,
-      "dekant_5ml": 8,
-      "dekant_10ml": 15,
-      "na_stanju": true,
-      "na_akciji": false,
-      "istaknut": false,
       "mirisna_porodica": "Drvenasto-aromatični",
       "sezona": [
         "proljece",
@@ -192,27 +192,28 @@
       ],
       "prilike": "Svakodnevno, posao, druženja",
       "postojanost": "umjerena",
-      "sirenje": "umjerena"
+      "sirenje": "umjerena",
+      "flakon_ml": 100,
+      "cijena": 100,
+      "dekant_5ml": 8,
+      "dekant_10ml": 15,
+      "na_stanju": true,
+      "posebna_ponuda": false,
+      "istaknut": false
     },
     {
       "naziv": "Ateeq",
       "brend": "Nusuk",
       "kategorija": "unisex",
       "vrsta": "Extrait de Parfum",
-      "slika": "/slike/parfemi/ateeq-nusuk.jpg",
-      "dodatne_slike": [],
+      "slika": "/slike/parfemi/nusuk-ateeq.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/nusuk-ateeq-note.jpg"
+      ],
       "opis": "Ateeq („Stari, plemeniti“) je bogat extrait s medom, cimetom i ambrom na otvaranju, osvježen grejpfrutom. Srce je dimljeno i aromatično, s duhanom, lavandom i jasminom.\n\nU bazi su vanilija, orhideja, kedar, kumarin i tonka. Raskošan, topao miris za hladne dane i večeri.",
       "gornje_note": "Med, cimet, ambra, grejpfrut",
       "srednje_note": "Duhan, lavanda, jasmin",
       "bazne_note": "Vanilija, orhideja, kedar, kumarin, tonka, mošus",
-      "flakon_ml": 100,
-      "cijena": 85,
-      "stara_cijena": 100,
-      "dekant_5ml": 8,
-      "dekant_10ml": 15,
-      "na_stanju": true,
-      "na_akciji": false,
-      "istaknut": false,
       "mirisna_porodica": "Orijentalni duhanski",
       "sezona": [
         "jesen",
@@ -223,7 +224,14 @@
       ],
       "prilike": "Večernji izlasci, posebne prilike",
       "postojanost": "vrlo jaka",
-      "sirenje": "jaka"
+      "sirenje": "jaka",
+      "flakon_ml": 100,
+      "cijena": 100,
+      "dekant_5ml": 8,
+      "dekant_10ml": 15,
+      "na_stanju": true,
+      "posebna_ponuda": false,
+      "istaknut": false
     },
     {
       "naziv": "Vantage",
@@ -231,19 +239,13 @@
       "kategorija": "muski",
       "vrsta": "Eau de Parfum",
       "slika": "/slike/parfemi/rayhaan-vantage.jpg",
-      "dodatne_slike": [],
+      "dodatne_slike": [
+        "/slike/parfemi/rayhaan-vantage-note.jpg"
+      ],
       "opis": "Rayhaan Vantage je topao, začinjen miris s otvaranjem ružičastog bibera, kardamoma i bergamota. U srcu su tamjan, smirna i kleka koji mu daju dimljen, orijentalni karakter.\n\nBaza od kedra i pačulija ostavlja suh, drvenast trag. Ozbiljan i elegantan miris za hladnije dane.",
       "gornje_note": "Ružičasti biber, kardamom, bergamot",
       "srednje_note": "Tamjan, smirna, kleka",
       "bazne_note": "Kedar, pačuli",
-      "flakon_ml": 100,
-      "cijena": 85,
-      "stara_cijena": 100,
-      "dekant_5ml": 8,
-      "dekant_10ml": 15,
-      "na_stanju": true,
-      "na_akciji": false,
-      "istaknut": false,
       "mirisna_porodica": "Ambra, začinski",
       "sezona": [
         "jesen",
@@ -255,27 +257,26 @@
       ],
       "prilike": "Posao, izlasci, posebne prilike",
       "postojanost": "jaka",
-      "sirenje": "umjerena"
+      "sirenje": "umjerena",
+      "flakon_ml": 100,
+      "cijena": 100,
+      "na_stanju": true,
+      "posebna_ponuda": false,
+      "istaknut": false
     },
     {
-      "naziv": "Rayhaan",
+      "naziv": "Lion",
       "brend": "Rayhaan",
       "kategorija": "muski",
       "vrsta": "Eau de Parfum",
-      "slika": "/slike/parfemi/rayhaan.jpg",
-      "dodatne_slike": [],
+      "slika": "/slike/parfemi/rayhaan-lion.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/rayhaan-lion-note.jpg"
+      ],
       "opis": "Aromatičan i začinjen muški miris. Svježe otvaranje kruške, lavande, mente i bergamota prelazi u srce od cimeta, žalfije i kumina.\n\nBaza od vanilije, ambre, pačulija i kedra daje mu topao, sladak i zavodljiv trag koji dugo traje. Odličan za večernje izlaske u hladnijem dijelu godine.",
       "gornje_note": "Kruška, lavanda, menta, bergamot",
       "srednje_note": "Cimet, muškatna žalfija, kumin",
       "bazne_note": "Vanilija, ambra, pačuli, kedar",
-      "flakon_ml": 100,
-      "cijena": 85,
-      "stara_cijena": 100,
-      "dekant_5ml": 8,
-      "dekant_10ml": 15,
-      "na_stanju": true,
-      "na_akciji": false,
-      "istaknut": false,
       "mirisna_porodica": "Aromatični začinski",
       "sezona": [
         "jesen",
@@ -286,7 +287,785 @@
       ],
       "prilike": "Večernji izlasci, druženja",
       "postojanost": "jaka",
-      "sirenje": "jaka"
+      "sirenje": "jaka",
+      "flakon_ml": 100,
+      "cijena": 100,
+      "na_stanju": true,
+      "posebna_ponuda": false,
+      "istaknut": false
+    },
+    {
+      "naziv": "9PM Elixir",
+      "brend": "Afnan",
+      "kategorija": "unisex",
+      "vrsta": "Eau de Parfum",
+      "slika": "/slike/parfemi/afnan-9pm-elixir.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/afnan-9pm-elixir-note.jpg"
+      ],
+      "opis": "Topla i začinska verzija poznatog 9PM-a. Kardamom, piment i muškatni oraščić daju mu toplinu, a vanilija i koža ga zaokružuju u bogat, zavodljiv miris za hladnije večeri.",
+      "gornje_note": "Kardamom, piment, muškatni oraščić",
+      "srednje_note": "Lavanda",
+      "bazne_note": "Vanilija, koža",
+      "mirisna_porodica": "Orijentalni začinski",
+      "sezona": [
+        "jesen",
+        "zima"
+      ],
+      "doba_dana": [
+        "noc"
+      ],
+      "prilike": "Večernji izlasci, zimski dani, posebne prilike",
+      "postojanost": "jaka",
+      "sirenje": "jaka",
+      "flakon_ml": 100,
+      "cijena": 100,
+      "dekant_5ml": 8,
+      "dekant_10ml": 15,
+      "na_stanju": true,
+      "posebna_ponuda": false,
+      "istaknut": false
+    },
+    {
+      "naziv": "9PM Night Out",
+      "brend": "Afnan",
+      "kategorija": "unisex",
+      "vrsta": "Eau de Parfum",
+      "slika": "/slike/parfemi/afnan-9pm-night-out.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/afnan-9pm-night-out-note.jpg"
+      ],
+      "opis": "Sladak i voćni miris za noćni izlazak. Pitaja i jabuka daju sočan početak, a karamela, konjak i tonka ostavljaju topao, slatki trag koji se dugo osjeti.",
+      "gornje_note": "Pitaja, konjak, jabuka",
+      "srednje_note": "Lavanda",
+      "bazne_note": "Karamela (toffee), tonka zrno",
+      "mirisna_porodica": "Orijentalni voćni",
+      "sezona": [
+        "jesen",
+        "zima"
+      ],
+      "doba_dana": [
+        "noc"
+      ],
+      "prilike": "Izlasci, žurke, večere",
+      "postojanost": "jaka",
+      "sirenje": "jaka",
+      "flakon_ml": 100,
+      "dekant_5ml": 8,
+      "dekant_10ml": 15,
+      "na_stanju": true,
+      "posebna_ponuda": false,
+      "istaknut": false
+    },
+    {
+      "naziv": "Supremacy Collector's Edition",
+      "brend": "Afnan",
+      "kategorija": "muski",
+      "vrsta": "Eau de Parfum",
+      "slika": "/slike/parfemi/afnan-supremacy-collector-s-edition.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/afnan-supremacy-collector-s-edition-note.jpg"
+      ],
+      "opis": "Voćan i elegantan muški miris s ananasom i bergamotom. Cvijet narandže i bijelo cvijeće mu daju mekoću, a hrastova mahovina i mošus klasičnu, otmjenu bazu.",
+      "gornje_note": "Ananas, bergamot",
+      "srednje_note": "Cvijet narandže, bijelo cvijeće",
+      "bazne_note": "Hrastova mahovina, mošus",
+      "mirisna_porodica": "Chypre voćni",
+      "sezona": [
+        "proljece",
+        "ljeto",
+        "jesen",
+        "zima"
+      ],
+      "doba_dana": [
+        "dan",
+        "noc"
+      ],
+      "prilike": "Posao, izlasci, posebne prilike",
+      "postojanost": "jaka",
+      "sirenje": "jaka",
+      "flakon_ml": 100,
+      "cijena": 140,
+      "dekant_5ml": 12,
+      "dekant_10ml": 20,
+      "na_stanju": true,
+      "posebna_ponuda": false,
+      "istaknut": false
+    },
+    {
+      "naziv": "Turathi Electric",
+      "brend": "Afnan",
+      "kategorija": "unisex",
+      "vrsta": "Eau de Parfum",
+      "slika": "/slike/parfemi/afnan-turathi-electric.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/afnan-turathi-electric-note.jpg"
+      ],
+      "opis": "Vedar i sočan miris kruške, grejpfruta i mandarine. Cvijet narandže i mošus mu daju mekan, čist završetak. Svjež izbor za toplije dane.",
+      "gornje_note": "Kruška, grejpfrut, mandarina, bergamot",
+      "srednje_note": "Cvijet narandže",
+      "bazne_note": "Mošus",
+      "mirisna_porodica": "Citrusni voćni",
+      "sezona": [
+        "proljece",
+        "ljeto"
+      ],
+      "doba_dana": [
+        "dan"
+      ],
+      "prilike": "Ljeto, svakodnevno, dnevni izlasci",
+      "postojanost": "jaka",
+      "sirenje": "jaka",
+      "flakon_ml": 100,
+      "cijena": 100,
+      "na_stanju": true,
+      "posebna_ponuda": false,
+      "istaknut": false
+    },
+    {
+      "naziv": "Marwa",
+      "brend": "Arabiyat Prestige",
+      "kategorija": "muski",
+      "vrsta": "Eau de Parfum",
+      "slika": "/slike/parfemi/arabiyat-prestige-marwa.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/arabiyat-prestige-marwa-note.jpg"
+      ],
+      "opis": "Svjež i čist muški miris s đumbirom i čajem. Ambroksan, tamjan i gvajak drvo daju mu modernu, drvenastu bazu, pa je odličan izbor za dan i posao.",
+      "gornje_note": "Đumbir",
+      "srednje_note": "Cimet, čaj",
+      "bazne_note": "Ambroksan, gvajak drvo, tamjan",
+      "mirisna_porodica": "Aromatični svježe začinski",
+      "sezona": [
+        "proljece",
+        "ljeto",
+        "jesen"
+      ],
+      "doba_dana": [
+        "dan"
+      ],
+      "prilike": "Posao, svakodnevno nošenje, proljeće i ljeto",
+      "postojanost": "jaka",
+      "sirenje": "jaka",
+      "flakon_ml": 100,
+      "cijena": 120,
+      "na_stanju": true,
+      "posebna_ponuda": false,
+      "istaknut": false
+    },
+    {
+      "naziv": "Mousuf",
+      "brend": "Ard Al Zaafran",
+      "kategorija": "zenski",
+      "vrsta": "Eau de Parfum",
+      "slika": "/slike/parfemi/ard-al-zaafran-mousuf.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/ard-al-zaafran-mousuf-note.jpg"
+      ],
+      "opis": "Sladak ženski miris grožđa, karamele i čokolade. Mošus, oud i duhan mu daju dubinu i toplinu. Upečatljiv i zavodljiv.",
+      "gornje_note": "Grožđe",
+      "srednje_note": "Mošus",
+      "bazne_note": "Oud, karamela (toffee), čokolada, duhan",
+      "mirisna_porodica": "Orijentalni gurmanski",
+      "sezona": [
+        "proljece",
+        "jesen",
+        "zima"
+      ],
+      "doba_dana": [
+        "dan",
+        "noc"
+      ],
+      "prilike": "Večernji izlasci, druženja, hladniji dani",
+      "postojanost": "jaka",
+      "sirenje": "jaka",
+      "flakon_ml": 100,
+      "cijena": 50,
+      "dekant_5ml": 5,
+      "dekant_10ml": 10,
+      "na_stanju": true,
+      "posebna_ponuda": false,
+      "istaknut": false
+    },
+    {
+      "naziv": "Club de Nuit Blue Iconic",
+      "brend": "Armaf",
+      "kategorija": "muski",
+      "vrsta": "Eau de Parfum",
+      "slika": "/slike/parfemi/armaf-club-de-nuit-blue-iconic.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/armaf-club-de-nuit-blue-iconic-note.jpg"
+      ],
+      "opis": "Svjež citrusni miris s grejpfrutom i limunom na početku. Đumbir, tamjan i sandalovina mu daju drvenast, muževan karakter. Svestran parfem za svaki dan.",
+      "gornje_note": "Grejpfrut, limun",
+      "srednje_note": "Đumbir",
+      "bazne_note": "Drvenaste note, tamjan, sandalovina",
+      "mirisna_porodica": "Citrusni drvenasti",
+      "sezona": [
+        "proljece",
+        "ljeto",
+        "jesen"
+      ],
+      "doba_dana": [
+        "dan",
+        "noc"
+      ],
+      "prilike": "Posao, svakodnevno, ljetni dani i izlasci",
+      "postojanost": "jaka",
+      "sirenje": "jaka",
+      "flakon_ml": 105,
+      "dekant_5ml": 8,
+      "dekant_10ml": 15,
+      "na_stanju": true,
+      "posebna_ponuda": false,
+      "istaknut": false
+    },
+    {
+      "naziv": "Club de Nuit Intense Man",
+      "brend": "Armaf",
+      "kategorija": "muski",
+      "vrsta": "Eau de Parfum",
+      "slika": "/slike/parfemi/armaf-club-de-nuit-intense-man.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/armaf-club-de-nuit-intense-man-note.jpg"
+      ],
+      "opis": "Jedan od najpoznatijih muških parfema. Ananas, limun i crna ribizla daju voćni početak, a dimljena breza i mošus ostavljaju prepoznatljiv, snažan i muževan trag.",
+      "gornje_note": "Limun, ananas, bergamot",
+      "srednje_note": "Crna ribizla",
+      "bazne_note": "Breza, mošus",
+      "mirisna_porodica": "Chypre voćni",
+      "sezona": [
+        "proljece",
+        "ljeto",
+        "jesen",
+        "zima"
+      ],
+      "doba_dana": [
+        "dan",
+        "noc"
+      ],
+      "prilike": "Izlasci, posao, posebne prilike",
+      "postojanost": "jaka",
+      "sirenje": "jaka",
+      "flakon_ml": 105,
+      "dekant_5ml": 8,
+      "dekant_10ml": 15,
+      "na_stanju": true,
+      "posebna_ponuda": false,
+      "istaknut": false
+    },
+    {
+      "naziv": "Odyssey Mandarin Sky Elixir",
+      "brend": "Armaf",
+      "kategorija": "unisex",
+      "vrsta": "Eau de Parfum",
+      "slika": "/slike/parfemi/armaf-odyssey-mandarin-sky-elixir.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/armaf-odyssey-mandarin-sky-elixir-note.jpg"
+      ],
+      "opis": "Sočna mandarina i narandža spojene s karamelom i vanilijom. Lavanda i tonka mu daju toplinu i mekoću. Sladak, vedar i lako nosiv miris.",
+      "gornje_note": "Mandarina, narandža",
+      "srednje_note": "Lavanda",
+      "bazne_note": "Vanilija, karamela, tonka zrno",
+      "mirisna_porodica": "Orijentalni gurmanski",
+      "sezona": [
+        "proljece",
+        "jesen",
+        "zima"
+      ],
+      "doba_dana": [
+        "dan",
+        "noc"
+      ],
+      "prilike": "Svakodnevno, izlasci, jesen i zima",
+      "postojanost": "jaka",
+      "sirenje": "jaka",
+      "flakon_ml": 100,
+      "dekant_5ml": 8,
+      "dekant_10ml": 15,
+      "na_stanju": true,
+      "posebna_ponuda": false,
+      "istaknut": false
+    },
+    {
+      "naziv": "Sun Kissed",
+      "brend": "Aromatix x French Avenue",
+      "kategorija": "unisex",
+      "vrsta": "Eau de Parfum",
+      "slika": "/slike/parfemi/aromatix-x-french-avenue-sun-kissed.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/aromatix-x-french-avenue-sun-kissed-note.jpg"
+      ],
+      "opis": "Vedar, sunčan i osvježavajući miris. Gorka narandža, pomelo i bergamot podsjećaju na ljetni koktel, a čaj i krem soda ga čine mekanim i lako nosivim cijeli dan.",
+      "gornje_note": "Gorka narandža, pomelo, bergamot, aperol spritz",
+      "srednje_note": "Čaj",
+      "bazne_note": "Krem soda",
+      "mirisna_porodica": "Citrusni aromatični",
+      "sezona": [
+        "proljece",
+        "ljeto"
+      ],
+      "doba_dana": [
+        "dan"
+      ],
+      "prilike": "Ljetni dani, more, svakodnevno nošenje",
+      "postojanost": "jaka",
+      "sirenje": "umjerena",
+      "flakon_ml": 100,
+      "cijena": 130,
+      "dekant_5ml": 10,
+      "dekant_10ml": 20,
+      "na_stanju": true,
+      "posebna_ponuda": false,
+      "istaknut": false
+    },
+    {
+      "naziv": "Liquid Brun Limited Edition",
+      "brend": "French Avenue",
+      "kategorija": "unisex",
+      "vrsta": "Eau de Parfum",
+      "slika": "/slike/parfemi/french-avenue-liquid-brun-limited-edition.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/french-avenue-liquid-brun-limited-edition-note.jpg"
+      ],
+      "opis": "Kremasta i bogata vanilija s cvijetom narandže i kardamomom. Tonka, ambra i lavanda je zaokružuju. Vrlo dugo traje i snažno se širi.",
+      "gornje_note": "Kardamom",
+      "srednje_note": "Cvijet narandže, lavanda",
+      "bazne_note": "Vanilija, tonka zrno, ambra",
+      "mirisna_porodica": "Orijentalni vanilijski",
+      "sezona": [
+        "jesen",
+        "zima"
+      ],
+      "doba_dana": [
+        "noc"
+      ],
+      "prilike": "Večernji izlasci, zima, posebne prilike",
+      "postojanost": "vrlo jaka",
+      "sirenje": "vrlo jaka",
+      "flakon_ml": 100,
+      "dekant_5ml": 8,
+      "dekant_10ml": 15,
+      "na_stanju": true,
+      "posebna_ponuda": false,
+      "istaknut": false
+    },
+    {
+      "naziv": "Pinnace Oryn",
+      "brend": "French Avenue",
+      "kategorija": "muski",
+      "vrsta": "Eau de Parfum",
+      "slika": "/slike/parfemi/french-avenue-pinnace-oryn.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/french-avenue-pinnace-oryn-note.jpg"
+      ],
+      "opis": "Svjež i sunčan miris mandarine, narandže i bergamota. Đumbir daje živost, a ambra mekan, čist trag. Idealan za tople dane.",
+      "gornje_note": "Mandarina, narandža, đumbir",
+      "srednje_note": "Bergamot",
+      "bazne_note": "Ambra (ambergris)",
+      "mirisna_porodica": "Citrusni aromatični",
+      "sezona": [
+        "proljece",
+        "ljeto"
+      ],
+      "doba_dana": [
+        "dan"
+      ],
+      "prilike": "Ljeto, posao, svakodnevno nošenje",
+      "postojanost": "jaka",
+      "sirenje": "jaka",
+      "flakon_ml": 100,
+      "cijena": 120,
+      "dekant_5ml": 8,
+      "dekant_10ml": 15,
+      "na_stanju": true,
+      "posebna_ponuda": false,
+      "istaknut": false
+    },
+    {
+      "naziv": "Vulcan Feu",
+      "brend": "French Avenue",
+      "kategorija": "unisex",
+      "vrsta": "Eau de Parfum",
+      "slika": "/slike/parfemi/french-avenue-vulcan-feu.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/french-avenue-vulcan-feu-note.jpg"
+      ],
+      "opis": "Tropski i sočan miris manga i limuna. Đumbir i ružičasti biber daju živost, a tonka i cedar topao završetak. Pravi ljetni miris.",
+      "gornje_note": "Mango, limun, đumbir",
+      "srednje_note": "Ružičasti biber",
+      "bazne_note": "Tonka zrno, cedar",
+      "mirisna_porodica": "Voćni tropski",
+      "sezona": [
+        "proljece",
+        "ljeto"
+      ],
+      "doba_dana": [
+        "dan"
+      ],
+      "prilike": "Ljeto, more, dnevni izlasci",
+      "postojanost": "jaka",
+      "sirenje": "jaka",
+      "flakon_ml": 100,
+      "cijena": 100,
+      "dekant_5ml": 8,
+      "dekant_10ml": 15,
+      "na_stanju": true,
+      "posebna_ponuda": false,
+      "istaknut": false
+    },
+    {
+      "naziv": "Island",
+      "brend": "Khadlaj",
+      "kategorija": "unisex",
+      "vrsta": "Eau de Parfum",
+      "slika": "/slike/parfemi/khadlaj-island.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/khadlaj-island-note.jpg"
+      ],
+      "opis": "Tropski miris kokosa i ananasa. Tonka zrno, iris i sandalovina mu daju kremastu, toplu bazu. Podsjeća na ljeto i odmor na plaži.",
+      "gornje_note": "Ananas",
+      "srednje_note": "Iris",
+      "bazne_note": "Kokos, tonka zrno, drvenaste note, sandalovina",
+      "mirisna_porodica": "Orijentalni tropski",
+      "sezona": [
+        "proljece",
+        "ljeto"
+      ],
+      "doba_dana": [
+        "dan"
+      ],
+      "prilike": "Ljeto, odmor, dnevni izlasci",
+      "postojanost": "jaka",
+      "sirenje": "jaka",
+      "flakon_ml": 100,
+      "cijena": 100,
+      "dekant_5ml": 8,
+      "dekant_10ml": 15,
+      "na_stanju": true,
+      "posebna_ponuda": false,
+      "istaknut": false
+    },
+    {
+      "naziv": "Island Dreams",
+      "brend": "Khadlaj",
+      "kategorija": "unisex",
+      "vrsta": "Extrait de Parfum",
+      "slika": "/slike/parfemi/khadlaj-island-dreams.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/khadlaj-island-dreams-note.jpg"
+      ],
+      "opis": "Svjež i čist ljetni miris. Grejpfrut, bergamot i đumbir daju živahan početak, a mošus i ambroksan ostavljaju mekan, čist trag kao koža nakon kupanja.",
+      "gornje_note": "Grejpfrut, đumbir",
+      "srednje_note": "Bergamot",
+      "bazne_note": "Mošus, ambroksan",
+      "mirisna_porodica": "Citrusni mošusni",
+      "sezona": [
+        "proljece",
+        "ljeto"
+      ],
+      "doba_dana": [
+        "dan"
+      ],
+      "prilike": "Ljeto, more, svakodnevno nošenje",
+      "postojanost": "jaka",
+      "sirenje": "jaka",
+      "flakon_ml": 100,
+      "cijena": 100,
+      "dekant_5ml": 8,
+      "dekant_10ml": 15,
+      "na_stanju": true,
+      "posebna_ponuda": false,
+      "istaknut": false
+    },
+    {
+      "naziv": "Art of Arabia I",
+      "brend": "Lattafa",
+      "kategorija": "muski",
+      "vrsta": "Eau de Parfum",
+      "slika": "/slike/parfemi/lattafa-art-of-arabia-i.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/lattafa-art-of-arabia-i-note.jpg"
+      ],
+      "opis": "Svjež, zelen i čist miris s mentom, čajem i bergamotom. Lavanda i ambroksan mu daju moderan, uredan završetak. Idealan za dan, posao i toplije mjesece.",
+      "gornje_note": "Bergamot, menta, đumbir",
+      "srednje_note": "Čaj, lavanda",
+      "bazne_note": "Ambroksan",
+      "mirisna_porodica": "Aromatični zeleni",
+      "sezona": [
+        "proljece",
+        "ljeto"
+      ],
+      "doba_dana": [
+        "dan"
+      ],
+      "prilike": "Posao, svakodnevno, toplo vrijeme",
+      "postojanost": "jaka",
+      "sirenje": "jaka",
+      "flakon_ml": 100,
+      "dekant_5ml": 8,
+      "dekant_10ml": 15,
+      "na_stanju": true,
+      "posebna_ponuda": false,
+      "istaknut": false
+    },
+    {
+      "naziv": "Asad",
+      "brend": "Lattafa",
+      "kategorija": "muski",
+      "vrsta": "Eau de Parfum",
+      "slika": "/slike/parfemi/lattafa-asad.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/lattafa-asad-note.jpg"
+      ],
+      "opis": "Topao i snažan muški miris. Crni biber daje začinski početak, a vanilija, ambra, duhan i pačuli ostavljaju bogat, dug trag. Odličan za večer i hladnije dane.",
+      "gornje_note": "Biber",
+      "srednje_note": "Vanilija",
+      "bazne_note": "Ambra, duhan, suho drvo, pačuli",
+      "mirisna_porodica": "Orijentalni začinski",
+      "sezona": [
+        "jesen",
+        "zima"
+      ],
+      "doba_dana": [
+        "noc"
+      ],
+      "prilike": "Večernji izlasci, jesen i zima",
+      "postojanost": "jaka",
+      "sirenje": "jaka",
+      "flakon_ml": 100,
+      "cijena": 60,
+      "dekant_5ml": 5,
+      "dekant_10ml": 10,
+      "na_stanju": true,
+      "posebna_ponuda": false,
+      "istaknut": false
+    },
+    {
+      "naziv": "Asad Elixir",
+      "brend": "Lattafa",
+      "kategorija": "muski",
+      "vrsta": "Eau de Parfum",
+      "slika": "/slike/parfemi/lattafa-asad-elixir.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/lattafa-asad-elixir-note.jpg"
+      ],
+      "opis": "Tamnija i jača verzija Asada. Duhan, vanilija i ambra dominiraju, a ružičasti biber, tamjan i cedar mu daju muževnu, dimljenu dubinu za hladne večeri.",
+      "gornje_note": "Ružičasti biber",
+      "srednje_note": "Duhan",
+      "bazne_note": "Vanilija, ambra, tamjan, cedar",
+      "mirisna_porodica": "Orijentalni duhanski",
+      "sezona": [
+        "jesen",
+        "zima"
+      ],
+      "doba_dana": [
+        "noc"
+      ],
+      "prilike": "Večernji izlasci, zima, posebne prilike",
+      "postojanost": "jaka",
+      "sirenje": "jaka",
+      "flakon_ml": 100,
+      "cijena": 80,
+      "dekant_5ml": 5,
+      "dekant_10ml": 10,
+      "na_stanju": true,
+      "posebna_ponuda": false,
+      "istaknut": false
+    },
+    {
+      "naziv": "Bade'e Al Oud Honor & Glory",
+      "brend": "Lattafa",
+      "kategorija": "unisex",
+      "vrsta": "Eau de Parfum",
+      "slika": "/slike/parfemi/lattafa-bade-e-al-oud-honor-glory.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/lattafa-bade-e-al-oud-honor-glory-note.jpg"
+      ],
+      "opis": "Sladak i kremast miris s ananasom i krem bruleom. Cimet i kurkuma mu daju toplinu, a vanilija i sandalovina mekanu, ugodnu bazu. Lako se voli i nosi.",
+      "gornje_note": "Ananas",
+      "srednje_note": "Krem brule, cimet, kurkuma",
+      "bazne_note": "Vanilija, sandalovina",
+      "mirisna_porodica": "Orijentalni gurmanski",
+      "sezona": [
+        "proljece",
+        "jesen",
+        "zima"
+      ],
+      "doba_dana": [
+        "dan",
+        "noc"
+      ],
+      "prilike": "Svakodnevno, izlasci, jesen i proljeće",
+      "postojanost": "jaka",
+      "sirenje": "jaka",
+      "flakon_ml": 100,
+      "cijena": 80,
+      "dekant_5ml": 5,
+      "dekant_10ml": 10,
+      "na_stanju": true,
+      "posebna_ponuda": false,
+      "istaknut": false
+    },
+    {
+      "naziv": "Dynasty",
+      "brend": "Lattafa",
+      "kategorija": "unisex",
+      "vrsta": "Eau de Parfum",
+      "slika": "/slike/parfemi/lattafa-dynasty.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/lattafa-dynasty-note.jpg"
+      ],
+      "opis": "Elegantan i neobičan miris s rooibos čajem, bergamotom i đumbirom. Muškatna kadulja, antilop koža i cedar daju mu blago dimljen, sofisticiran karakter.",
+      "gornje_note": "Bergamot, đumbir",
+      "srednje_note": "Rooibos čaj, muškatna kadulja",
+      "bazne_note": "Antilop koža, cedar",
+      "mirisna_porodica": "Aromatični drvenasti",
+      "sezona": [
+        "proljece",
+        "ljeto",
+        "jesen"
+      ],
+      "doba_dana": [
+        "dan",
+        "noc"
+      ],
+      "prilike": "Posao, svakodnevno, proljeće i jesen",
+      "postojanost": "jaka",
+      "sirenje": "jaka",
+      "flakon_ml": 100,
+      "cijena": 80,
+      "na_stanju": true,
+      "posebna_ponuda": false,
+      "istaknut": false
+    },
+    {
+      "naziv": "Teriaq Intense",
+      "brend": "Lattafa",
+      "kategorija": "unisex",
+      "vrsta": "Eau de Parfum",
+      "slika": "/slike/parfemi/lattafa-teriaq-intense.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/lattafa-teriaq-intense-note.jpg"
+      ],
+      "opis": "Bogat i topao miris rakije od šljive, cimeta i šafrana. Ambra, tonka i benzoin daju mu slatku, smolastu bazu. Luksuzan miris za zimske večeri.",
+      "gornje_note": "Rakija od šljive",
+      "srednje_note": "Cimet, šafran",
+      "bazne_note": "Ambra, tonka zrno, benzoin",
+      "mirisna_porodica": "Orijentalni začinski",
+      "sezona": [
+        "jesen",
+        "zima"
+      ],
+      "doba_dana": [
+        "noc"
+      ],
+      "prilike": "Večernji izlasci, zima, posebne prilike",
+      "postojanost": "jaka",
+      "sirenje": "jaka",
+      "flakon_ml": 100,
+      "dekant_5ml": 8,
+      "dekant_10ml": 15,
+      "na_stanju": true,
+      "posebna_ponuda": false,
+      "istaknut": false
+    },
+    {
+      "naziv": "Tobacco Rouge",
+      "brend": "Pendora Scents",
+      "kategorija": "unisex",
+      "vrsta": "Eau de Parfum",
+      "slika": "/slike/parfemi/pendora-scents-tobacco-rouge.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/pendora-scents-tobacco-rouge-note.jpg"
+      ],
+      "opis": "Topao i bogat miris duhana, cimeta i šafrana. Vanilija, oud i tamjan mu daju luksuznu, orijentalnu dubinu. Vrlo dugo traje i snažno se širi.",
+      "gornje_note": "Cimet",
+      "srednje_note": "Šafran",
+      "bazne_note": "Duhan, vanilija, oud, tamjan",
+      "mirisna_porodica": "Orijentalni duhanski",
+      "sezona": [
+        "jesen",
+        "zima"
+      ],
+      "doba_dana": [
+        "noc"
+      ],
+      "prilike": "Večernji izlasci, zima, posebne prilike",
+      "postojanost": "vrlo jaka",
+      "sirenje": "vrlo jaka",
+      "flakon_ml": 100,
+      "cijena": 50,
+      "na_stanju": true,
+      "posebna_ponuda": false,
+      "istaknut": false
+    },
+    {
+      "naziv": "Privè Platinum Silver",
+      "brend": "Riiffs",
+      "kategorija": "unisex",
+      "vrsta": "Eau de Parfum",
+      "slika": "/slike/parfemi/riiffs-prive-platinum-silver.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/riiffs-prive-platinum-silver-note.jpg"
+      ],
+      "opis": "Čist i svjež miris limunove kore, narandže i čaja. List smokve, mošus i cedar mu daju zelen, uredan karakter. Odličan za dan i toplo vrijeme.",
+      "gornje_note": "Limunova kora, narandža",
+      "srednje_note": "Čaj, list smokve",
+      "bazne_note": "Mošus, cedar",
+      "mirisna_porodica": "Citrusni zeleni",
+      "sezona": [
+        "proljece",
+        "ljeto"
+      ],
+      "doba_dana": [
+        "dan"
+      ],
+      "prilike": "Ljeto, posao, svakodnevno nošenje",
+      "postojanost": "jaka",
+      "sirenje": "jaka",
+      "flakon_ml": 100,
+      "cijena": 80,
+      "dekant_5ml": 5,
+      "dekant_10ml": 10,
+      "na_stanju": true,
+      "posebna_ponuda": false,
+      "istaknut": false
+    },
+    {
+      "naziv": "Seasons Drift",
+      "brend": "Riiffs",
+      "kategorija": "zenski",
+      "vrsta": "Eau de Parfum",
+      "slika": "/slike/parfemi/riiffs-seasons-drift.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/riiffs-seasons-drift-note.jpg"
+      ],
+      "opis": "Topao i elegantan ženski miris. Limunova kora i grejpfrut daju svjež početak, a ambra, labdanum, smole i sandalovina mekan, topao trag.",
+      "gornje_note": "Limunova kora",
+      "srednje_note": "Grejpfrut",
+      "bazne_note": "Ambra, sandalovina, labdanum, smole",
+      "mirisna_porodica": "Ambra drvenasti",
+      "sezona": [
+        "proljece",
+        "ljeto",
+        "jesen",
+        "zima"
+      ],
+      "doba_dana": [
+        "dan",
+        "noc"
+      ],
+      "prilike": "Svakodnevno, posao, cijele godine",
+      "postojanost": "jaka",
+      "sirenje": "jaka",
+      "flakon_ml": 100,
+      "cijena": 100,
+      "dekant_5ml": 8,
+      "dekant_10ml": 15,
+      "na_stanju": true,
+      "posebna_ponuda": false,
+      "istaknut": false
     }
   ]
 }

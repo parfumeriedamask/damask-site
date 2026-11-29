@@ -71,12 +71,12 @@ collections:
               - { name: postojanost, label: Postojanost, widget: select, required: false, options: [blaga, umjerena, jaka, vrlo jaka] }
               - { name: sirenje, label: Širenje mirisa, widget: select, required: false, options: [blaga, umjerena, jaka, vrlo jaka] }
               - { name: flakon_ml, label: Veličina flakona (ml), widget: number, value_type: int, default: 100 }
-              - { name: cijena, label: Cijena flakona (KM), widget: number, value_type: float }
-              - { name: stara_cijena, label: "Stara cijena (KM), za prikaz sniženja; ostavite prazno ako nema sniženja", widget: number, value_type: float, required: false }
-              - { name: dekant_5ml, label: "Cijena dekanta 5 ml (KM); prazno = ne nudimo", widget: number, value_type: float, required: false }
-              - { name: dekant_10ml, label: "Cijena dekanta 10 ml (KM); prazno = ne nudimo", widget: number, value_type: float, required: false }
+              - { name: cijena, label: "Puna cijena flakona (KM); prazno = prodajemo samo dekante", widget: number, value_type: float, required: false }
+              - { name: dekant_5ml, label: "Puna cijena dekanta 5 ml (KM); prazno = ne nudimo", widget: number, value_type: float, required: false }
+              - { name: dekant_10ml, label: "Puna cijena dekanta 10 ml (KM); prazno = ne nudimo", widget: number, value_type: float, required: false }
               - { name: na_stanju, label: Na stanju, widget: boolean, default: true }
-              - { name: na_akciji, label: "Na akciji (prikazuje se na vrhu početne stranice; upišite i Staru cijenu)", widget: boolean, default: false }
+              - { name: posebna_ponuda, label: "Posebna ponuda ove sedmice (prikazuje se na vrhu početne stranice)", widget: boolean, default: false }
+              - { name: ponuda_cijena, label: "Cijena flakona u posebnoj ponudi (KM); puna cijena se prikaže precrtana", widget: number, value_type: float, required: false }
               - { name: istaknut, label: Istaknut (prikazuje se prvi), widget: boolean, default: false }
       - name: postavke
         label: Postavke sajta
@@ -86,15 +86,18 @@ collections:
           - { name: telefon, label: "Telefon (WhatsApp/Viber)", widget: string }
           - { name: email, label: "Email (prikazuje se na sajtu)", widget: string }
           - { name: formsubmit_kljuc, label: "FormSubmit ključ (iz aktivacijskog mejla)", widget: string, required: false }
-          - { name: akcija_naslov, label: "Naslov akcije (npr. Black Friday akcija)", widget: string, default: "Akcija" }
-          - { name: akcija_podnaslov, label: Podnaslov akcije, widget: string, required: false }
+          - { name: popust_svi, label: "Popust na sve parfeme (%); 0 = nema popusta", widget: number, value_type: int, min: 0, max: 90, default: 0 }
+          - { name: popust_naziv, label: "Naziv popusta (npr. Black Friday); prikazuje se na vrhu sajta", widget: string, required: false }
+          - { name: popust_dekanti, label: "Popust važi i za dekante", widget: boolean, default: true }
+          - { name: ponuda_naslov, label: "Naslov posebne ponude (npr. Posebna ponuda sedmice)", widget: string, default: "Posebna ponuda" }
+          - { name: ponuda_podnaslov, label: Podnaslov posebne ponude, widget: string, required: false }
           - { name: postarina, label: Poštarina (KM), widget: number, value_type: float, default: 12 }
           - { name: besplatna_dostava_parfema, label: "Besplatna dostava od koliko parfema (flakona); 0 = isključeno", widget: number, value_type: int, default: 3 }
           - { name: instagram, label: Instagram link, widget: string, required: false }
           - { name: facebook, label: Facebook link, widget: string, required: false }
           - { name: tiktok, label: TikTok link, widget: string, required: false }
           - { name: dostava, label: Dostava i plaćanje, widget: text }
-          - { name: o_nama, label: O nama, widget: text }
+          - { name: o_nama, label: "O nama (prazan red = novi pasus, **tekst** = podebljano)", widget: text }
           - { name: goatcounter, label: "Statistika: GoatCounter kod (npr. parfumerijadamask)", widget: string, required: false }
           - { name: google_verifikacija, label: "Google Search Console kod (google-site-verification)", widget: string, required: false }
       - name: utisci
