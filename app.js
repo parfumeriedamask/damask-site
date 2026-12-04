@@ -594,6 +594,7 @@ function viewKorpa() {
         <label>Napomena<textarea name="napomena" rows="3" maxlength="500"></textarea></label>
         <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
         <button class="btn gold" type="submit">Pošalji narudžbu · ${km(total)}</button>
+        <p class="sending" id="order-sending" hidden><span class="spin" aria-hidden="true"></span><span class="sending-t"></span></p>
         <p class="err" id="order-err" hidden></p>
       </form>
     </div>
@@ -676,6 +677,30 @@ function provjeriFormu(forma, fokus) {
 }
 function zadrziScroll(fn) { const y = window.scrollY; fn(); window.scrollTo(0, y); }
 
+// Šalje narudžbu na mejl. Ako je u adminu upisan Web3Forms ključ, koristi Web3Forms (brži), inače FormSubmit.
+async function posaljiMejl(naslov, replyTo, polja) {
+  const ctrl = new AbortController();
+  const tajmer = setTimeout(() => ctrl.abort(), 45000);
+  try {
+    const w3 = (POSTAVKE.web3forms_kljuc || "").trim();
+    const res = w3
+      ? await fetch("https://api.web3forms.com/submit", {
+          method: "POST", signal: ctrl.signal,
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ access_key: w3, subject: naslov, from_name: "Parfumerija Damask sajt", ...(replyTo ? { replyto: replyTo } : {}), ...polja }),
+        })
+      : await fetch(`https://formsubmit.co/ajax/${POSTAVKE.formsubmit_kljuc || POSTAVKE.email}`, {
+          method: "POST", signal: ctrl.signal,
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ _subject: naslov, _template: "table", ...(replyTo ? { _replyto: replyTo } : {}), ...polja }),
+        });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || String(json.success) !== "true") throw new Error(json.message || res.status);
+  } finally {
+    clearTimeout(tajmer);
+  }
+}
+
 async function posaljiNarudzbu(e, items, proizvodi, post) {
   e.preventDefault();
   const total = proizvodi + post;
@@ -689,30 +714,27 @@ async function posaljiNarudzbu(e, items, proizvodi, post) {
     ? `${i.kol} × AKCIJA ${i.o.naziv} (${i.ps.map((p) => `${p.naziv} – ${p.brend}`).join("; ")}): ${km(i.ukupno)}`
     : `${i.kol} × ${i.p.naziv} (${i.p.brend}), ${i.o.naziv}: ${km(i.ukupno)}`)).join("\n");
   const postTxt = post ? km(post) : "Besplatna";
-  btn.disabled = true; btn.textContent = "Šaljem…"; err.hidden = true;
+  const sending = form.querySelector("#order-sending");
+  const sendingT = sending.querySelector(".sending-t");
+  btn.disabled = true; btn.textContent = "Šaljem narudžbu…"; err.hidden = true;
+  sendingT.textContent = "Šaljemo vašu narudžbu, ovo može potrajati do 15 sekundi. Molimo ne zatvarajte stranicu.";
+  sending.hidden = false;
+  const sporo = setTimeout(() => { sendingT.textContent = "Još samo malo… servis za narudžbe danas sporije odgovara. Ne zatvarajte stranicu."; }, 12000);
   try {
-    const res = await fetch(`https://formsubmit.co/ajax/${POSTAVKE.formsubmit_kljuc || POSTAVKE.email}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        _subject: `Nova narudžba ${broj}: ${d.ime}, ${km(total)}`,
-        _template: "table",
-        ...(d.email ? { _replyto: d.email } : {}),
-        "Broj narudžbe": broj,
-        "Ime i prezime": d.ime,
-        Telefon: d.telefon,
-        Email: d.email || "-",
-        Adresa: d.adresa,
-        Grad: `${d.postanski ? d.postanski + " " : ""}${d.grad}`,
-        Napomena: d.napomena || "-",
-        Proizvodi: stavke,
-        "Proizvodi ukupno": km(proizvodi),
-        "Poštarina": postTxt,
-        "UKUPNO ZA NAPLATU": km(total),
-      }),
+    await posaljiMejl(`Nova narudžba ${broj}: ${d.ime}, ${km(total)}`, d.email, {
+      "Broj narudžbe": broj,
+      "Ime i prezime": d.ime,
+      Telefon: d.telefon,
+      Email: d.email || "-",
+      Adresa: d.adresa,
+      Grad: `${d.postanski ? d.postanski + " " : ""}${d.grad}`,
+      Napomena: d.napomena || "-",
+      Proizvodi: stavke,
+      "Proizvodi ukupno": km(proizvodi),
+      "Poštarina": postTxt,
+      "UKUPNO ZA NAPLATU": km(total),
     });
-    const json = await res.json().catch(() => ({}));
-    if (!res.ok || String(json.success) !== "true") throw new Error(json.message || res.status);
+    clearTimeout(sporo);
     korpa.set([]);
     sessionStorage.removeItem("damask-forma");
     brojiPosjetu("/narudzba-poslana");
@@ -722,12 +744,15 @@ async function posaljiNarudzbu(e, items, proizvodi, post) {
     window.scrollTo(0, 0);
   } catch (ex) {
     console.error("Narudžba nije poslana:", ex);
+    clearTimeout(sporo); sending.hidden = true;
     btn.disabled = false; btn.textContent = "Pokušaj ponovo";
     const txt = `Narudžba ${broj}\n${stavke}\nPoštarina: ${postTxt}\nUkupno: ${km(total)}\n\n${d.ime}, ${d.telefon}\n${d.adresa}, ${d.postanski || ""} ${d.grad}\n${d.napomena || ""}`;
     const poruka = String(ex.message || ex);
     let razlog = "Narudžba se nije poslala.";
     if (/activat/i.test(poruka)) {
       razlog = `Forma za narudžbe još nije aktivirana. Na ${esc(POSTAVKE.email)} je stigao mejl od FormSubmit-a (provjerite i Spam/Promocije). Kliknite "Activate Form" pa pošaljite narudžbu ponovo.`;
+    } else if (/abort|timeout/i.test(poruka)) {
+      razlog = "Servis za narudžbe predugo ne odgovara. Moguće je da je narudžba ipak stigla, pa je prije ponovnog slanja najbolje da nam se javite.";
     } else if (/fetch|network/i.test(poruka)) {
       razlog = "Nema veze sa servisom za narudžbe (provjerite internet).";
     } else {

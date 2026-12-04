@@ -87,6 +87,7 @@ collections:
           - { name: telefon, label: "Telefon (WhatsApp/Viber)", widget: string }
           - { name: email, label: "Email (prikazuje se na sajtu)", widget: string }
           - { name: formsubmit_kljuc, label: "FormSubmit ključ (iz aktivacijskog mejla)", widget: string, required: false }
+          - { name: web3forms_kljuc, label: "Web3Forms ključ (brže slanje narudžbi; ako je prazno, koristi se FormSubmit)", widget: string, required: false }
           - { name: popust_svi, label: "Popust na sve parfeme (%); 0 = nema popusta", widget: number, value_type: int, min: 0, max: 90, default: 0 }
           - { name: popust_naziv, label: "Naziv popusta (npr. Black Friday); prikazuje se na vrhu sajta", widget: string, required: false }
           - { name: popust_dekanti, label: "Popust važi i za dekante", widget: boolean, default: true }

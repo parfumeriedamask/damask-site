@@ -476,3 +476,8 @@ nav { font-weight: 500; }
   .toast { left: 12px; right: 12px; transform: translateY(120px); text-align: center; }
   .toast.show { transform: translateY(0); }
 }
+
+/* ===== Slanje narudžbe ===== */
+.sending { display: flex; align-items: center; gap: 12px; margin: 4px 0 0; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; font-size: 14.5px; color: var(--ink); }
+.spin { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2.5px solid var(--line); border-top-color: var(--gold-dark); animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
