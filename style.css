@@ -481,3 +481,18 @@ nav { font-weight: 500; }
 .sending { display: flex; align-items: center; gap: 12px; margin: 4px 0 0; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; font-size: 14.5px; color: var(--ink); }
 .spin { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2.5px solid var(--line); border-top-color: var(--gold-dark); animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== Gratis držač, rasprodan flakon, način preuzimanja ===== */
+.gift { display: flex; gap: 14px; align-items: flex-start; background: var(--card); border: 1px dashed var(--gold); border-radius: 8px; padding: 14px 18px; margin-bottom: 26px; font-size: 15.5px; }
+.gift.on { border-style: solid; border-color: #9bbf8a; background: #f1f6ec; }
+.gift-ico { font-size: 24px; line-height: 1; }
+.gift-note { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.sold-flakon { margin: 14px 0 0; padding: 10px 14px; border-radius: 6px; background: #f6ece4; color: #7a3b22; font-size: 14.5px; }
+.nacin { border: 0; padding: 0; margin: 0 0 6px; display: grid; gap: 8px; }
+.nacin legend { font-size: 14px; font-weight: 500; color: #5e5248; margin-bottom: 6px; padding: 0; }
+.form .nacin-opt { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; color: var(--ink); }
+.form .nacin-opt:has(input:checked) { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.nacin-opt input { margin-top: 3px; accent-color: var(--ink); width: auto; }
+.nacin-opt span { display: flex; flex-direction: column; gap: 2px; }
+.nacin-opt small { color: var(--muted); font-weight: 400; font-size: 13px; }
+.adr[hidden] { display: none; }

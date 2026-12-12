@@ -29,8 +29,6 @@
       "dekant_5ml": 5,
       "dekant_10ml": 10,
       "na_stanju": true,
-      "posebna_ponuda": true,
-      "ponuda_cijena": 65,
       "istaknut": true,
       "u_paketu": true
     },
@@ -65,9 +63,10 @@
       "dekant_5ml": 8,
       "dekant_10ml": 15,
       "na_stanju": true,
-      "posebna_ponuda": false,
       "istaknut": true,
-      "u_paketu": true
+      "u_paketu": true,
+      "posebna_ponuda": true,
+      "ponuda_cijena": 85
     },
     {
       "naziv": "Liquid Brun",
@@ -98,10 +97,9 @@
       "dekant_5ml": 8,
       "dekant_10ml": 15,
       "na_stanju": true,
-      "posebna_ponuda": true,
-      "ponuda_cijena": 85,
       "istaknut": true,
-      "u_paketu": true
+      "u_paketu": true,
+      "flakon_rasprodan": true
     },
     {
       "naziv": "Mahd Al Dhahab",
@@ -132,10 +130,10 @@
       "flakon_ml": 100,
       "cijena": 140,
       "na_stanju": true,
-      "posebna_ponuda": true,
-      "ponuda_cijena": 119,
       "istaknut": false,
-      "u_paketu": false
+      "u_paketu": false,
+      "dekant_5ml": 15,
+      "dekant_10ml": 25
     },
     {
       "naziv": "Club de Nuit Intense Overdose",
@@ -168,7 +166,6 @@
       "dekant_5ml": 10,
       "dekant_10ml": 20,
       "na_stanju": true,
-      "posebna_ponuda": false,
       "istaknut": false,
       "u_paketu": false
     },
@@ -203,7 +200,6 @@
       "dekant_5ml": 8,
       "dekant_10ml": 15,
       "na_stanju": true,
-      "posebna_ponuda": false,
       "istaknut": false,
       "u_paketu": true
     },
@@ -236,7 +232,6 @@
       "dekant_5ml": 8,
       "dekant_10ml": 15,
       "na_stanju": true,
-      "posebna_ponuda": false,
       "istaknut": false,
       "u_paketu": true
     },
@@ -268,9 +263,11 @@
       "flakon_ml": 100,
       "cijena": 100,
       "na_stanju": true,
-      "posebna_ponuda": false,
       "istaknut": false,
-      "u_paketu": false
+      "u_paketu": false,
+      "dekant_5ml": 8,
+      "dekant_10ml": 15,
+      "flakon_rasprodan": true
     },
     {
       "naziv": "Lion",
@@ -299,9 +296,11 @@
       "flakon_ml": 100,
       "cijena": 100,
       "na_stanju": true,
-      "posebna_ponuda": false,
       "istaknut": false,
-      "u_paketu": false
+      "u_paketu": false,
+      "dekant_5ml": 8,
+      "dekant_10ml": 15,
+      "flakon_rasprodan": true
     },
     {
       "naziv": "9PM Elixir",
@@ -332,7 +331,6 @@
       "dekant_5ml": 8,
       "dekant_10ml": 15,
       "na_stanju": true,
-      "posebna_ponuda": false,
       "istaknut": false,
       "u_paketu": false
     },
@@ -364,7 +362,6 @@
       "dekant_5ml": 8,
       "dekant_10ml": 15,
       "na_stanju": true,
-      "posebna_ponuda": false,
       "istaknut": false,
       "u_paketu": true
     },
@@ -400,7 +397,6 @@
       "dekant_5ml": 12,
       "dekant_10ml": 20,
       "na_stanju": true,
-      "posebna_ponuda": false,
       "istaknut": false,
       "u_paketu": false
     },
@@ -431,7 +427,6 @@
       "flakon_ml": 100,
       "cijena": 100,
       "na_stanju": true,
-      "posebna_ponuda": false,
       "istaknut": false,
       "u_paketu": false
     },
@@ -463,9 +458,10 @@
       "flakon_ml": 100,
       "cijena": 120,
       "na_stanju": true,
-      "posebna_ponuda": false,
       "istaknut": false,
-      "u_paketu": false
+      "u_paketu": false,
+      "dekant_5ml": 12,
+      "dekant_10ml": 20
     },
     {
       "naziv": "Mousuf",
@@ -498,7 +494,6 @@
       "dekant_5ml": 5,
       "dekant_10ml": 10,
       "na_stanju": true,
-      "posebna_ponuda": false,
       "istaknut": false,
       "u_paketu": true
     },
@@ -532,7 +527,6 @@
       "dekant_5ml": 8,
       "dekant_10ml": 15,
       "na_stanju": true,
-      "posebna_ponuda": false,
       "istaknut": false,
       "u_paketu": true
     },
@@ -567,7 +561,6 @@
       "dekant_5ml": 8,
       "dekant_10ml": 15,
       "na_stanju": true,
-      "posebna_ponuda": false,
       "istaknut": false,
       "u_paketu": true
     },
@@ -601,7 +594,6 @@
       "dekant_5ml": 8,
       "dekant_10ml": 15,
       "na_stanju": true,
-      "posebna_ponuda": false,
       "istaknut": false,
       "u_paketu": true
     },
@@ -634,7 +626,6 @@
       "dekant_5ml": 10,
       "dekant_10ml": 20,
       "na_stanju": true,
-      "posebna_ponuda": false,
       "istaknut": false,
       "u_paketu": true
     },
@@ -666,7 +657,6 @@
       "dekant_5ml": 8,
       "dekant_10ml": 15,
       "na_stanju": true,
-      "posebna_ponuda": false,
       "istaknut": false,
       "u_paketu": true
     },
@@ -699,9 +689,10 @@
       "dekant_5ml": 8,
       "dekant_10ml": 15,
       "na_stanju": true,
-      "posebna_ponuda": false,
       "istaknut": false,
-      "u_paketu": true
+      "u_paketu": true,
+      "posebna_ponuda": true,
+      "ponuda_cijena": 80
     },
     {
       "naziv": "Vulcan Feu",
@@ -732,7 +723,6 @@
       "dekant_5ml": 8,
       "dekant_10ml": 15,
       "na_stanju": true,
-      "posebna_ponuda": false,
       "istaknut": false,
       "u_paketu": true
     },
@@ -765,7 +755,6 @@
       "dekant_5ml": 8,
       "dekant_10ml": 15,
       "na_stanju": true,
-      "posebna_ponuda": false,
       "istaknut": false,
       "u_paketu": true
     },
@@ -798,7 +787,6 @@
       "dekant_5ml": 8,
       "dekant_10ml": 15,
       "na_stanju": true,
-      "posebna_ponuda": false,
       "istaknut": false,
       "u_paketu": true
     },
@@ -830,7 +818,6 @@
       "dekant_5ml": 8,
       "dekant_10ml": 15,
       "na_stanju": true,
-      "posebna_ponuda": false,
       "istaknut": false,
       "u_paketu": true
     },
@@ -863,7 +850,6 @@
       "dekant_5ml": 5,
       "dekant_10ml": 10,
       "na_stanju": true,
-      "posebna_ponuda": false,
       "istaknut": false,
       "u_paketu": true
     },
@@ -896,7 +882,6 @@
       "dekant_5ml": 5,
       "dekant_10ml": 10,
       "na_stanju": true,
-      "posebna_ponuda": false,
       "istaknut": false,
       "u_paketu": true
     },
@@ -931,7 +916,6 @@
       "dekant_5ml": 5,
       "dekant_10ml": 10,
       "na_stanju": true,
-      "posebna_ponuda": false,
       "istaknut": false,
       "u_paketu": true
     },
@@ -964,9 +948,10 @@
       "flakon_ml": 100,
       "cijena": 80,
       "na_stanju": true,
-      "posebna_ponuda": false,
       "istaknut": false,
-      "u_paketu": false
+      "u_paketu": false,
+      "dekant_5ml": 8,
+      "dekant_10ml": 15
     },
     {
       "naziv": "Teriaq Intense",
@@ -996,7 +981,6 @@
       "dekant_5ml": 8,
       "dekant_10ml": 15,
       "na_stanju": true,
-      "posebna_ponuda": false,
       "istaknut": false,
       "u_paketu": true
     },
@@ -1027,7 +1011,6 @@
       "flakon_ml": 100,
       "cijena": 50,
       "na_stanju": true,
-      "posebna_ponuda": false,
       "istaknut": false,
       "u_paketu": false
     },
@@ -1060,7 +1043,6 @@
       "dekant_5ml": 5,
       "dekant_10ml": 10,
       "na_stanju": true,
-      "posebna_ponuda": false,
       "istaknut": false,
       "u_paketu": true
     },
@@ -1096,9 +1078,10 @@
       "dekant_5ml": 8,
       "dekant_10ml": 15,
       "na_stanju": true,
-      "posebna_ponuda": false,
       "istaknut": false,
-      "u_paketu": true
+      "u_paketu": true,
+      "posebna_ponuda": true,
+      "ponuda_cijena": 70
     }
   ]
 }

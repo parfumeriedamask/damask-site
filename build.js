@@ -87,7 +87,7 @@ function cijenaOd(puna, p, dekant) {
 for (const p of parfemi) {
   const slug = slugify(`${p.brend || ""} ${p.naziv}`);
   const url = `/parfem/${slug}`;
-  const fl = cijenaOd(p.cijena, p, false), d5 = cijenaOd(p.dekant_5ml, p, true), d10 = cijenaOd(p.dekant_10ml, p, true);
+  const fl = p.flakon_rasprodan ? 0 : cijenaOd(p.cijena, p, false), d5 = cijenaOd(p.dekant_5ml, p, true), d10 = cijenaOd(p.dekant_10ml, p, true);
   const najniza = fl || [d5, d10].filter(Boolean).sort((a, b) => a - b)[0] || 0;
   const cijena = fl ? `${fl} KM` : `dekanti od ${najniza} KM`;
   const dek = [d5 && `5 ml ${d5} KM`, d10 && `10 ml ${d10} KM`].filter(Boolean).join(", ");

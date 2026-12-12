@@ -8,7 +8,7 @@
   "popust_svi": 0,
   "popust_naziv": "",
   "popust_dekanti": true,
-  "paket_aktivan": true,
+  "paket_aktivan": false,
   "paket_naslov": "3 dekanta po 10 ml za 35 KM",
   "paket_broj": 3,
   "paket_cijena": 35,
@@ -19,5 +19,9 @@
   "tiktok": "https://www.tiktok.com/search?q=Parfumerija%20Damask",
   "besplatna_dostava_parfema": 3,
   "goatcounter": "",
-  "google_verifikacija": "mTgiWGLwkZpfHLeSOrL9iTY6LxfwexCE-d3yixZBwoo"
+  "google_verifikacija": "mTgiWGLwkZpfHLeSOrL9iTY6LxfwexCE-d3yixZBwoo",
+  "drzac_aktivan": true,
+  "drzac_broj": 3,
+  "drzac_naziv": "Držač za dekante",
+  "licno_preuzimanje": "u Zenici"
 }

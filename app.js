@@ -42,8 +42,9 @@ function cijenaOd(puna, p, dekant) {
 const najjeftinijiDekant = (p) =>
   [cijenaOd(p.dekant_5ml, p, true), cijenaOd(p.dekant_10ml, p, true)].filter(Boolean).sort((a, b) => a.cijena - b.cijena)[0] || null;
 // Cijena koja se prikazuje na kartici i po kojoj se filtrira: flakon, a ako ga nema, najjeftiniji dekant
+const flakonCijena = (p) => (p.flakon_rasprodan ? null : cijenaOd(p.cijena, p, false)); // rasprodan flakon = nudimo samo dekante
 function glavna(p) {
-  const f = cijenaOd(p.cijena, p, false);
+  const f = flakonCijena(p);
   if (f) return { ...f, samoDekanti: false };
   const d = najjeftinijiDekant(p);
   return d ? { ...d, samoDekanti: true } : null;
@@ -53,7 +54,7 @@ const glavnaCijena = (p) => (glavna(p) || {}).cijena || 0;
 // ---------- Opcije (flakon / dekanti) i dostava ----------
 function opcije(p) {
   const o = [];
-  const f = cijenaOd(p.cijena, p, false), d10 = cijenaOd(p.dekant_10ml, p, true), d5 = cijenaOd(p.dekant_5ml, p, true);
+  const f = flakonCijena(p), d10 = cijenaOd(p.dekant_10ml, p, true), d5 = cijenaOd(p.dekant_5ml, p, true);
   if (f) o.push({ id: "flakon", naziv: `Flakon ${p.flakon_ml || ""} ml`.replace("  ", " "), opis: "Originalno pakovanje", ...f });
   if (d10) o.push({ id: "10", naziv: "Dekant 10 ml", opis: "Pretočeno iz originalnog flakona", ...d10 });
   if (d5) o.push({ id: "5", naziv: "Dekant 5 ml", opis: "Idealno za isprobavanje", ...d5 });
@@ -96,6 +97,28 @@ const paketRedovna = (ps) => ps.reduce((s, p) => s + ((cijenaOd(p.dekant_10ml, p
 const paketCijena = (ps) => Math.min(paket().cijena, paketRedovna(ps));
 const uPaketu = (p) => !!(paket() && p.u_paketu && p.na_stanju !== false && Number(p.dekant_10ml) > 0);
 const paketParfemi = () => PARFEMI.filter(uPaketu);
+
+// ---------- Akcija: gratis držač uz svaka 3 dekanta od 10 ml ----------
+function drzac() {
+  if (!POSTAVKE.drzac_aktivan) return null;
+  const n = Math.max(1, Number(POSTAVKE.drzac_broj) || 3);
+  return { n, naziv: POSTAVKE.drzac_naziv || "Držač za dekante" };
+}
+const broj10ml = (items) => items.reduce((s, i) => s + (i.paket ? i.kol * i.ps.length : i.opcija === "10" ? i.kol : 0), 0);
+const brojDrzaca = (items) => { const d = drzac(); return d ? Math.floor(broj10ml(items) / d.n) : 0; };
+function drzacBar(items) {
+  const d = drzac();
+  if (!d) return "";
+  const ima = broj10ml(items), gratis = Math.floor(ima / d.n), fali = d.n - (ima % d.n);
+  const dekRijec = (k) => (k === 1 ? "dekant" : "dekanta");
+  return `<div class="gift ${gratis ? "on" : ""}">
+    <span class="gift-ico" aria-hidden="true">🎁</span>
+    <div>${gratis
+      ? `<b>Gratis: ${gratis} × ${esc(d.naziv.toLowerCase())}!</b> Dodaje se uz vašu narudžbu.${fali < d.n ? ` <span class="muted">Još ${fali} ${dekRijec(fali)} od 10 ml za sljedeći.</span>` : ""}`
+      : `Dodajte još <b>${fali} ${dekRijec(fali)} od 10 ml</b> i dobijate <b>${esc(d.naziv.toLowerCase())} gratis!</b>`}
+      <div class="gift-note">Uz svaka ${d.n} dekanta od 10 ml poklanjamo ${esc(d.naziv.toLowerCase())}.</div></div>
+  </div>`;
+}
 
 // ---------- Korpa (čuva se u pregledniku) ----------
 const korpa = {
@@ -203,6 +226,7 @@ const imaFiltera = () => filter.kat || filter.dekanti || filter.akcija || filter
 function viewKatalog() {
   const akcije = PARFEMI.filter(uPonudi);
   const pk = paket() && paketParfemi().length >= paket().n ? paket() : null;
+  const dz = drzac();
   const [gMin, gMax] = granice();
   const pct = popustSvi();
   app.innerHTML = `
@@ -214,7 +238,7 @@ function viewKatalog() {
       <div class="perks"><span>Dostava u cijeloj BiH</span><span>Plaćanje pouzećem</span><span>Dekanti 5 ml i 10 ml</span>
         ${pragBesplatne() ? `<span>Besplatna dostava za ${pragBesplatne()} parfema</span>` : ""}</div>
     </section>
-    ${akcije.length || pk ? `<section class="akcija"><div class="wrap">
+    ${akcije.length || pk || dz ? `<section class="akcija"><div class="wrap">
       <div class="akcija-head"><div><span class="eyebrow">Ove sedmice</span><h2>${esc(POSTAVKE.ponuda_naslov || "Posebna ponuda")}</h2>
         ${POSTAVKE.ponuda_podnaslov ? `<p>${esc(POSTAVKE.ponuda_podnaslov)}</p>` : ""}</div>
         ${akcije.length ? `<a href="/" class="akcija-all" data-akcija-all>Prikaži u katalogu (${akcije.length}) →</a>` : ""}</div>
@@ -222,6 +246,10 @@ function viewKatalog() {
         <span class="pb-tag">Akcija</span>
         <span class="pb-txt"><b>${esc(pk.naslov)}</b><span>Složite svoj paket: izaberite ${pk.n} od ${paketParfemi().length} mirisa po želji</span></span>
         <span class="pb-go">Izaberi mirise →</span></a>` : ""}
+      ${dz ? `<a class="paket-banner" href="/dekanti">
+        <span class="pb-tag">Poklon</span>
+        <span class="pb-txt"><b>${esc(dz.naziv)} gratis uz ${dz.n} dekanta od 10 ml</b><span>Uz svaka ${dz.n} dekanta od 10 ml u narudžbi dobijate ${esc(dz.naziv.toLowerCase())} na poklon</span></span>
+        <span class="pb-go">Izaberi dekante →</span></a>` : ""}
       ${akcije.length ? `<div class="akcija-row">${akcije.map(cardHTML).join("")}</div>` : ""}
     </div></section>` : ""}
     <div class="wrap" id="katalog">
@@ -412,7 +440,8 @@ function viewParfem(slug) {
         <h1>${esc(p.naziv)}</h1>
         ${p.opis ? `<div class="desc">${esc(p.opis).split(/\n\s*\n/).map((x) => `<p>${x}</p>`).join("")}</div>` : ""}
         ${notes.length ? `<div class="notes">${notes.map(([k, v]) => `<div><b>${k}:</b> ${esc(v)}</div>`).join("")}</div>` : ""}
-        ${nema ? `<p class="err">Ovaj parfem trenutno nije na stanju. Pišite nam pa ćemo vam javiti kad stigne.</p>` : `
+        ${!nema && p.flakon_rasprodan && Number(p.cijena) > 0 ? `<p class="sold-flakon">Flakon je trenutno <b>rasprodan</b>${ops.length ? ", a dostupni su dekanti" : ""}.</p>` : ""}
+        ${nema || !ops.length ? `<p class="err">Ovaj parfem trenutno nije na stanju. Pišite nam pa ćemo vam javiti kad stigne.</p>` : `
         <div class="options">
           ${ops.map((o, i) => `<label class="opt"><span class="t"><input type="radio" name="opt" value="${o.id}" ${i === 0 ? "checked" : ""}>${o.naziv}<small>${o.opis}</small></span>
             <span class="p">${o.stara && o.stara > o.cijena ? `<s class="muted">${km(o.stara)}</s> ` : ""}${km(o.cijena)}</span></label>`).join("")}
@@ -422,6 +451,7 @@ function viewParfem(slug) {
           <button class="btn" id="add">Dodaj u korpu</button>
         </div>
         <p class="small">Najviše ${MAX_KOL} komada po artiklu.${pragBesplatne() ? ` <b>Besplatna dostava</b> za ${pragBesplatne()} ili više parfema.` : ""}</p>
+        ${drzac() && ops.some((o) => o.id === "10") ? `<div class="paket-note"><b>🎁 ${esc(drzac().naziv)} gratis</b><span>Uz svaka ${drzac().n} dekanta od 10 ml u narudžbi (možete kombinovati različite mirise).</span></div>` : ""}
         ${uPaketu(p) ? `<a class="paket-note" href="/paket" data-paket-dodaj="${p.slug}"><b>Akcija: ${esc(paket().naslov)}</b><span>Ovaj miris je u akciji. Složite paket od ${paket().n} mirisa po izboru →</span></a>` : ""}`}
         <div class="msgbtns">Radije porukom?
           <a href="${waLink(`Pozdrav, zanima me parfem ${p.naziv} (${p.brend}).`)}" target="_blank" rel="noopener">WhatsApp</a> ·
@@ -551,6 +581,13 @@ function crtajPaket() {
 }
 
 // ---------- Korpa ----------
+// Lično preuzimanje (npr. u Zenici) se uključuje u Postavkama; izbor kupca se pamti zajedno s podacima iz forme
+const mjestoPreuzimanja = () => String(POSTAVKE.licno_preuzimanje || "").trim();
+function licnoPreuzimanje() {
+  if (!mjestoPreuzimanja()) return false;
+  try { return (JSON.parse(sessionStorage.getItem("damask-forma")) || {}).nacin === "licno"; } catch { return false; }
+}
+
 function viewKorpa() {
   const items = korpa.detalji();
   if (!items.length) {
@@ -558,10 +595,15 @@ function viewKorpa() {
     return;
   }
   const proizvodi = items.reduce((s, i) => s + i.ukupno, 0);
-  const post = postarinaZa(items);
+  const licno = licnoPreuzimanje();
+  const post = licno ? 0 : postarinaZa(items);
   const total = proizvodi + post;
+  const gratis = brojDrzaca(items);
+  const imaDek = items.some((i) => i.paket || i.opcija === "10" || i.opcija === "5");
+  const mjesto = mjestoPreuzimanja();
   app.innerHTML = `<div class="page"><h1>Korpa</h1>
-    ${dostavaBar(items)}
+    ${licno ? "" : dostavaBar(items)}
+    ${imaDek ? drzacBar(items) : ""}
     <div class="cart-grid">
     <div>
       ${items.map((i, idx) => `<div class="line">
@@ -575,21 +617,28 @@ function viewKorpa() {
         <div class="r"><div>${km(i.ukupno)}</div><button class="rm" data-rm="${idx}">Ukloni</button></div>
       </div>`).join("")}
       <div class="sum"><span>Proizvodi</span><span>${km(proizvodi)}</span></div>
-      <div class="sum"><span>Poštarina</span><span>${post ? km(post) : `<s class="muted">${km(postarinaIznos())}</s> <b class="free-tag">Besplatna</b>`}</span></div>
+      ${gratis ? `<div class="sum"><span>🎁 Gratis: ${gratis} × ${esc(drzac().naziv)}</span><span><b class="free-tag">0 KM</b></span></div>` : ""}
+      <div class="sum"><span>${licno ? `Lično preuzimanje ${esc(mjesto)}` : "Poštarina"}</span><span>${licno ? `<b class="free-tag">0 KM</b>` : post ? km(post) : `<s class="muted">${km(postarinaIznos())}</s> <b class="free-tag">Besplatna</b>`}</span></div>
       <div class="total"><span>Ukupno za plaćanje</span><span>${km(total)}</span></div>
       <p class="small">${esc(POSTAVKE.dostava || "")} Najviše ${MAX_KOL} komada po artiklu.</p>
     </div>
     <div class="box">
-      <h2>Podaci za dostavu</h2>
-      <p class="small">Pošaljite narudžbu, a mi vas kontaktiramo da je potvrdimo. Plaćate pouzećem.</p>
+      <h2>Podaci za narudžbu</h2>
+      <p class="small">Pošaljite narudžbu, a mi vas kontaktiramo da je potvrdimo. ${licno ? "Plaćate prilikom preuzimanja." : "Plaćate pouzećem."}</p>
       <form class="form" id="order" novalidate>
+        ${mjesto ? `<fieldset class="nacin"><legend>Način preuzimanja</legend>
+          <label class="nacin-opt"><input type="radio" name="nacin" value="dostava" ${licno ? "" : "checked"}><span><b>Dostava na adresu</b><small>Brza pošta, cijela BiH${postarinaZa(items) ? ` · ${km(postarinaZa(items))}` : " · besplatno"}</small></span></label>
+          <label class="nacin-opt"><input type="radio" name="nacin" value="licno" ${licno ? "checked" : ""}><span><b>Lično preuzimanje ${esc(mjesto)}</b><small>Bez poštarine · dogovaramo mjesto i vrijeme</small></span></label>
+        </fieldset>` : ""}
         <label>Ime i prezime*<input name="ime" required autocomplete="name" maxlength="60" placeholder="npr. Amra Hodžić"></label>
         <label>Broj telefona*<input name="telefon" required type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="06x xxx xxx"></label>
         <label>Email (nije obavezno)<input name="email" type="email" inputmode="email" autocomplete="email" maxlength="80"></label>
+        <div class="adr" ${licno ? "hidden" : ""}>
         <label>Adresa*<input name="adresa" required autocomplete="street-address" maxlength="100" placeholder="Ulica i broj"></label>
         <div class="two">
           <label>Grad*<input name="grad" required autocomplete="address-level2" maxlength="40"></label>
           <label>Poštanski broj*<input name="postanski" required inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="71000"></label>
+        </div>
         </div>
         <label>Napomena<textarea name="napomena" rows="3" maxlength="500"></textarea></label>
         <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
@@ -615,11 +664,13 @@ function viewKorpa() {
     delete d._honey;
     sessionStorage.setItem("damask-forma", JSON.stringify(d));
   };
+  // promjena načina preuzimanja mijenja poštarinu i ukupnu cijenu
+  forma.querySelectorAll("[name=nacin]").forEach((r) => r.onchange = () => { forma.oninput(); zadrziScroll(viewKorpa); });
   pripremiProvjeru(forma);
   forma.onsubmit = (e) => {
     e.preventDefault();
     if (!provjeriFormu(forma, true)) return;
-    posaljiNarudzbu(e, items, proizvodi, post);
+    posaljiNarudzbu(e, items, proizvodi, post, licno ? mjesto : "", gratis);
   };
 }
 
@@ -663,9 +714,12 @@ function pripremiProvjeru(forma) {
     inp.addEventListener("blur", () => { if (inp.value.trim()) poljeGreska(inp, PROVJERE[k](inp.value.trim())); });
   });
 }
+const ADRESA_POLJA = ["adresa", "grad", "postanski"];
 function provjeriFormu(forma, fokus) {
   let prvo = null;
+  const licno = forma.elements.nacin && forma.elements.nacin.value === "licno";
   Object.entries(PROVJERE).forEach(([k, fn]) => {
+    if (licno && ADRESA_POLJA.includes(k)) return;
     const inp = forma.elements[k];
     inp.value = inp.value.trim().replace(/\s{2,}/g, " ");
     const p = fn(inp.value);
@@ -701,7 +755,7 @@ async function posaljiMejl(naslov, replyTo, polja) {
   }
 }
 
-async function posaljiNarudzbu(e, items, proizvodi, post) {
+async function posaljiNarudzbu(e, items, proizvodi, post, licno = "", gratis = 0) {
   e.preventDefault();
   const total = proizvodi + post;
   const form = e.target;
@@ -713,7 +767,9 @@ async function posaljiNarudzbu(e, items, proizvodi, post) {
   const stavke = items.map((i) => (i.paket
     ? `${i.kol} × AKCIJA ${i.o.naziv} (${i.ps.map((p) => `${p.naziv} – ${p.brend}`).join("; ")}): ${km(i.ukupno)}`
     : `${i.kol} × ${i.p.naziv} (${i.p.brend}), ${i.o.naziv}: ${km(i.ukupno)}`)).join("\n");
-  const postTxt = post ? km(post) : "Besplatna";
+  const postTxt = licno ? `Nema (lično preuzimanje ${licno})` : post ? km(post) : "Besplatna";
+  const nacinTxt = licno ? `LIČNO PREUZIMANJE ${licno.toUpperCase()}` : "Dostava na adresu (brza pošta)";
+  const gratisTxt = gratis ? `${gratis} × ${drzac().naziv}` : "";
   const sending = form.querySelector("#order-sending");
   const sendingT = sending.querySelector(".sending-t");
   btn.disabled = true; btn.textContent = "Šaljem narudžbu…"; err.hidden = true;
@@ -721,15 +777,17 @@ async function posaljiNarudzbu(e, items, proizvodi, post) {
   sending.hidden = false;
   const sporo = setTimeout(() => { sendingT.textContent = "Još samo malo… servis za narudžbe danas sporije odgovara. Ne zatvarajte stranicu."; }, 12000);
   try {
-    await posaljiMejl(`Nova narudžba ${broj}: ${d.ime}, ${km(total)}`, d.email, {
+    await posaljiMejl(`Nova narudžba ${broj}: ${d.ime}, ${km(total)}${licno ? `, lično preuzimanje ${licno}` : ""}`, d.email, {
       "Broj narudžbe": broj,
+      "Način preuzimanja": nacinTxt,
       "Ime i prezime": d.ime,
       Telefon: d.telefon,
       Email: d.email || "-",
-      Adresa: d.adresa,
-      Grad: `${d.postanski ? d.postanski + " " : ""}${d.grad}`,
+      Adresa: licno ? "-" : d.adresa,
+      Grad: licno ? "-" : `${d.postanski ? d.postanski + " " : ""}${d.grad}`,
       Napomena: d.napomena || "-",
       Proizvodi: stavke,
+      ...(gratisTxt ? { "GRATIS (poklon)": gratisTxt } : {}),
       "Proizvodi ukupno": km(proizvodi),
       "Poštarina": postTxt,
       "UKUPNO ZA NAPLATU": km(total),
@@ -739,14 +797,14 @@ async function posaljiNarudzbu(e, items, proizvodi, post) {
     sessionStorage.removeItem("damask-forma");
     brojiPosjetu("/narudzba-poslana");
     app.innerHTML = `<div class="page done"><div class="tick">✓</div><h1>Hvala, ${esc(d.ime.split(" ")[0])}!</h1>
-      <p>Vaša narudžba <b>${broj}</b> je primljena. Uskoro vas zovemo ili pišemo na <b>${esc(d.telefon)}</b> da je potvrdimo.</p>
+      <p>Vaša narudžba <b>${broj}</b> je primljena. Uskoro vas zovemo ili pišemo na <b>${esc(d.telefon)}</b> da je potvrdimo${licno ? ` i dogovorimo preuzimanje ${esc(licno)}` : ""}.</p>
       <a class="btn ghost" href="/">Nazad na parfeme</a></div>`;
     window.scrollTo(0, 0);
   } catch (ex) {
     console.error("Narudžba nije poslana:", ex);
     clearTimeout(sporo); sending.hidden = true;
     btn.disabled = false; btn.textContent = "Pokušaj ponovo";
-    const txt = `Narudžba ${broj}\n${stavke}\nPoštarina: ${postTxt}\nUkupno: ${km(total)}\n\n${d.ime}, ${d.telefon}\n${d.adresa}, ${d.postanski || ""} ${d.grad}\n${d.napomena || ""}`;
+    const txt = `Narudžba ${broj}\n${stavke}${gratisTxt ? `\nGratis: ${gratisTxt}` : ""}\nPoštarina: ${postTxt}\nUkupno: ${km(total)}\n\n${d.ime}, ${d.telefon}\n${licno ? `Lično preuzimanje ${licno}` : `${d.adresa}, ${d.postanski || ""} ${d.grad}`}\n${d.napomena || ""}`;
     const poruka = String(ex.message || ex);
     let razlog = "Narudžba se nije poslala.";
     if (/activat/i.test(poruka)) {

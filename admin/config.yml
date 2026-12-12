@@ -75,6 +75,7 @@ collections:
               - { name: dekant_5ml, label: "Puna cijena dekanta 5 ml (KM); prazno = ne nudimo", widget: number, value_type: float, required: false }
               - { name: dekant_10ml, label: "Puna cijena dekanta 10 ml (KM); prazno = ne nudimo", widget: number, value_type: float, required: false }
               - { name: na_stanju, label: Na stanju, widget: boolean, default: true }
+              - { name: flakon_rasprodan, label: "Flakon rasprodan (nude se samo dekanti, ako imaju cijenu)", widget: boolean, default: false, required: false }
               - { name: posebna_ponuda, label: "Posebna ponuda ove sedmice (prikazuje se na vrhu početne stranice)", widget: boolean, default: false }
               - { name: u_paketu, label: "U akciji paketa dekanata (npr. 3 × 10 ml za 35 KM); parfem mora imati cijenu dekanta 10 ml", widget: boolean, default: false }
               - { name: ponuda_cijena, label: "Cijena flakona u posebnoj ponudi (KM); puna cijena se prikaže precrtana", widget: number, value_type: float, required: false }
@@ -91,6 +92,10 @@ collections:
           - { name: popust_svi, label: "Popust na sve parfeme (%); 0 = nema popusta", widget: number, value_type: int, min: 0, max: 90, default: 0 }
           - { name: popust_naziv, label: "Naziv popusta (npr. Black Friday); prikazuje se na vrhu sajta", widget: string, required: false }
           - { name: popust_dekanti, label: "Popust važi i za dekante", widget: boolean, default: true }
+          - { name: drzac_aktivan, label: "Akcija: gratis držač uz dekante od 10 ml", widget: boolean, default: false }
+          - { name: drzac_broj, label: "Uz koliko dekanata od 10 ml ide jedan gratis držač", widget: number, value_type: int, min: 1, max: 10, default: 3 }
+          - { name: drzac_naziv, label: "Naziv poklona (npr. Držač za dekante)", widget: string, default: "Držač za dekante" }
+          - { name: licno_preuzimanje, label: "Lično preuzimanje: gdje (piše se ovako: u Zenici); prazno = isključeno", widget: string, required: false }
           - { name: paket_aktivan, label: "Akcija paket dekanata uključena (kupac bira mirise označene kod parfema)", widget: boolean, default: false }
           - { name: paket_naslov, label: "Naslov akcije paketa (npr. 3 dekanta po 10 ml za 35 KM)", widget: string, required: false }
           - { name: paket_broj, label: "Koliko dekanata od 10 ml ide u paket", widget: number, value_type: int, min: 2, max: 6, default: 3 }
