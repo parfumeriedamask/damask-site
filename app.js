@@ -183,7 +183,7 @@ function cardHTML(p) {
       <span class="brandname">${esc(p.brend)}</span>
       <h3>${esc(p.naziv)}</h3>
       ${g && !g.samoDekanti && dek ? `<span class="dek"><span class="dug">Dostupno i kao dekant</span><span class="kr">Dekant</span> od ${km(dek.cijena)}</span>` : ""}
-      ${g && g.samoDekanti ? `<span class="dek">Dekanti 5 ml i 10 ml</span>` : ""}
+      ${g && g.samoDekanti ? `<span class="dek"><span class="sold">Flakon rasprodan</span> · dekanti</span>` : ""}
       ${g ? `<div class="price">${g.samoDekanti ? `<small>od</small> ` : ""}${g.stara ? `<s>${km(g.stara)}</s>` : ""}${km(g.cijena)}</div>` : ""}
     </div>
   </a>`;
@@ -281,7 +281,8 @@ function viewKatalog() {
       <div class="result-bar"><span id="f-count"></span><button class="linkbtn" id="f-reset" hidden>Poništi filtere ×</button></div>
       <div class="grid" id="grid"></div>
     </div>
-    <div id="utisci"></div>`;
+    <div id="utisci"></div>
+    ${upitHTML()}`;
 
   app.querySelector("#f-sort").value = filter.sort;
   app.querySelector("#f-sort").onchange = (e) => { filter.sort = e.target.value; osvjezi(); };
@@ -313,6 +314,7 @@ function viewKatalog() {
   }
   osvjezi();
   prikaziUtiske();
+  pripremiUpit();
 }
 
 // Osvježi čipove, brojke i listu bez ponovnog crtanja klizača
@@ -363,6 +365,58 @@ function osvjezi() {
     : `<p class="empty">Nema parfema za odabrane filtere.</p>`;
   app.querySelector("#f-count").textContent = `${list.length} ${list.length === 1 ? "parfem" : "parfema"}`;
   app.querySelector("#f-reset").hidden = !imaFiltera();
+}
+
+// ---------- Upit / želja za nabavkom parfema (šalje se mejlom) ----------
+function upitHTML() {
+  return `<section class="upit" id="upit"><div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Pišite nam</span><h2>Upit ili želja za parfemom</h2>
+      <p>Imate pitanje ili tražite parfem koji nemamo u ponudi? Pošaljite nam poruku, a mi ćemo vam se javiti i pokušati ga nabaviti.</p></div>
+    <form class="form upit-form" id="upit-form" novalidate>
+      <div class="two">
+        <label>Ime*<input name="ime" required maxlength="60" autocomplete="name"></label>
+        <label>Telefon ili email*<input name="kontakt" required maxlength="80" placeholder="06x xxx xxx ili ime@gmail.com"></label>
+      </div>
+      <label>Parfem koji tražite (nije obavezno)<input name="parfem" maxlength="100" placeholder="npr. Lattafa Khamrah, Dior Sauvage…"></label>
+      <label>Poruka*<textarea name="poruka" rows="4" required maxlength="1000" placeholder="Vaše pitanje ili želja"></textarea></label>
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <button class="btn gold" type="submit">Pošalji upit</button>
+      <p class="sending" hidden><span class="spin" aria-hidden="true"></span><span>Šaljemo vašu poruku…</span></p>
+      <p class="err" hidden></p>
+    </form>
+  </div></section>`;
+}
+function pripremiUpit() {
+  const f = document.getElementById("upit-form");
+  if (!f) return;
+  f.onsubmit = async (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    if (d._honey) return;
+    const err = f.querySelector(".err"), sending = f.querySelector(".sending"), btn = f.querySelector("button[type=submit]");
+    Object.keys(d).forEach((k) => { d[k] = String(d[k]).trim(); });
+    const kontaktOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.kontakt) || /^\+?[\d\s/-]{8,}$/.test(d.kontakt);
+    const greska = !d.ime ? "Upišite ime." : !kontaktOk ? "Upišite ispravan broj telefona ili email, da vam možemo odgovoriti." : !d.poruka ? "Upišite poruku." : "";
+    if (greska) { err.textContent = greska; err.hidden = false; return; }
+    err.hidden = true; sending.hidden = false; btn.disabled = true;
+    try {
+      await posaljiMejl(`Upit sa sajta: ${d.ime}${d.parfem ? `, traži ${d.parfem}` : ""}`, d.kontakt.includes("@") ? d.kontakt : "", {
+        Vrsta: "Upit / želja za parfemom",
+        Ime: d.ime,
+        Kontakt: d.kontakt,
+        "Traženi parfem": d.parfem || "-",
+        Poruka: d.poruka,
+      });
+      brojiPosjetu("/upit-poslan");
+      f.innerHTML = `<div class="upit-ok"><div class="tick">✓</div><h3>Hvala, ${esc(d.ime.split(" ")[0])}!</h3><p>Poruka je poslana. Javićemo vam se uskoro na <b>${esc(d.kontakt)}</b>.</p></div>`;
+    } catch (ex) {
+      console.error("Upit nije poslan:", ex);
+      sending.hidden = true; btn.disabled = false;
+      const txt = `Pozdrav, ja sam ${d.ime}. ${d.parfem ? `Tražim parfem: ${d.parfem}. ` : ""}${d.poruka}`;
+      err.innerHTML = `Poruka se nije poslala. Pišite nam direktno <a href="${waLink(txt)}" target="_blank" rel="noopener">preko WhatsAppa</a>.`;
+      err.hidden = false;
+    }
+  };
 }
 
 // ---------- Utisci kupaca ----------
@@ -440,7 +494,7 @@ function viewParfem(slug) {
         <h1>${esc(p.naziv)}</h1>
         ${p.opis ? `<div class="desc">${esc(p.opis).split(/\n\s*\n/).map((x) => `<p>${x}</p>`).join("")}</div>` : ""}
         ${notes.length ? `<div class="notes">${notes.map(([k, v]) => `<div><b>${k}:</b> ${esc(v)}</div>`).join("")}</div>` : ""}
-        ${!nema && p.flakon_rasprodan && Number(p.cijena) > 0 ? `<p class="sold-flakon">Flakon je trenutno <b>rasprodan</b>${ops.length ? ", a dostupni su dekanti" : ""}.</p>` : ""}
+        ${!nema && !flakonCijena(p) && ops.length ? `<p class="sold-flakon">Flakon je trenutno <b>rasprodan</b>, a dostupni su dekanti.</p>` : ""}
         ${nema || !ops.length ? `<p class="err">Ovaj parfem trenutno nije na stanju. Pišite nam pa ćemo vam javiti kad stigne.</p>` : `
         <div class="options">
           ${ops.map((o, i) => `<label class="opt"><span class="t"><input type="radio" name="opt" value="${o.id}" ${i === 0 ? "checked" : ""}>${o.naziv}<small>${o.opis}</small></span>

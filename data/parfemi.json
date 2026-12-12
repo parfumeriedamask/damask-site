@@ -332,7 +332,8 @@
       "dekant_10ml": 15,
       "na_stanju": true,
       "istaknut": false,
-      "u_paketu": false
+      "u_paketu": false,
+      "flakon_rasprodan": true
     },
     {
       "naziv": "9PM Night Out",
@@ -428,7 +429,9 @@
       "cijena": 100,
       "na_stanju": true,
       "istaknut": false,
-      "u_paketu": false
+      "u_paketu": false,
+      "dekant_5ml": 8,
+      "dekant_10ml": 15
     },
     {
       "naziv": "Marwa",
@@ -788,7 +791,8 @@
       "dekant_10ml": 15,
       "na_stanju": true,
       "istaknut": false,
-      "u_paketu": true
+      "u_paketu": true,
+      "flakon_rasprodan": true
     },
     {
       "naziv": "Art of Arabia I",

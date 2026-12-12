@@ -496,3 +496,12 @@ nav { font-weight: 500; }
 .nacin-opt span { display: flex; flex-direction: column; gap: 2px; }
 .nacin-opt small { color: var(--muted); font-weight: 400; font-size: 13px; }
 .adr[hidden] { display: none; }
+
+/* ===== Upit / želja za parfemom ===== */
+.upit { padding: clamp(36px, 6vw, 64px) 0; border-top: 1px solid var(--line); }
+.upit .sec-head p { max-width: 560px; margin: 10px auto 0; color: #5e5248; }
+.upit-form { max-width: 640px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: clamp(18px, 3vw, 28px); }
+.upit-ok { text-align: center; padding: 10px 0; }
+.upit-ok h3 { font: 600 26px var(--serif); margin: 6px 0; }
+.card .dek .sold { color: #9a4a2a; }
+.sending[hidden], .err[hidden] { display: none; }
