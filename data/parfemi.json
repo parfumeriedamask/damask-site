@@ -98,8 +98,7 @@
       "dekant_10ml": 15,
       "na_stanju": true,
       "istaknut": true,
-      "u_paketu": true,
-      "flakon_rasprodan": true
+      "u_paketu": true
     },
     {
       "naziv": "Mahd Al Dhahab",
@@ -661,7 +660,8 @@
       "dekant_10ml": 15,
       "na_stanju": true,
       "istaknut": false,
-      "u_paketu": true
+      "u_paketu": true,
+      "cijena": 100
     },
     {
       "naziv": "Pinnace Oryn",
@@ -1086,6 +1086,228 @@
       "u_paketu": true,
       "posebna_ponuda": true,
       "ponuda_cijena": 70
+    },
+    {
+      "naziv": "Legacy",
+      "brend": "Maison Asrar",
+      "kategorija": "unisex",
+      "vrsta": "Eau de Parfum",
+      "slika": "/slike/parfemi/maison-asrar-legacy.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/maison-asrar-legacy-note.jpg"
+      ],
+      "opis": "Legacy je svjež, sočan i elegantan miris. Kruška, bergamot i đumbir daju mu vedar, voćni početak, a srce od cvijeta narandže i jasmina ga čini nježnim i čistim.\n\nU bazi mošus, vanilija i ambra ostavljaju mekan, ugodan trag. Lako se nosi cijeli dan, od posla do izlaska.",
+      "gornje_note": "Kruška, bergamot, đumbir",
+      "srednje_note": "Cvijet narandže, jasmin, drvenaste note",
+      "bazne_note": "Mošus, vanilija, ambra",
+      "mirisna_porodica": "Cvjetni voćni",
+      "sezona": [
+        "proljece",
+        "ljeto"
+      ],
+      "doba_dana": [
+        "dan"
+      ],
+      "prilike": "Svakodnevno, posao, proljetni i ljetni dani",
+      "postojanost": "jaka",
+      "sirenje": "jaka",
+      "flakon_ml": 100,
+      "dekant_5ml": 10,
+      "dekant_10ml": 18,
+      "na_stanju": true,
+      "istaknut": false,
+      "u_paketu": false
+    },
+    {
+      "naziv": "Old Money",
+      "brend": "Armaf",
+      "kategorija": "muski",
+      "vrsta": "Eau de Parfum",
+      "slika": "/slike/parfemi/armaf-old-money.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/armaf-old-money-note.jpg"
+      ],
+      "opis": "Old Money je otmjen, puderast i drvenast miris za muškarca koji voli diskretnu eleganciju. Bergamot, crni biber i lavanda ga otvaraju svježe, a iris, kafa i pralina daju mu mekano, luksuzno srce.\n\nVetiver, cedar, kakao i mošus u bazi ostavljaju čist, skup trag. Odličan za posao i elegantne prilike.",
+      "gornje_note": "Bergamot, crni biber, lavanda",
+      "srednje_note": "Iris, kafa, pralina, sladić, kruška",
+      "bazne_note": "Vetiver, cedar, kakao, mošus",
+      "mirisna_porodica": "Drvenasti puderasti",
+      "sezona": [
+        "proljece",
+        "jesen",
+        "zima"
+      ],
+      "doba_dana": [
+        "dan",
+        "noc"
+      ],
+      "prilike": "Posao, svakodnevno, elegantne prilike",
+      "postojanost": "jaka",
+      "sirenje": "jaka",
+      "flakon_ml": 100,
+      "dekant_5ml": 5,
+      "dekant_10ml": 10,
+      "na_stanju": true,
+      "istaknut": false,
+      "u_paketu": false
+    },
+    {
+      "naziv": "Italia",
+      "brend": "Rayhaan",
+      "kategorija": "muski",
+      "vrsta": "Eau de Parfum",
+      "slika": "/slike/parfemi/rayhaan-italia.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/rayhaan-italia-note.jpg"
+      ],
+      "opis": "Italia je topao i sladak muški miris. Lavanda, bergamot i limun daju mu svjež početak, a med i cimet ga brzo zagriju u bogato, medeno srce.\n\nDuhanski list, vanilija i tonka zrno u bazi ostavljaju zavodljiv, dug trag. Savršen za večernje izlaske u hladnijim mjesecima.",
+      "gornje_note": "Lavanda, bergamot, limun",
+      "srednje_note": "Med, cimet, kašmeran, jasmin",
+      "bazne_note": "Duhanski list, vanilija, tonka zrno",
+      "mirisna_porodica": "Orijentalni medeni",
+      "sezona": [
+        "jesen",
+        "zima"
+      ],
+      "doba_dana": [
+        "noc"
+      ],
+      "prilike": "Večernji izlasci, jesen i zima",
+      "postojanost": "jaka",
+      "sirenje": "jaka",
+      "flakon_ml": 100,
+      "dekant_5ml": 8,
+      "dekant_10ml": 15,
+      "na_stanju": true,
+      "istaknut": false,
+      "u_paketu": false
+    },
+    {
+      "naziv": "Momento",
+      "brend": "Riiffs",
+      "kategorija": "unisex",
+      "vrsta": "Extrait de Parfum",
+      "slika": "/slike/parfemi/riiffs-momento.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/riiffs-momento-note.jpg"
+      ],
+      "opis": "Momento je bogat i sladak ekstrakt parfema. Šafran, mandarina i šećer daju mu sjajan, zlatni početak, a damask ruža, oud i tonka zrno ga čine dubokim i luksuznim.\n\nKaramela, ambra i cedar u bazi ostavljaju topao trag koji traje cijeli dan i noć. Za hladne dane i posebne prilike.",
+      "gornje_note": "Šećer, šafran, mandarina",
+      "srednje_note": "Tonka zrno, damask ruža, oud",
+      "bazne_note": "Karamela, ambra drvo, cedar",
+      "mirisna_porodica": "Orijentalni ambra",
+      "sezona": [
+        "jesen",
+        "zima"
+      ],
+      "doba_dana": [
+        "noc"
+      ],
+      "prilike": "Večernji izlasci, posebne prilike, zima",
+      "postojanost": "vrlo jaka",
+      "sirenje": "vrlo jaka",
+      "flakon_ml": 100,
+      "dekant_5ml": 8,
+      "dekant_10ml": 15,
+      "na_stanju": true,
+      "istaknut": false,
+      "u_paketu": false
+    },
+    {
+      "naziv": "Momento Liquid Gold",
+      "brend": "Riiffs",
+      "kategorija": "unisex",
+      "vrsta": "Extrait de Parfum",
+      "slika": "/slike/parfemi/riiffs-momento-liquid-gold.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/riiffs-momento-liquid-gold-note.jpg"
+      ],
+      "opis": "Momento Liquid Gold je svjetlija, citrusna verzija Momenta. Bergamot i mandarina mu daju sunčan, sočan početak, a ruža i jasmin ga omekšaju.\n\nAmbra, vanilija i mošus u bazi ostavljaju sladak, topao trag. Lako se nosi danju, posebno u proljeće i ljeto.",
+      "gornje_note": "Bergamot, mandarina",
+      "srednje_note": "Ruža, jasmin",
+      "bazne_note": "Ambra, vanilija, mošus, drvenaste note",
+      "mirisna_porodica": "Citrusni ambra",
+      "sezona": [
+        "proljece",
+        "ljeto",
+        "jesen"
+      ],
+      "doba_dana": [
+        "dan"
+      ],
+      "prilike": "Svakodnevno, dnevni izlasci, proljeće i ljeto",
+      "postojanost": "jaka",
+      "sirenje": "jaka",
+      "flakon_ml": 100,
+      "dekant_5ml": 8,
+      "dekant_10ml": 15,
+      "na_stanju": true,
+      "istaknut": false,
+      "u_paketu": false
+    },
+    {
+      "naziv": "Eau de Brun",
+      "brend": "French Avenue",
+      "kategorija": "unisex",
+      "vrsta": "Eau de Parfum",
+      "slika": "/slike/parfemi/french-avenue-eau-de-brun.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/french-avenue-eau-de-brun-note.jpg"
+      ],
+      "opis": "Eau de Brun je svježiji brat Liquid Bruna. Bergamot, limun i krvava narandža daju mu vedar citrusni početak, a kardamom i cimet blagu toplinu.\n\nCvijet narandže, lavanda i tonka čine ga mekanim i urednim, a ambra, vanilija i mošus ostavljaju čist, topao trag. Svestran miris za svaki dan.",
+      "gornje_note": "Bergamot, limun, krvava narandža, kardamom, cimet",
+      "srednje_note": "Cvijet narandže, lavanda, tonka zrno, akigalawood",
+      "bazne_note": "Ambra, vanilija, mošus",
+      "mirisna_porodica": "Aromatični citrusni",
+      "sezona": [
+        "proljece",
+        "jesen",
+        "zima"
+      ],
+      "doba_dana": [
+        "dan",
+        "noc"
+      ],
+      "prilike": "Svakodnevno, posao, izlasci",
+      "postojanost": "jaka",
+      "sirenje": "jaka",
+      "flakon_ml": 100,
+      "cijena": 120,
+      "dekant_5ml": 10,
+      "dekant_10ml": 18,
+      "na_stanju": true,
+      "istaknut": false,
+      "u_paketu": false
+    },
+    {
+      "naziv": "Asad Bourbon",
+      "brend": "Lattafa",
+      "kategorija": "muski",
+      "vrsta": "Eau de Parfum",
+      "slika": "/slike/parfemi/lattafa-asad-bourbon.jpg",
+      "dodatne_slike": [
+        "/slike/parfemi/lattafa-asad-bourbon-note.jpg"
+      ],
+      "opis": "Asad Bourbon je slađa, gurmanska verzija Asada. Ružičasti biber, lavanda i mirabela šljiva ga otvaraju, a kakao, davana i muškatni oraščić daju mu toplo, čokoladno srce.\n\nBurbon vanilija, ambra i vetiver u bazi ostavljaju bogat, zavodljiv trag. Odličan za večer i hladnije dane.",
+      "gornje_note": "Ružičasti biber, lavanda, mirabela šljiva",
+      "srednje_note": "Kakao, davana, muškatni oraščić",
+      "bazne_note": "Burbon vanilija, ambra, vetiver",
+      "mirisna_porodica": "Orijentalni gurmanski",
+      "sezona": [
+        "jesen",
+        "zima"
+      ],
+      "doba_dana": [
+        "noc"
+      ],
+      "prilike": "Večernji izlasci, jesen i zima",
+      "postojanost": "jaka",
+      "sirenje": "jaka",
+      "flakon_ml": 100,
+      "cijena": 60,
+      "na_stanju": true,
+      "istaknut": false,
+      "u_paketu": false
     }
   ]
 }
