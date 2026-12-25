@@ -30,7 +30,8 @@
       "dekant_10ml": 10,
       "na_stanju": true,
       "istaknut": true,
-      "u_paketu": true
+      "u_paketu": true,
+      "flakon_rasprodan": true
     },
     {
       "naziv": "Hawas Elixir",
@@ -398,7 +399,8 @@
       "dekant_10ml": 20,
       "na_stanju": true,
       "istaknut": false,
-      "u_paketu": false
+      "u_paketu": false,
+      "flakon_rasprodan": true
     },
     {
       "naziv": "Turathi Electric",
@@ -1307,7 +1309,9 @@
       "cijena": 60,
       "na_stanju": true,
       "istaknut": false,
-      "u_paketu": false
+      "u_paketu": false,
+      "dekant_5ml": 5,
+      "dekant_10ml": 10
     }
   ]
 }
