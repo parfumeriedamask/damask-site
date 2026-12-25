@@ -663,7 +663,8 @@
       "na_stanju": true,
       "istaknut": false,
       "u_paketu": true,
-      "cijena": 100
+      "cijena": 120,
+      "flakon_rasprodan": true
     },
     {
       "naziv": "Pinnace Oryn",
