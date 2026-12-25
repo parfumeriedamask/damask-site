@@ -723,20 +723,25 @@ function viewKorpa() {
   pripremiProvjeru(forma);
   forma.onsubmit = (e) => {
     e.preventDefault();
-    if (!provjeriFormu(forma, true)) return;
+    const err = forma.querySelector("#order-err");
+    err.hidden = true;
+    if (!provjeriFormu(forma, true)) {
+      err.textContent = "Narudžba još nije poslana. Ispravite polja označena crvenom bojom.";
+      err.hidden = false;
+      return;
+    }
     posaljiNarudzbu(e, items, proizvodi, post, licno ? mjesto : "", gratis);
   };
 }
 
 // ---------- Provjera podataka u formi za narudžbu ----------
-const SLOVA = /^[\p{L}][\p{L} .'-]*$/u;
+const SLOVA = /^[\p{L}][\p{L} .,'’`()/-]*$/u;
 const PROVJERE = {
   ime: (v) => (!v ? "Upišite ime i prezime." : !SLOVA.test(v) ? "Ime i prezime smiju sadržavati samo slova." :
     v.split(/\s+/).filter((x) => x.length > 1).length < 2 ? "Upišite i ime i prezime." : ""),
   telefon: (v) => {
     if (!v) return "Upišite broj telefona.";
-    const d = v.replace(/\D/g, "").replace(/^(00)?387/, "0");
-    return /^0\d{7,9}$/.test(d) ? "" : "Upišite ispravan broj telefona, npr. 061 234 567.";
+    return /^\d{8,15}$/.test(v.replace(/\D/g, "")) ? "" : "Upišite ispravan broj telefona, npr. 061 234 567."; // i strani brojevi (dijaspora)
   },
   email: (v) => (v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "Email adresa nije ispravna (npr. ime@gmail.com)." : ""),
   adresa: (v) => (v.length < 4 || !/\p{L}/u.test(v) ? "Upišite ulicu i broj." : ""),
@@ -786,7 +791,17 @@ function provjeriFormu(forma, fokus) {
 function zadrziScroll(fn) { const y = window.scrollY; fn(); window.scrollTo(0, y); }
 
 // Šalje narudžbu na mejl. Ako je u adminu upisan Web3Forms ključ, koristi Web3Forms (brži), inače FormSubmit.
+// Kratak prekid veze ili greška servisa: pokuša još jednom (isti broj narudžbe, pa se eventualni duplikat lako prepozna).
 async function posaljiMejl(naslov, replyTo, polja) {
+  try {
+    return await posaljiMejlJednom(naslov, replyTo, polja);
+  } catch (ex) {
+    if (ex.name === "AbortError" || /activat/i.test(String(ex.message))) throw ex;
+    await new Promise((r) => setTimeout(r, 2000));
+    return posaljiMejlJednom(naslov, replyTo, polja);
+  }
+}
+async function posaljiMejlJednom(naslov, replyTo, polja) {
   const ctrl = new AbortController();
   const tajmer = setTimeout(() => ctrl.abort(), 45000);
   try {
@@ -870,7 +885,7 @@ async function posaljiNarudzbu(e, items, proizvodi, post, licno = "", gratis = 0
     } else {
       razlog += ` (${esc(poruka)})`;
     }
-    err.innerHTML = `${razlog} Narudžbu možete poslati i <a href="${waLink(txt)}" target="_blank" rel="noopener">preko WhatsAppa</a>.`;
+    err.innerHTML = `${razlog} <a class="btn wa-narudzba" href="${waLink(txt)}" target="_blank" rel="noopener">Pošalji narudžbu preko WhatsAppa</a>`;
     err.hidden = false;
   }
 }

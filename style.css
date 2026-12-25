@@ -505,3 +505,5 @@ nav { font-weight: 500; }
 .upit-ok h3 { font: 600 26px var(--serif); margin: 6px 0; }
 .card .dek .sold { color: #9a4a2a; }
 .sending[hidden], .err[hidden] { display: none; }
+
+.wa-narudzba { display: block; margin-top: 12px; text-align: center; background: #1f8f4e; border-color: #1f8f4e; color: #fff; }
